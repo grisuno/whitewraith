@@ -2,8 +2,78 @@
 
 ## Internal Dependencies
 
-- (no internal resolved imports)
+- `core/ww_beacon.c` -> `core/ww_crypto.h`
+- `core/ww_beacon.c` -> `core/ww_http.h`
+- `core/ww_beacon.c` -> `core/ww_io.h`
+- `core/ww_beacon.c` -> `core/ww_loader.h`
+- `core/ww_beacon.c` -> `core/ww_pipeline.h`
+- `core/ww_beacon.c` -> `core/ww_slot.h`
+- `core/ww_crypto.c` -> `core/ww_crypto.h`
+- `core/ww_crypto.c` -> `core/ww_io.h`
+- `core/ww_host.c` -> `core/ww_slot.h`
+- `core/ww_http.c` -> `core/ww_crypto.h`
+- `core/ww_http.c` -> `core/ww_http.h`
+- `core/ww_io.c` -> `core/ww_io.h`
+- `core/ww_launch.c` -> `core/ww_loader.h`
+- `core/ww_launch.c` -> `core/ww_lzss.h`
+- `core/ww_launch.c` -> `core/ww_tasking.h`
+- `core/ww_loader.c` -> `core/ww_loader.h`
+- `core/ww_lzss.c` -> `core/ww_lzss.h`
+- `core/ww_pipeline.c` -> `core/ww_io.h`
+- `core/ww_pipeline.c` -> `core/ww_pipeline.h`
+- `core/ww_slot.c` -> `core/ww_slot.h`
+- `core/ww_tasking.c` -> `core/ww_lzss.h`
+- `core/ww_tasking.c` -> `core/ww_tasking.h`
+- `tests/test_host.py` -> `ww/hostctl.py`
+- `tests/test_lazyc2_link.py` -> `ww/__init__.py`
+- `tests/test_manifest.py` -> `ww/__init__.py`
+- `tests/test_tasking.py` -> `ww/__init__.py`
+- `tools/ww_mock_c2.c` -> `core/ww_crypto.h`
+- `ww/cli.py` -> `ww/lazyc2_link.py`
+- `ww/runner.py` -> `ww/lazyc2_link.py`
 
 ## External Imports
 
-- (no external imports detected)
+- `core/ww_beacon.c` -> arpa/inet.h, cvm.h, cvm_jit.h, ifaddrs.h, netinet/in.h, pwd.h, signal.h, stdarg.h, stdint.h, stdio.h, stdlib.h, string.h, sys/types.h, sys/wait.h, time.h, unistd.h
+- `core/ww_crypto.c` -> aes_cfb.h, openssl/evp.h, openssl/hmac.h, openssl/rand.h, stdio.h, stdlib.h, string.h
+- `core/ww_crypto.h` -> stddef.h, stdint.h
+- `core/ww_host.c` -> cvm.h, cvm_jit.h, stdint.h, stdio.h, stdlib.h, string.h
+- `core/ww_http.c` -> netdb.h, netinet/in.h, openssl/ssl.h, stdio.h, stdlib.h, string.h, sys/socket.h, unistd.h
+- `core/ww_http.h` -> stddef.h, stdint.h
+- `core/ww_io.c` -> errno.h, fcntl.h, stdlib.h, sys/stat.h, sys/syscall.h, unistd.h
+- `core/ww_io.h` -> stddef.h, stdint.h
+- `core/ww_launch.c` -> ctype.h, elf.h, errno.h, fcntl.h, signal.h, stdarg.h, stdint.h, stdio.h, stdlib.h, string.h, sys/mman.h, sys/stat.h, sys/syscall.h, sys/types.h, sys/wait.h, time.h, unistd.h
+- `core/ww_loader.c` -> elf.h, errno.h, fcntl.h, stdint.h, stdio.h, stdlib.h, string.h, sys/mman.h, sys/stat.h, sys/types.h, time.h, unistd.h
+- `core/ww_loader.h` -> stddef.h, stdint.h
+- `core/ww_lzss.c` -> string.h
+- `core/ww_lzss.h` -> stddef.h, stdint.h
+- `core/ww_pipeline.c` -> errno.h, stdio.h, stdlib.h, string.h, sys/types.h, sys/wait.h, unistd.h
+- `core/ww_pipeline.h` -> stddef.h, stdint.h
+- `core/ww_slot.c` -> cvm_jit.h, stdlib.h, string.h
+- `core/ww_slot.h` -> cvm.h, stddef.h, stdint.h, stdio.h
+- `core/ww_tasking.c` -> aes_cfb.h, stdlib.h, string.h, sys/random.h
+- `core/ww_tasking.h` -> stddef.h, stdint.h
+- `oracle/canary.py` -> __future__, re, secrets
+- `rules/volatility/ww_cvm_scan.py` -> __future__, typing, volatility3.framework, volatility3.framework.configuration, volatility3.framework.renderers, volatility3.framework.symbols, volatility3.plugins.windows
+- `scenarios/S09_frosty_bridge/component.py` -> __future__, json, os, socket, sqlite3, time
+- `scenarios/S09_frosty_bridge/driver.py` -> os, pathlib, shutil, subprocess, sys, time
+- `tests/t_ww.py` -> __future__, json, os, pathlib, shutil, subprocess, sys, tempfile
+- `tests/test_c_beacon.py` -> os, pathlib, socket, subprocess, tempfile, time, unittest
+- `tests/test_canary.py` -> oracle, pathlib, sys, unittest
+- `tests/test_host.py` -> pathlib, sys, tempfile, unittest
+- `tests/test_lazyc2_link.py` -> base64, cryptography.hazmat.primitives.ciphers, http.server, json, os, pathlib, sys, threading, unittest
+- `tests/test_manifest.py` -> pathlib, sys, tempfile, unittest
+- `tests/test_native_beacon.py` -> os, pathlib, socket, subprocess, tempfile, unittest
+- `tests/test_rules.py` -> json, pathlib, py_compile, sys, unittest, yaml, yara
+- `tests/test_tasking.py` -> os, pathlib, random, subprocess, sys, tempfile, unittest
+- `tools/ww_mock_c2.c` -> arpa/inet.h, netinet/in.h, signal.h, stdio.h, stdlib.h, string.h, sys/socket.h, unistd.h
+- `tools/ww_morph.c` -> stdio.h, string.h
+- `ww/cli.py` -> __future__, argparse, json, os, pathlib, secrets, subprocess, sys
+- `ww/collector.py` -> __future__, dataclasses, json, pathlib, re, struct, subprocess, time
+- `ww/hostctl.py` -> __future__, os, pathlib, subprocess
+- `ww/lazyc2_link.py` -> __future__, base64, cryptography.hazmat.primitives.ciphers, hashlib, hmac, json, os, pathlib, socket, ssl, subprocess, sys, typing, urllib.parse, urllib.request
+- `ww/manifest.py` -> __future__, hashlib, json, jsonschema, pathlib, shutil, subprocess, typing
+- `ww/report.py` -> __future__, json, pathlib, typing
+- `ww/runner.py` -> __future__, dataclasses, datetime, json, oracle, os, pathlib, platform, secrets, subprocess, sys, typing, yaml
+- `ww/tasking.py` -> __future__, cryptography.hazmat.primitives.ciphers, os, struct
+- `ww/validate.py` -> __future__, dataclasses, json, oracle, pathlib, py_compile, re, typing, yaml, yara

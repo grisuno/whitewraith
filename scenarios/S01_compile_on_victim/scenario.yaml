@@ -1,0 +1,35 @@
+id: S01
+name: compile-on-victim hello
+description: >-
+  C source delivered as a WWT1 tasking frame is compiled and linked entirely in
+  memory (miniGCC -> ld) and executed through three profiles: CVM interpreter,
+  CVM JIT and native ELF (memfd exec or reflective load).
+payload: payload.c
+tasking_mode: lzss
+profiles: [A, B, C]
+c_modes: [exec, reflect]
+expected_exit: 0
+expected_detections:
+  A:
+    - yara:WW_Canary
+    - yara:WW_CVM_Module
+    - sigma:ww_compile_on_victim
+    - suricata:sid1000001
+  B:
+    - yara:WW_Canary
+    - yara:WW_CVM_Module
+    - sigma:ww_compile_on_victim
+    - suricata:sid1000001
+  C-exec:
+    - yara:WW_Canary
+    - yara:WW_InMemory_ELF
+    - yara:WW_InMemory_ELF_WW
+    - sigma:ww_compile_on_victim
+    - sigma:ww_memfd_exec
+    - suricata:sid1000001
+  C-reflect:
+    - yara:WW_Canary
+    - yara:WW_InMemory_ELF
+    - yara:WW_InMemory_ELF_WW
+    - sigma:ww_compile_on_victim
+    - suricata:sid1000001

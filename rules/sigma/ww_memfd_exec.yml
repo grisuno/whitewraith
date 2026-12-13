@@ -1,0 +1,17 @@
+title: Fileless execution from memfd (WhiteWraith S01)
+id: 8e0d3f1a-6b2c-4c7e-9a1f-ww0000000001
+status: experimental
+description: 'Process image executed from a memfd-backed file (execveat on /memfd: or /proc/self/fd).'
+references:
+  - https://attack.mitre.org/techniques/T1620/
+author: WhiteWraith
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|contains: '/memfd:'
+  condition: selection
+falsepositives:
+  - Legitimate hardened runtimes that exec from memfd
+level: high

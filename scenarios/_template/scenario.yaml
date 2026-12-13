@@ -1,0 +1,13 @@
+id: S99
+name: template
+description: Copy this directory and fill the fields.
+payload: payload.c
+tasking_mode: lzss
+profiles: [A, B, C]
+c_modes: [exec, reflect]
+expected_exit: 0
+expected_detections:
+  A: [yara:WW_Canary]
+  B: [yara:WW_Canary]
+  C-exec: [yara:WW_Canary]
+  C-reflect: [yara:WW_Canary]

@@ -1,0 +1,16 @@
+version: 1.0
+name: whitewraith
+description: "Project managed by deploynator"
+platforms:
+  github:
+    repo: "user/whitewraith"
+    enabled: true
+  gitlab:
+    repo: "group/whitewraith"
+    enabled: false
+  bitbucket:
+    repo: "workspace/whitewraith"
+    enabled: false
+version:
+  file: version.json
+  file_type: json

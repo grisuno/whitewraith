@@ -1,0 +1,32 @@
+{
+  "name": "WhiteWraith",
+  "versions": {"attack": "16", "navigator": "5.1.0", "layer": "4.5"},
+  "domain": "enterprise-attack",
+  "description": "WhiteWraith compile-on-victim execution and detection surfaces",
+  "filters": {"platforms": ["Linux", "Windows"]},
+  "sorting": 3,
+  "layout": {"layout": "side", "aggregateFunction": "average", "showID": true, "showName": true},
+  "hideDisabled": false,
+  "techniques": [
+    {"techniqueID": "T1127", "tactic": "defense-evasion", "color": "#ff6600", "comment": "compile-on-victim: miniGCC + ld staged in memory", "enabled": true, "score": 80},
+    {"techniqueID": "T1027", "tactic": "defense-evasion", "color": "#ff6600", "comment": "in-memory compilation of the payload source", "enabled": true, "score": 80},
+    {"techniqueID": "T1027.013", "tactic": "defense-evasion", "color": "#ffcc00", "comment": "WWT1 AES-256-CFB tasking envelope", "enabled": true, "score": 60},
+    {"techniqueID": "T1140", "tactic": "defense-evasion", "color": "#ffcc00", "comment": "LZSS decompression of tasking", "enabled": true, "score": 60},
+    {"techniqueID": "T1620", "tactic": "defense-evasion", "color": "#ff0000", "comment": "reflective ELF load; CVM module residency", "enabled": true, "score": 100},
+    {"techniqueID": "T1059.004", "tactic": "execution", "color": "#ffcc00", "comment": "bytecode execution on CVM", "enabled": true, "score": 60},
+    {"techniqueID": "T1105", "tactic": "command-and-control", "color": "#ffcc00", "comment": "WWT1 tasking transfer", "enabled": true, "score": 60},
+    {"techniqueID": "T1071.001", "tactic": "command-and-control", "color": "#ffcc00", "comment": "lazyc2 HTTP beacon channel", "enabled": true, "score": 60},
+    {"techniqueID": "T1008", "tactic": "command-and-control", "color": "#99ccff", "comment": "C2 fallback rotation", "enabled": true, "score": 40},
+    {"techniqueID": "T1070.004", "tactic": "defense-evasion", "color": "#99ccff", "comment": "self-delete of staged copies", "enabled": true, "score": 40}
+  ],
+  "gradient": {"colors": ["#ffffff", "#ff6666"], "minValue": 0, "maxValue": 100},
+  "legendItems": [
+    {"label": "implemented scenario", "color": "#ff0000"},
+    {"label": "capability mapped", "color": "#ffcc00"},
+    {"label": "planned", "color": "#99ccff"}
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

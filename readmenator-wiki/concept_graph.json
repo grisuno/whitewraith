@@ -1,0 +1,1926 @@
+{
+  "concepts": [
+    {
+      "name": "load",
+      "files": [
+        "core/ww_beacon.c",
+        "core/ww_crypto.c",
+        "core/ww_crypto.h",
+        "core/ww_host.c",
+        "core/ww_launch.c",
+        "core/ww_loader.c",
+        "core/ww_loader.h",
+        "core/ww_slot.c",
+        "core/ww_slot.h",
+        "ww/hostctl.py",
+        "ww/lazyc2_link.py",
+        "ww/manifest.py",
+        "ww/runner.py",
+        "ww/validate.py"
+      ],
+      "mentions": 23,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "key",
+      "files": [
+        "core/ww_crypto.c",
+        "core/ww_crypto.h",
+        "core/ww_launch.c",
+        "tests/test_lazyc2_link.py",
+        "tests/test_native_beacon.py",
+        "tests/test_tasking.py",
+        "tools/ww_mock_c2.c",
+        "ww/cli.py",
+        "ww/lazyc2_link.py",
+        "ww/manifest.py",
+        "ww/runner.py"
+      ],
+      "mentions": 21,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "run",
+      "files": [
+        "core/ww_launch.c",
+        "core/ww_pipeline.c",
+        "deploy.sh",
+        "rules/volatility/ww_cvm_scan.py",
+        "tests/run_all.sh",
+        "tests/t_ww.py",
+        "tests/test_c_beacon.py",
+        "ww/cli.py",
+        "ww/collector.py",
+        "ww/runner.py",
+        "ww/validate.py"
+      ],
+      "mentions": 21,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "source",
+      "files": [
+        "core/ww_beacon.c",
+        "core/ww_crypto.c",
+        "core/ww_host.c",
+        "core/ww_http.c",
+        "core/ww_io.c",
+        "core/ww_launch.c",
+        "core/ww_loader.c",
+        "core/ww_pipeline.c",
+        "core/ww_slot.c",
+        "tools/ww_mock_c2.c",
+        "ww/hostctl.py"
+      ],
+      "mentions": 13,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "gnu",
+      "files": [
+        "core/ww_beacon.c",
+        "core/ww_crypto.c",
+        "core/ww_host.c",
+        "core/ww_http.c",
+        "core/ww_io.c",
+        "core/ww_launch.c",
+        "core/ww_loader.c",
+        "core/ww_pipeline.c",
+        "core/ww_slot.c",
+        "tools/ww_mock_c2.c"
+      ],
+      "mentions": 10,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "report",
+      "files": [
+        "core/ww_beacon.c",
+        "scenarios/S09_frosty_bridge/component.py",
+        "tests/t_ww.py",
+        "tests/test_lazyc2_link.py",
+        "ww/cli.py",
+        "ww/lazyc2_link.py",
+        "ww/report.py",
+        "ww/validate.py"
+      ],
+      "mentions": 13,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "all",
+      "files": [
+        "core/ww_io.c",
+        "core/ww_io.h",
+        "core/ww_launch.c",
+        "core/ww_loader.c",
+        "core/ww_slot.c",
+        "core/ww_slot.h",
+        "tests/run_all.sh",
+        "tests/test_tasking.py"
+      ],
+      "mentions": 12,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "read",
+      "files": [
+        "core/ww_http.c",
+        "core/ww_io.c",
+        "core/ww_io.h",
+        "core/ww_launch.c",
+        "core/ww_loader.c",
+        "tools/ww_mock_c2.c",
+        "ww/collector.py",
+        "ww/hostctl.py"
+      ],
+      "mentions": 12,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "tasking",
+      "files": [
+        "core/ww_tasking.c",
+        "core/ww_tasking.h",
+        "scenarios/S02_encrypted_tasking/payload.c",
+        "tests/test_tasking.py",
+        "ww/runner.py",
+        "ww/tasking.py"
+      ],
+      "mentions": 20,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "payload",
+      "files": [
+        "scenarios/S01_compile_on_victim/payload.c",
+        "scenarios/S02_encrypted_tasking/payload.c",
+        "scenarios/S09_frosty_bridge/component.py",
+        "scenarios/_template/payload.c",
+        "tests/test_native_beacon.py",
+        "ww/lazyc2_link.py"
+      ],
+      "mentions": 13,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "compile",
+      "files": [
+        "core/ww_beacon.c",
+        "core/ww_pipeline.c",
+        "core/ww_pipeline.h",
+        "scenarios/S01_compile_on_victim/payload.c",
+        "tests/test_host.py",
+        "ww/hostctl.py"
+      ],
+      "mentions": 10,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "decode",
+      "files": [
+        "core/ww_crypto.c",
+        "core/ww_crypto.h",
+        "core/ww_host.c",
+        "core/ww_lzss.c",
+        "core/ww_lzss.h",
+        "ww/tasking.py"
+      ],
+      "mentions": 8,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "file",
+      "files": [
+        "core/ww_io.c",
+        "core/ww_io.h",
+        "core/ww_launch.c",
+        "core/ww_loader.c",
+        "core/ww_loader.h",
+        "ww/manifest.py"
+      ],
+      "mentions": 8,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "pack",
+      "files": [
+        "core/ww_tasking.c",
+        "core/ww_tasking.h",
+        "tests/test_rules.py",
+        "ww/cli.py",
+        "ww/tasking.py",
+        "ww/validate.py"
+      ],
+      "mentions": 7,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "write",
+      "files": [
+        "core/ww_http.c",
+        "core/ww_io.c",
+        "core/ww_io.h",
+        "core/ww_launch.c",
+        "tests/t_ww.py",
+        "ww/manifest.py"
+      ],
+      "mentions": 7,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "canary",
+      "files": [
+        "core/ww_launch.c",
+        "oracle/canary.py",
+        "tests/t_ww.py",
+        "tests/test_canary.py",
+        "ww/validate.py"
+      ],
+      "mentions": 18,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "bof",
+      "files": [
+        "core/ww_beacon.c",
+        "core/ww_launch.c",
+        "core/ww_loader.c",
+        "core/ww_loader.h",
+        "tests/t_ww.py"
+      ],
+      "mentions": 15,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "contract",
+      "files": [
+        "core/ww_launch.c",
+        "oracle/canary.py",
+        "tests/t_ww.py",
+        "tests/test_canary.py",
+        "ww/validate.py"
+      ],
+      "mentions": 8,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "build",
+      "files": [
+        "oracle/canary.py",
+        "tests/t_ww.py",
+        "ww/cli.py",
+        "ww/hostctl.py",
+        "ww/manifest.py"
+      ],
+      "mentions": 7,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "json",
+      "files": [
+        "core/ww_crypto.c",
+        "core/ww_crypto.h",
+        "tests/t_ww.py",
+        "tests/test_rules.py",
+        "ww/lazyc2_link.py"
+      ],
+      "mentions": 7,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "magic",
+      "files": [
+        "core/ww_launch.c",
+        "core/ww_tasking.h",
+        "rules/volatility/ww_cvm_scan.py",
+        "tests/test_rules.py",
+        "tests/test_tasking.py"
+      ],
+      "mentions": 6,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "one",
+      "files": [
+        "deploy.sh",
+        "oracle/canary.py",
+        "scenarios/S09_frosty_bridge/component.py",
+        "ww/hostctl.py",
+        "ww/lazyc2_link.py"
+      ],
+      "mentions": 6,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "encode",
+      "files": [
+        "core/ww_crypto.c",
+        "core/ww_crypto.h",
+        "core/ww_lzss.c",
+        "core/ww_lzss.h",
+        "ww/tasking.py"
+      ],
+      "mentions": 5,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "memfd",
+      "files": [
+        "core/ww_io.c",
+        "core/ww_io.h",
+        "core/ww_launch.c",
+        "tests/test_native_beacon.py",
+        "ww/hostctl.py"
+      ],
+      "mentions": 5,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "request",
+      "files": [
+        "core/ww_http.c",
+        "core/ww_http.h",
+        "tools/ww_mock_c2.c",
+        "ww/hostctl.py",
+        "ww/lazyc2_link.py"
+      ],
+      "mentions": 5,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "scenarios",
+      "files": [
+        "scenarios/S01_compile_on_victim/payload.c",
+        "scenarios/S02_encrypted_tasking/payload.c",
+        "scenarios/S09_frosty_bridge/component.py",
+        "scenarios/S09_frosty_bridge/driver.py",
+        "scenarios/_template/payload.c"
+      ],
+      "mentions": 5,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "set",
+      "files": [
+        "core/ww_beacon.c",
+        "core/ww_loader.c",
+        "tests/test_c_beacon.py",
+        "tests/test_native_beacon.py",
+        "ww/lazyc2_link.py"
+      ],
+      "mentions": 5,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "lzss",
+      "files": [
+        "core/ww_lzss.c",
+        "core/ww_lzss.h",
+        "tests/test_tasking.py",
+        "ww/tasking.py"
+      ],
+      "mentions": 15,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "validate",
+      "files": [
+        "oracle/canary.py",
+        "ww/cli.py",
+        "ww/manifest.py",
+        "ww/validate.py"
+      ],
+      "mentions": 13,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "lazyc2",
+      "files": [
+        "tests/test_lazyc2_link.py",
+        "tests/test_native_beacon.py",
+        "ww/cli.py",
+        "ww/lazyc2_link.py"
+      ],
+      "mentions": 12,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "beacon",
+      "files": [
+        "core/ww_beacon.c",
+        "tests/test_c_beacon.py",
+        "tests/test_native_beacon.py",
+        "ww/lazyc2_link.py"
+      ],
+      "mentions": 10,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "host",
+      "files": [
+        "core/ww_host.c",
+        "tests/test_host.py",
+        "ww/hostctl.py",
+        "ww/runner.py"
+      ],
+      "mentions": 10,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "manifest",
+      "files": [
+        "tests/test_manifest.py",
+        "ww/lazyc2_link.py",
+        "ww/manifest.py",
+        "ww/runner.py"
+      ],
+      "mentions": 10,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "rat",
+      "files": [
+        "core/ww_crypto.c",
+        "core/ww_crypto.h",
+        "tests/test_native_beacon.py",
+        "ww/lazyc2_link.py"
+      ],
+      "mentions": 9,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "max",
+      "files": [
+        "core/ww_beacon.c",
+        "core/ww_launch.c",
+        "core/ww_slot.h",
+        "tools/ww_mock_c2.c"
+      ],
+      "mentions": 8,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "aes",
+      "files": [
+        "core/ww_crypto.c",
+        "tests/test_tasking.py",
+        "ww/lazyc2_link.py",
+        "ww/tasking.py"
+      ],
+      "mentions": 7,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "envelope",
+      "files": [
+        "core/ww_crypto.c",
+        "core/ww_crypto.h",
+        "tests/test_lazyc2_link.py",
+        "ww/lazyc2_link.py"
+      ],
+      "mentions": 7,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "profile",
+      "files": [
+        "core/ww_launch.c",
+        "oracle/canary.py",
+        "tests/test_manifest.py",
+        "ww/runner.py"
+      ],
+      "mentions": 7,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "release",
+      "files": [
+        "core/ww_loader.c",
+        "core/ww_loader.h",
+        "deploy.sh",
+        "scripts/release.sh"
+      ],
+      "mentions": 7,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "decrypt",
+      "files": [
+        "core/ww_crypto.c",
+        "core/ww_crypto.h",
+        "ww/lazyc2_link.py",
+        "ww/tasking.py"
+      ],
+      "mentions": 6,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "hex",
+      "files": [
+        "core/ww_crypto.c",
+        "core/ww_crypto.h",
+        "core/ww_host.c",
+        "oracle/canary.py"
+      ],
+      "mentions": 6,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "resolve",
+      "files": [
+        "core/ww_crypto.c",
+        "core/ww_crypto.h",
+        "core/ww_slot.c",
+        "ww/lazyc2_link.py"
+      ],
+      "mentions": 6,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "call",
+      "files": [
+        "core/ww_host.c",
+        "core/ww_slot.c",
+        "core/ww_slot.h",
+        "ww/hostctl.py"
+      ],
+      "mentions": 5,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "memory",
+      "files": [
+        "rules/volatility/ww_cvm_scan.py",
+        "tests/test_c_beacon.py",
+        "ww/collector.py",
+        "ww/hostctl.py"
+      ],
+      "mentions": 5,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "module",
+      "files": [
+        "rules/volatility/ww_cvm_scan.py",
+        "tests/test_c_beacon.py",
+        "tests/test_host.py",
+        "ww/hostctl.py"
+      ],
+      "mentions": 5,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "encrypt",
+      "files": [
+        "core/ww_crypto.c",
+        "core/ww_crypto.h",
+        "ww/lazyc2_link.py",
+        "ww/tasking.py"
+      ],
+      "mentions": 4,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "free",
+      "files": [
+        "core/ww_pipeline.c",
+        "core/ww_pipeline.h",
+        "core/ww_slot.c",
+        "tests/test_native_beacon.py"
+      ],
+      "mentions": 4,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "hmac",
+      "files": [
+        "core/ww_crypto.c",
+        "core/ww_crypto.h",
+        "tests/test_native_beacon.py",
+        "ww/lazyc2_link.py"
+      ],
+      "mentions": 4,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "list",
+      "files": [
+        "core/ww_slot.c",
+        "core/ww_slot.h",
+        "ww/hostctl.py",
+        "ww/manifest.py"
+      ],
+      "mentions": 4,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "new",
+      "files": [
+        "core/ww_io.c",
+        "core/ww_io.h",
+        "core/ww_launch.c",
+        "oracle/canary.py"
+      ],
+      "mentions": 4,
+      "confidence": "EXTRACTED"
+    }
+  ],
+  "relations": [
+    {
+      "source": "gnu",
+      "target": "load",
+      "verb": "depends_on",
+      "strength": 1.0,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_beacon.c->core/ww_slot.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_host.c->core/ww_slot.h",
+        "core/ww_http.c->core/ww_crypto.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h",
+        "core/ww_slot.c->core/ww_slot.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "source",
+      "target": "load",
+      "verb": "depends_on",
+      "strength": 1.0,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_beacon.c->core/ww_slot.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_host.c->core/ww_slot.h",
+        "core/ww_http.c->core/ww_crypto.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h",
+        "core/ww_slot.c->core/ww_slot.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "gnu",
+      "target": "all",
+      "verb": "depends_on",
+      "strength": 0.7,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_beacon.c->core/ww_slot.h",
+        "core/ww_crypto.c->core/ww_io.h",
+        "core/ww_host.c->core/ww_slot.h",
+        "core/ww_io.c->core/ww_io.h",
+        "core/ww_pipeline.c->core/ww_io.h",
+        "core/ww_slot.c->core/ww_slot.h"
+      ]
+    },
+    {
+      "source": "gnu",
+      "target": "file",
+      "verb": "depends_on",
+      "strength": 0.7,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_crypto.c->core/ww_io.h",
+        "core/ww_io.c->core/ww_io.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h",
+        "core/ww_pipeline.c->core/ww_io.h"
+      ]
+    },
+    {
+      "source": "source",
+      "target": "all",
+      "verb": "depends_on",
+      "strength": 0.7,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_beacon.c->core/ww_slot.h",
+        "core/ww_crypto.c->core/ww_io.h",
+        "core/ww_host.c->core/ww_slot.h",
+        "core/ww_io.c->core/ww_io.h",
+        "core/ww_pipeline.c->core/ww_io.h",
+        "core/ww_slot.c->core/ww_slot.h"
+      ]
+    },
+    {
+      "source": "source",
+      "target": "file",
+      "verb": "depends_on",
+      "strength": 0.7,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_crypto.c->core/ww_io.h",
+        "core/ww_io.c->core/ww_io.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h",
+        "core/ww_pipeline.c->core/ww_io.h"
+      ]
+    },
+    {
+      "source": "bof",
+      "target": "load",
+      "verb": "depends_on",
+      "strength": 0.5,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_beacon.c->core/ww_slot.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
+      ]
+    },
+    {
+      "source": "gnu",
+      "target": "decode",
+      "verb": "depends_on",
+      "strength": 0.5,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_http.c->core/ww_crypto.h",
+        "core/ww_launch.c->core/ww_lzss.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "gnu",
+      "target": "encode",
+      "verb": "depends_on",
+      "strength": 0.5,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_http.c->core/ww_crypto.h",
+        "core/ww_launch.c->core/ww_lzss.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "key",
+      "target": "load",
+      "verb": "depends_on",
+      "strength": 0.5,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h",
+        "ww/cli.py->ww/lazyc2_link.py",
+        "ww/runner.py->ww/lazyc2_link.py"
+      ]
+    },
+    {
+      "source": "load",
+      "target": "all",
+      "verb": "depends_on",
+      "strength": 0.5,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_beacon.c->core/ww_slot.h",
+        "core/ww_crypto.c->core/ww_io.h",
+        "core/ww_host.c->core/ww_slot.h",
+        "core/ww_slot.c->core/ww_slot.h"
+      ]
+    },
+    {
+      "source": "load",
+      "target": "file",
+      "verb": "depends_on",
+      "strength": 0.5,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_crypto.c->core/ww_io.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
+      ]
+    },
+    {
+      "source": "max",
+      "target": "load",
+      "verb": "depends_on",
+      "strength": 0.5,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_beacon.c->core/ww_slot.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "source",
+      "target": "decode",
+      "verb": "depends_on",
+      "strength": 0.5,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_http.c->core/ww_crypto.h",
+        "core/ww_launch.c->core/ww_lzss.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "source",
+      "target": "encode",
+      "verb": "depends_on",
+      "strength": 0.5,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_http.c->core/ww_crypto.h",
+        "core/ww_launch.c->core/ww_lzss.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "bof",
+      "target": "file",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
+      ]
+    },
+    {
+      "source": "compile",
+      "target": "load",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_beacon.c->core/ww_slot.h",
+        "tests/test_host.py->ww/hostctl.py"
+      ]
+    },
+    {
+      "source": "gnu",
+      "target": "decrypt",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_http.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "gnu",
+      "target": "encrypt",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_http.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "gnu",
+      "target": "envelope",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_http.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "gnu",
+      "target": "hex",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_http.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "gnu",
+      "target": "hmac",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_http.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "gnu",
+      "target": "json",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_http.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "gnu",
+      "target": "key",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_http.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "gnu",
+      "target": "memfd",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_crypto.c->core/ww_io.h",
+        "core/ww_io.c->core/ww_io.h",
+        "core/ww_pipeline.c->core/ww_io.h"
+      ]
+    },
+    {
+      "source": "gnu",
+      "target": "new",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_crypto.c->core/ww_io.h",
+        "core/ww_io.c->core/ww_io.h",
+        "core/ww_pipeline.c->core/ww_io.h"
+      ]
+    },
+    {
+      "source": "gnu",
+      "target": "rat",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_http.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "gnu",
+      "target": "read",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_crypto.c->core/ww_io.h",
+        "core/ww_io.c->core/ww_io.h",
+        "core/ww_pipeline.c->core/ww_io.h"
+      ]
+    },
+    {
+      "source": "gnu",
+      "target": "resolve",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_http.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "gnu",
+      "target": "write",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_crypto.c->core/ww_io.h",
+        "core/ww_io.c->core/ww_io.h",
+        "core/ww_pipeline.c->core/ww_io.h"
+      ]
+    },
+    {
+      "source": "key",
+      "target": "decrypt",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h",
+        "ww/cli.py->ww/lazyc2_link.py",
+        "ww/runner.py->ww/lazyc2_link.py"
+      ]
+    },
+    {
+      "source": "key",
+      "target": "encrypt",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h",
+        "ww/cli.py->ww/lazyc2_link.py",
+        "ww/runner.py->ww/lazyc2_link.py"
+      ]
+    },
+    {
+      "source": "key",
+      "target": "envelope",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h",
+        "ww/cli.py->ww/lazyc2_link.py",
+        "ww/runner.py->ww/lazyc2_link.py"
+      ]
+    },
+    {
+      "source": "key",
+      "target": "hmac",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h",
+        "ww/cli.py->ww/lazyc2_link.py",
+        "ww/runner.py->ww/lazyc2_link.py"
+      ]
+    },
+    {
+      "source": "key",
+      "target": "json",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h",
+        "ww/cli.py->ww/lazyc2_link.py",
+        "ww/runner.py->ww/lazyc2_link.py"
+      ]
+    },
+    {
+      "source": "key",
+      "target": "rat",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h",
+        "ww/cli.py->ww/lazyc2_link.py",
+        "ww/runner.py->ww/lazyc2_link.py"
+      ]
+    },
+    {
+      "source": "key",
+      "target": "resolve",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h",
+        "ww/cli.py->ww/lazyc2_link.py",
+        "ww/runner.py->ww/lazyc2_link.py"
+      ]
+    },
+    {
+      "source": "read",
+      "target": "load",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_http.c->core/ww_crypto.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "report",
+      "target": "load",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_beacon.c->core/ww_slot.h",
+        "ww/cli.py->ww/lazyc2_link.py"
+      ]
+    },
+    {
+      "source": "set",
+      "target": "load",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_beacon.c->core/ww_slot.h",
+        "core/ww_loader.c->core/ww_loader.h"
+      ]
+    },
+    {
+      "source": "source",
+      "target": "decrypt",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_http.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "source",
+      "target": "encrypt",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_http.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "source",
+      "target": "envelope",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_http.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "source",
+      "target": "hex",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_http.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "source",
+      "target": "hmac",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_http.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "source",
+      "target": "json",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_http.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "source",
+      "target": "key",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_http.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "source",
+      "target": "memfd",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_crypto.c->core/ww_io.h",
+        "core/ww_io.c->core/ww_io.h",
+        "core/ww_pipeline.c->core/ww_io.h"
+      ]
+    },
+    {
+      "source": "source",
+      "target": "new",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_crypto.c->core/ww_io.h",
+        "core/ww_io.c->core/ww_io.h",
+        "core/ww_pipeline.c->core/ww_io.h"
+      ]
+    },
+    {
+      "source": "source",
+      "target": "rat",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_http.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "source",
+      "target": "read",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_crypto.c->core/ww_io.h",
+        "core/ww_io.c->core/ww_io.h",
+        "core/ww_pipeline.c->core/ww_io.h"
+      ]
+    },
+    {
+      "source": "source",
+      "target": "resolve",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_http.c->core/ww_crypto.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "source",
+      "target": "write",
+      "verb": "depends_on",
+      "strength": 0.4,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_crypto.c->core/ww_io.h",
+        "core/ww_io.c->core/ww_io.h",
+        "core/ww_pipeline.c->core/ww_io.h"
+      ]
+    },
+    {
+      "source": "all",
+      "target": "file",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_io.c->core/ww_io.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
+      ]
+    },
+    {
+      "source": "all",
+      "target": "load",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h",
+        "core/ww_slot.c->core/ww_slot.h"
+      ]
+    },
+    {
+      "source": "beacon",
+      "target": "load",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_beacon.c->core/ww_slot.h"
+      ]
+    },
+    {
+      "source": "bof",
+      "target": "release",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
+      ]
+    },
+    {
+      "source": "compile",
+      "target": "all",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_beacon.c->core/ww_slot.h",
+        "core/ww_pipeline.c->core/ww_io.h"
+      ]
+    },
+    {
+      "source": "compile",
+      "target": "file",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_pipeline.c->core/ww_io.h"
+      ]
+    },
+    {
+      "source": "compile",
+      "target": "memfd",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_pipeline.c->core/ww_io.h",
+        "tests/test_host.py->ww/hostctl.py"
+      ]
+    },
+    {
+      "source": "compile",
+      "target": "read",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_pipeline.c->core/ww_io.h",
+        "tests/test_host.py->ww/hostctl.py"
+      ]
+    },
+    {
+      "source": "gnu",
+      "target": "bof",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
+      ]
+    },
+    {
+      "source": "gnu",
+      "target": "call",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_slot.h",
+        "core/ww_host.c->core/ww_slot.h",
+        "core/ww_slot.c->core/ww_slot.h"
+      ]
+    },
+    {
+      "source": "gnu",
+      "target": "list",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_slot.h",
+        "core/ww_host.c->core/ww_slot.h",
+        "core/ww_slot.c->core/ww_slot.h"
+      ]
+    },
+    {
+      "source": "gnu",
+      "target": "max",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_slot.h",
+        "core/ww_host.c->core/ww_slot.h",
+        "core/ww_slot.c->core/ww_slot.h"
+      ]
+    },
+    {
+      "source": "gnu",
+      "target": "release",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
+      ]
+    },
+    {
+      "source": "host",
+      "target": "load",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_host.c->core/ww_slot.h",
+        "tests/test_host.py->ww/hostctl.py",
+        "ww/runner.py->ww/lazyc2_link.py"
+      ]
+    },
+    {
+      "source": "key",
+      "target": "decode",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_launch.c->core/ww_lzss.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "key",
+      "target": "encode",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_launch.c->core/ww_lzss.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "load",
+      "target": "bof",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
+      ]
+    },
+    {
+      "source": "load",
+      "target": "call",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_slot.h",
+        "core/ww_host.c->core/ww_slot.h",
+        "core/ww_slot.c->core/ww_slot.h"
+      ]
+    },
+    {
+      "source": "load",
+      "target": "decode",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_launch.c->core/ww_lzss.h"
+      ]
+    },
+    {
+      "source": "load",
+      "target": "decrypt",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "ww/runner.py->ww/lazyc2_link.py"
+      ]
+    },
+    {
+      "source": "load",
+      "target": "encode",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "core/ww_launch.c->core/ww_lzss.h"
+      ]
+    },
+    {
+      "source": "load",
+      "target": "encrypt",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "ww/runner.py->ww/lazyc2_link.py"
+      ]
+    },
+    {
+      "source": "load",
+      "target": "envelope",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "ww/runner.py->ww/lazyc2_link.py"
+      ]
+    },
+    {
+      "source": "load",
+      "target": "hmac",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "ww/runner.py->ww/lazyc2_link.py"
+      ]
+    },
+    {
+      "source": "load",
+      "target": "json",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "ww/runner.py->ww/lazyc2_link.py"
+      ]
+    },
+    {
+      "source": "load",
+      "target": "key",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "ww/runner.py->ww/lazyc2_link.py"
+      ]
+    },
+    {
+      "source": "load",
+      "target": "list",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_slot.h",
+        "core/ww_host.c->core/ww_slot.h",
+        "core/ww_slot.c->core/ww_slot.h"
+      ]
+    },
+    {
+      "source": "load",
+      "target": "max",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_slot.h",
+        "core/ww_host.c->core/ww_slot.h",
+        "core/ww_slot.c->core/ww_slot.h"
+      ]
+    },
+    {
+      "source": "load",
+      "target": "rat",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "ww/runner.py->ww/lazyc2_link.py"
+      ]
+    },
+    {
+      "source": "load",
+      "target": "release",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
+      ]
+    },
+    {
+      "source": "load",
+      "target": "resolve",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_crypto.c->core/ww_crypto.h",
+        "ww/runner.py->ww/lazyc2_link.py"
+      ]
+    },
+    {
+      "source": "max",
+      "target": "decode",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_launch.c->core/ww_lzss.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "max",
+      "target": "encode",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_crypto.h",
+        "core/ww_launch.c->core/ww_lzss.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "max",
+      "target": "file",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_launch.c->core/ww_loader.h"
+      ]
+    },
+    {
+      "source": "read",
+      "target": "decode",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_http.c->core/ww_crypto.h",
+        "core/ww_launch.c->core/ww_lzss.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "read",
+      "target": "encode",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_http.c->core/ww_crypto.h",
+        "core/ww_launch.c->core/ww_lzss.h",
+        "tools/ww_mock_c2.c->core/ww_crypto.h"
+      ]
+    },
+    {
+      "source": "read",
+      "target": "file",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_io.c->core/ww_io.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
+      ]
+    },
+    {
+      "source": "run",
+      "target": "load",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_launch.c->core/ww_loader.h",
+        "ww/cli.py->ww/lazyc2_link.py",
+        "ww/runner.py->ww/lazyc2_link.py"
+      ]
+    },
+    {
+      "source": "set",
+      "target": "file",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
+      ]
+    },
+    {
+      "source": "source",
+      "target": "bof",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
+      ]
+    },
+    {
+      "source": "source",
+      "target": "call",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_slot.h",
+        "core/ww_host.c->core/ww_slot.h",
+        "core/ww_slot.c->core/ww_slot.h"
+      ]
+    },
+    {
+      "source": "source",
+      "target": "list",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_slot.h",
+        "core/ww_host.c->core/ww_slot.h",
+        "core/ww_slot.c->core/ww_slot.h"
+      ]
+    },
+    {
+      "source": "source",
+      "target": "max",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_slot.h",
+        "core/ww_host.c->core/ww_slot.h",
+        "core/ww_slot.c->core/ww_slot.h"
+      ]
+    },
+    {
+      "source": "source",
+      "target": "release",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
+      ]
+    },
+    {
+      "source": "all",
+      "target": "bof",
+      "verb": "depends_on",
+      "strength": 0.2,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
+      ]
+    },
+    {
+      "source": "all",
+      "target": "release",
+      "verb": "depends_on",
+      "strength": 0.2,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
+      ]
+    },
+    {
+      "source": "beacon",
+      "target": "all",
+      "verb": "depends_on",
+      "strength": 0.2,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_beacon.c->core/ww_slot.h"
+      ]
+    }
+  ],
+  "dialectic": [
+    "Thesis: `aes` centralizes 4 files; Antithesis: `decrypt` pulls 4 files with 3 shared (Jaccard 0.60); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `aes` centralizes 4 files; Antithesis: `encrypt` pulls 4 files with 3 shared (Jaccard 0.60); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `aes` centralizes 4 files; Antithesis: `envelope` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `aes` centralizes 4 files; Antithesis: `hmac` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `aes` centralizes 4 files; Antithesis: `lzss` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `aes` centralizes 4 files; Antithesis: `rat` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `aes` centralizes 4 files; Antithesis: `resolve` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `all` centralizes 8 files; Antithesis: `file` pulls 6 files with 4 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?",
+    "Thesis: `all` centralizes 8 files; Antithesis: `memfd` pulls 5 files with 3 shared (Jaccard 0.30); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `all` centralizes 8 files; Antithesis: `new` pulls 4 files with 3 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?"
+  ]
+}

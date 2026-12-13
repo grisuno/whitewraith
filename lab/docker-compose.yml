@@ -1,0 +1,45 @@
+services:
+  victim:
+    build:
+      context: ..
+      dockerfile: lab/Dockerfile.victim
+    privileged: true
+    pid: host
+    volumes:
+      - ../artifacts:/whitewraith/artifacts
+      - ../build:/whitewraith/build:ro
+      - ${WW_TOOLS:-/tmp/ww-tools}:/tools:ro
+    working_dir: /whitewraith
+    command: >
+      sh -c "make tools TOOLS=/tools && bin/ww run --scenario scenarios/S01_compile_on_victim --sign"
+
+  lazyc2:
+    image: python:3.12-slim
+    profiles: ["c2"]
+    volumes:
+      - ${LAZYOWN_DIR:-/opt/LazyOwn}:/lazyown:ro
+    working_dir: /lazyown
+    command: >
+      sh -c "pip install -q -r requirements.txt 2>/dev/null || true;
+             python3 lazyc2.py"
+    ports:
+      - "8443:8443"
+
+  suricata:
+    image: jasonish/suricata:latest
+    profiles: ["ids"]
+    network_mode: host
+    volumes:
+      - ../rules/suricata:/rules:ro
+      - ../artifacts:/pcap:ro
+    command: >
+      sh -c "suricata -r /pcap/capture.pcap -S /rules/ww_tasking.rules -l /tmp 2>/dev/null || true"
+
+  zeek:
+    image: zeek/zeek:latest
+    profiles: ["ids"]
+    volumes:
+      - ../rules/zeek:/rules:ro
+      - ../artifacts:/pcap:ro
+    command: >
+      sh -c "zeek -r /pcap/capture.pcap /rules/ww_tasking.zeek"

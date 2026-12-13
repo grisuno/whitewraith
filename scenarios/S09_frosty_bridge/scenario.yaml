@@ -1,0 +1,19 @@
+id: S09
+name: frosty-bridge three-process decomposition
+description: >-
+  Reproduces the FrostyStash/STOCKSTAY decomposition from the ShadowWraith
+  report: a network component, a bridge, and a system component, communicating
+  over a unix socket with a local SQLite database (News/Market/Trade) as the
+  task/state bus. Every component logs a page name, a GUID and a morph-encoded
+  payload (XOR keyed by the GUID).
+kind: host
+driver: driver.py
+profiles: [H]
+expected_exit: 0
+expected_detections:
+  H:
+    - yara:WW_Canary
+    - yara:WW_FrostyGUID
+    - yara:WW_SQLiteBus
+    - sigma:ww_frosty_trio
+    - sigma:ww_frosty_sqlite_bus

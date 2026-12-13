@@ -1,0 +1,16 @@
+id: S02
+name: encrypted tasking
+description: >-
+  Same compile-on-victim payload delivered as an AES-256-CFB + LZSS WWT1 frame.
+  Exercises the encrypted tasking path end-to-end (Python pack -> C unpack).
+payload: payload.c
+tasking_mode: aes-lzss
+profiles: [A]
+c_modes: [exec]
+expected_exit: 0
+expected_detections:
+  A:
+    - yara:WW_Canary
+    - yara:WW_CVM_Module
+    - sigma:ww_compile_on_victim
+    - suricata:sid1000001

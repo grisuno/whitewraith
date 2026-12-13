@@ -5,6 +5,13 @@
 - Layer: utility
 - Language: py
 
+## deploy.sh
+- Doc: one-liner deploy via deploynator (generic per-repo script).
+- Layer: utility
+- Language: sh
+- Symbols:
+  - `ensure_pkg` (function, line 22)
+
 ## install.sh
 - Layer: utility
 - Language: sh

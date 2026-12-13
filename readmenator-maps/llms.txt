@@ -1,0 +1,63 @@
+# whitewraith
+
+> Static analysis knowledge base for whitewraith: 6 communities, 52 files, 302 imports, 4 languages, 408 symbols.
+
+Generated offline by readmenator (zero LLM tokens). Start with the wiki index for the big picture, then the agent INDEX for file lookup.
+
+## Wiki
+
+- [readmenator-wiki/index.md](md/readmenator-wiki/index.md): The codebase centres on wwbeacon.c, wwlaunch.c, wwcrypto.h. Architecturally it is 5 layers, dominant utility (35 files) across 7 import-based communities....
+- [readmenator-wiki/REPORT.md](md/readmenator-wiki/REPORT.md): Project: whitewraith | 2026-12-13 | offline, deterministic
+- [readmenator-wiki/community_0_core_ww_beacon.md](md/readmenator-wiki/community_0_core_ww_beacon.md): Community 0 | 10 files | cohesion 0.86
+- [readmenator-wiki/community_1_core_ww_launch.md](md/readmenator-wiki/community_1_core_ww_launch.md): Community 1 | 7 files | cohesion 0.88
+- [readmenator-wiki/community_2_ww_init.md](md/readmenator-wiki/community_2_ww_init.md): Community 2 | 4 files | cohesion 1.00
+- [readmenator-wiki/community_3_core_ww_slot.md](md/readmenator-wiki/community_3_core_ww_slot.md): Community 3 | 3 files | cohesion 0.67
+- [readmenator-wiki/community_4_ww_cli.md](md/readmenator-wiki/community_4_ww_cli.md): Community 4 | 3 files | cohesion 1.00
+- [readmenator-wiki/community_5_ww_hostctl.md](md/readmenator-wiki/community_5_ww_hostctl.md): Community 5 | 2 files | cohesion 1.00
+- [readmenator-wiki/community_6_orphans.md](md/readmenator-wiki/community_6_orphans.md): Community 6 | 23 files | cohesion 0.00
+- [readmenator-wiki/concepts.md](md/readmenator-wiki/concepts.md): Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges (INFERRED).
+- [readmenator-wiki/queries.md](md/readmenator-wiki/queries.md): Log each answered question here so the wiki compounds. Format: question, answer, cited files.
+
+## GraphRAG
+
+- [readmenator-graphrag/REPORTS.md](md/readmenator-graphrag/REPORTS.md): Entities: 582 | Relationships: 1308 | Communities: 7 | Themes: 5 | Text units: 426
+
+## Agent Docs
+
+- [readmenator-agent/INDEX.md](md/readmenator-agent/INDEX.md)
+- [readmenator-agent/GOTCHAS.md](md/readmenator-agent/GOTCHAS.md): These files have the most connections. Changes here have high blast radius.
+- [readmenator-agent/API.md](md/readmenator-agent/API.md): Depends on: core/wwcrypto.h, core/wwhttp.h, core/wwio.h, core/wwloader.h, core/wwpipeline.h, core/wwslot.h
+- [readmenator-agent/ARCHITECTURE.md](md/readmenator-agent/ARCHITECTURE.md): core/wwbeacon.c -> core/wwcrypto.h
+- [readmenator-agent/CONCEPTS.md](md/readmenator-agent/CONCEPTS.md): Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges (INFERRED).
+- [readmenator-agent/KB_S09_frosty_bridge.md](md/readmenator-agent/KB_S09_frosty_bridge.md): Doc: One FrostyStash-style component: net, bridge or system.
+- [readmenator-agent/KB_core.md](md/readmenator-agent/KB_core.md): c2entry (struct, line 45)
+- [readmenator-agent/KB_misc.md](md/readmenator-agent/KB_misc.md): Doc: Canary contract helpers.
+- [readmenator-agent/KB_root.md](md/readmenator-agent/KB_root.md): Doc: Autor: Gris Iscomeback Correo electrónico: grisiscomeback[at]gmail[dot]com Fecha de creación...
+- [readmenator-agent/KB_tests.md](md/readmenator-agent/KB_tests.md): Doc: T1-T6 regression harness for the oracle truth layer.
+- [readmenator-agent/KB_tools.md](md/readmenator-agent/KB_tools.md): keyfromspec (function, line 24) static int keyfromspec(const char spec, uint8t key[32])
+- [readmenator-agent/KB_ww.md](md/readmenator-agent/KB_ww.md): Doc: WhiteWraith: differential-detection research harness.
+- [readmenator-agent/MEMORY.md](md/readmenator-agent/MEMORY.md): Generated from 52 files at commit 99bf1c5bd89f. Read this first, then readmenator-wiki/index.md, then readmenator . ask "<question>" for anything specific.
+- [readmenator-agent/SECURITY.md](md/readmenator-agent/SECURITY.md)
+- [readmenator-agent/SYMBOLS.md](md/readmenator-agent/SYMBOLS.md)
+- [readmenator-agent/recipes/add-function.md](md/readmenator-agent/recipes/add-function.md): Find the target file by purpose: grep -in '<topic>' readmenator-agent/INDEX.md
+- [readmenator-agent/recipes/change-impact.md](md/readmenator-agent/recipes/change-impact.md): Riskiest file: core/wwcrypto.h (4 dependents)
+- [readmenator-agent/recipes/fix-cycle.md](md/readmenator-agent/recipes/fix-cycle.md): Read cycles: grep -A5 'Dependency Cycles' readmenator-agent/GOTCHAS.md
+- [readmenator-agent/recipes/fix-security.md](md/readmenator-agent/recipes/fix-security.md): Read findings: grep -n '<file>' readmenator-agent/SECURITY.md
+- [readmenator-agent/recipes/reduce-complexity.md](md/readmenator-agent/recipes/reduce-complexity.md): Target hotspot: core/wwlaunch.c
+
+## Project Docs
+
+- [CONTRIBUTING.md](md/CONTRIBUTING.md): First off, thanks for taking the time to contribute! ❤️
+- [KNOWLEDGE_BASE.md](md/KNOWLEDGE_BASE.md): Start here: Statistics Dashboard for scope, God Nodes for blast radius, Architecture Reference for per-file API. Agents: prefer readmenator-agent/INDEX.md +...
+- [README.md](md/README.md): The wraith that wants to be caught.
+- [SECURITY.md](md/SECURITY.md): A defensive research harness: it reproduces a known offensive pattern in a
+- [readmenator-diagrams/core_ww_beacon.md](md/readmenator-diagrams/core_ww_beacon.md): core: wwbeacon groups 10 files (c, h) around WWIOH, wwmemfdnew, wwwriteall, wwreadfdall, wwreadfile.
+- [readmenator-diagrams/overview.md](md/readmenator-diagrams/overview.md): Static architecture map of 52 files (c, h, py, sh) in 6 components: core: wwbeacon, core: wwlaunch, ww: init, core: wwslot, ww: cli, ww: hostctl. Structure is...
+
+## Optional
+
+- [Runtime Architecture](architecture.html): Components, services, storage, and boundaries across layers. (interactive HTML)
+- [Data Flow](dataflow.html): Movement of data from sources through transforms to stores. (interactive HTML)
+- [Change Lifecycle](lifecycle.html): States, transitions, waits, and retry paths of change. (interactive HTML)
+- [Request Sequence](sequence.html): Ordered interaction between top participants over time. (interactive HTML)
+- [Delivery Workflow](workflow.html): Delivery path across lanes from entry to terminal outcomes. (interactive HTML)

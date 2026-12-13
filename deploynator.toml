@@ -1,0 +1,38 @@
+# deploynator.toml -- per-project deploy config (created by `deploynator init`).
+# Docs: specify version file, tests, docs and PyPI behaviour for this repo.
+
+[project]
+name = "whitewraith"
+version_file = "VERSION.json"
+
+[tests]
+commands = ["python -m pytest tests/ -q"]
+timeout_s = 300
+allow_no_tests = false
+
+[docs]
+auto = true
+command = "python3 /home/grisun0/src_note/py/readmenator.py/repo/ReadMenator/readmenator.py . --rebuild"
+timeout_s = 300
+
+[deploy]
+branch = "main"
+remote = "origin"
+# Default release message when CLI gives no --subject/--message
+# nor trailing words (e.g. message = "chore: nightly sync").
+# CLI always wins over this value.
+message = ""
+
+[pypi]
+enabled = false
+repo = "pypi"
+clean_dist = true
+timeout_s = 600
+
+[deb]
+enabled = false
+build = ""
+outdir = "dist-deb"
+clean_dist = true
+timeout_s = 600
+upload_assets = true

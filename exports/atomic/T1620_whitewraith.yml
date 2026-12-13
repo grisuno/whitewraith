@@ -1,0 +1,30 @@
+attack_technique: T1620
+display_name: Reflective Code Loading
+atomic_tests:
+  - name: WhiteWraith reflective ELF load (Linux)
+    auto_generated_guid: 7b1e6c2a-9d4f-4b8e-a3c1-ww1620000001
+    description: |
+      Loads a WhiteWraith-generated ELF into an anonymous RX region without execve.
+    supported_platforms:
+      - linux
+    input_arguments:
+      scenario:
+        description: Scenario id
+        type: string
+        default: S01_compile_on_victim
+    executor:
+      name: sh
+      elevation_required: false
+      command: |
+        bin/ww run --scenario scenarios/#{scenario} --profile C --c-mode reflect
+  - name: WhiteWraith memfd exec (Linux)
+    auto_generated_guid: 7b1e6c2a-9d4f-4b8e-a3c1-ww1620000002
+    description: |
+      Executes a WhiteWraith ELF directly from a memfd via execveat(AT_EMPTY_PATH).
+    supported_platforms:
+      - linux
+    executor:
+      name: sh
+      elevation_required: false
+      command: |
+        bin/ww run --scenario scenarios/S01_compile_on_victim --profile C --c-mode exec

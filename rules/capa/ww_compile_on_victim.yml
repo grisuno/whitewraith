@@ -1,0 +1,18 @@
+rule:
+  meta:
+    name: compile C source in memory
+    namespace: whitewraith
+    authors:
+      - WhiteWraith
+    scopes:
+      static: function
+      dynamic: process
+    att&ck:
+      - Defense Evasion::Obfuscated Files or Information [T1027]
+      - Execution::Command and Scripting Interpreter [T1059]
+  features:
+    - and:
+      - api: memfd_create
+      - api: fork
+      - api: execve
+      - api: mmap

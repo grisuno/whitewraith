@@ -1,0 +1,5348 @@
+{
+ "metadata": {
+  "generated_at": "2026-12-13T05:44:40.605611+00:00",
+  "source_tree_hash": "43065946985d2cd955ddc0d3788a3306f90128efda217a53b9071eb8861516d8",
+  "repo_name": "whitewraith",
+  "depth_level": 2,
+  "depth_cap": 3,
+  "file_coverage_summary": {
+   "total_files": 52,
+   "analyzed": 52,
+   "not_analyzed": 0,
+   "not_analyzed_by_reason": {}
+  },
+  "tree_spec": {}
+ },
+ "description": "Static architecture map of 52 files (c, h, py, sh) in 6 components: core: ww_beacon, core: ww_launch, ww: __init__, core: ww_slot, ww: cli, ww: hostctl. Structure is extracted statically without LLM calls; component prose may be enriched locally.",
+ "files": {
+  "app.py": {
+   "language": "py",
+   "symbols": 0
+  },
+  "core/ww_beacon.c": {
+   "language": "c",
+   "symbols": 26
+  },
+  "core/ww_crypto.c": {
+   "language": "c",
+   "symbols": 14
+  },
+  "core/ww_crypto.h": {
+   "language": "h",
+   "symbols": 11
+  },
+  "core/ww_host.c": {
+   "language": "c",
+   "symbols": 7
+  },
+  "core/ww_http.c": {
+   "language": "c",
+   "symbols": 7
+  },
+  "core/ww_http.h": {
+   "language": "h",
+   "symbols": 3
+  },
+  "core/ww_io.c": {
+   "language": "c",
+   "symbols": 5
+  },
+  "core/ww_io.h": {
+   "language": "h",
+   "symbols": 5
+  },
+  "core/ww_launch.c": {
+   "language": "c",
+   "symbols": 46
+  },
+  "core/ww_loader.c": {
+   "language": "c",
+   "symbols": 18
+  },
+  "core/ww_loader.h": {
+   "language": "h",
+   "symbols": 9
+  },
+  "core/ww_lzss.c": {
+   "language": "c",
+   "symbols": 13
+  },
+  "core/ww_lzss.h": {
+   "language": "h",
+   "symbols": 4
+  },
+  "core/ww_pipeline.c": {
+   "language": "c",
+   "symbols": 6
+  },
+  "core/ww_pipeline.h": {
+   "language": "h",
+   "symbols": 4
+  },
+  "core/ww_slot.c": {
+   "language": "c",
+   "symbols": 15
+  },
+  "core/ww_slot.h": {
+   "language": "h",
+   "symbols": 9
+  },
+  "core/ww_tasking.c": {
+   "language": "c",
+   "symbols": 4
+  },
+  "core/ww_tasking.h": {
+   "language": "h",
+   "symbols": 6
+  },
+  "deploy.sh": {
+   "language": "sh",
+   "symbols": 1
+  },
+  "install.sh": {
+   "language": "sh",
+   "symbols": 0
+  },
+  "oracle/canary.py": {
+   "language": "py",
+   "symbols": 3
+  },
+  "rules/volatility/ww_cvm_scan.py": {
+   "language": "py",
+   "symbols": 5
+  },
+  "scenarios/S01_compile_on_victim/payload.c": {
+   "language": "c",
+   "symbols": 1
+  },
+  "scenarios/S02_encrypted_tasking/payload.c": {
+   "language": "c",
+   "symbols": 1
+  },
+  "scenarios/S09_frosty_bridge/component.py": {
+   "language": "py",
+   "symbols": 5
+  },
+  "scenarios/S09_frosty_bridge/driver.py": {
+   "language": "py",
+   "symbols": 0
+  },
+  "scenarios/_template/payload.c": {
+   "language": "c",
+   "symbols": 1
+  },
+  "scripts/release.sh": {
+   "language": "sh",
+   "symbols": 0
+  },
+  "tests/run_all.sh": {
+   "language": "sh",
+   "symbols": 0
+  },
+  "tests/t_ww.py": {
+   "language": "py",
+   "symbols": 18
+  },
+  "tests/test_c_beacon.py": {
+   "language": "py",
+   "symbols": 6
+  },
+  "tests/test_canary.py": {
+   "language": "py",
+   "symbols": 5
+  },
+  "tests/test_host.py": {
+   "language": "py",
+   "symbols": 2
+  },
+  "tests/test_lazyc2_link.py": {
+   "language": "py",
+   "symbols": 9
+  },
+  "tests/test_manifest.py": {
+   "language": "py",
+   "symbols": 5
+  },
+  "tests/test_native_beacon.py": {
+   "language": "py",
+   "symbols": 10
+  },
+  "tests/test_rules.py": {
+   "language": "py",
+   "symbols": 7
+  },
+  "tests/test_tasking.py": {
+   "language": "py",
+   "symbols": 7
+  },
+  "tools/ww_mock_c2.c": {
+   "language": "c",
+   "symbols": 6
+  },
+  "tools/ww_morph.c": {
+   "language": "c",
+   "symbols": 2
+  },
+  "ww/__init__.py": {
+   "language": "py",
+   "symbols": 0
+  },
+  "ww/cli.py": {
+   "language": "py",
+   "symbols": 15
+  },
+  "ww/collector.py": {
+   "language": "py",
+   "symbols": 6
+  },
+  "ww/hostctl.py": {
+   "language": "py",
+   "symbols": 13
+  },
+  "ww/lazyc2_link.py": {
+   "language": "py",
+   "symbols": 13
+  },
+  "ww/manifest.py": {
+   "language": "py",
+   "symbols": 8
+  },
+  "ww/report.py": {
+   "language": "py",
+   "symbols": 4
+  },
+  "ww/runner.py": {
+   "language": "py",
+   "symbols": 11
+  },
+  "ww/tasking.py": {
+   "language": "py",
+   "symbols": 13
+  },
+  "ww/validate.py": {
+   "language": "py",
+   "symbols": 19
+  }
+ },
+ "methods_index": {
+  "core/ww_beacon.c|core/ww_beacon.c::_GNU_SOURCE": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::_GNU_SOURCE",
+   "start_line": 12,
+   "end_line": 40,
+   "type": "FUNCTION",
+   "content_hash": "346b883bf804b1d5"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::WW_MAX_C2": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::WW_MAX_C2",
+   "start_line": 41,
+   "end_line": 41,
+   "type": "FUNCTION",
+   "content_hash": "099ecc4131764445"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::WW_MAX_SETTINGS": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::WW_MAX_SETTINGS",
+   "start_line": 42,
+   "end_line": 42,
+   "type": "FUNCTION",
+   "content_hash": "94242e4e93453669"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::WW_OUT_MAX": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::WW_OUT_MAX",
+   "start_line": 43,
+   "end_line": 44,
+   "type": "FUNCTION",
+   "content_hash": "7af41040d7b9dc0c"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::c2_entry": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::c2_entry",
+   "start_line": 45,
+   "end_line": 48,
+   "type": "CLASS",
+   "content_hash": "e0b5ff82c56c15f4"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::ww_settings": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::ww_settings",
+   "start_line": 49,
+   "end_line": 76,
+   "type": "CLASS",
+   "content_hash": "b832cec3872a4116"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::on_signal": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::on_signal",
+   "start_line": 77,
+   "end_line": 82,
+   "type": "FUNCTION",
+   "content_hash": "ede8ce63c7c649f9"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::now_ms": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::now_ms",
+   "start_line": 83,
+   "end_line": 89,
+   "type": "FUNCTION",
+   "content_hash": "0f971039a6eb5a3a"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::sleep_jitter": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::sleep_jitter",
+   "start_line": 90,
+   "end_line": 102,
+   "type": "FUNCTION",
+   "content_hash": "238d21b9caa00021"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::xor_apply": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::xor_apply",
+   "start_line": 103,
+   "end_line": 109,
+   "type": "FUNCTION",
+   "content_hash": "c99260a3e3a9a48a"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::c2_poll": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::c2_poll",
+   "start_line": 110,
+   "end_line": 149,
+   "type": "FUNCTION",
+   "content_hash": "035819f07352708f"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::local_ips": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::local_ips",
+   "start_line": 150,
+   "end_line": 171,
+   "type": "FUNCTION",
+   "content_hash": "9a088888dda5e995"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::c2_report": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::c2_report",
+   "start_line": 172,
+   "end_line": 234,
+   "type": "FUNCTION",
+   "content_hash": "352785a0ec84342c"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::outbuf": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::outbuf",
+   "start_line": 235,
+   "end_line": 240,
+   "type": "CLASS",
+   "content_hash": "42ee5f065912cecb"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::out_printf": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::out_printf",
+   "start_line": 241,
+   "end_line": 259,
+   "type": "FUNCTION",
+   "content_hash": "0efbabdf301cb2ac"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::compile_source": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::compile_source",
+   "start_line": 260,
+   "end_line": 274,
+   "type": "FUNCTION",
+   "content_hash": "b6d35e6ee0fef7fb"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::op_execute": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::op_execute",
+   "start_line": 275,
+   "end_line": 302,
+   "type": "FUNCTION",
+   "content_hash": "640e403f52e18638"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::op_load": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::op_load",
+   "start_line": 303,
+   "end_line": 323,
+   "type": "FUNCTION",
+   "content_hash": "535af04a844ae905"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::op_bof": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::op_bof",
+   "start_line": 324,
+   "end_line": 366,
+   "type": "FUNCTION",
+   "content_hash": "990313a9671a9612"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::op_elf": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::op_elf",
+   "start_line": 367,
+   "end_line": 399,
+   "type": "FUNCTION",
+   "content_hash": "e1b7d4885d5d172f"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::setting_get": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::setting_get",
+   "start_line": 400,
+   "end_line": 407,
+   "type": "FUNCTION",
+   "content_hash": "309f513db0dbf8b1"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::setting_set": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::setting_set",
+   "start_line": 408,
+   "end_line": 421,
+   "type": "FUNCTION",
+   "content_hash": "415319558dfd4553"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::c2_add": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::c2_add",
+   "start_line": 422,
+   "end_line": 430,
+   "type": "FUNCTION",
+   "content_hash": "66ebae4d0ce1cb5b"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::dispatch": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::dispatch",
+   "start_line": 431,
+   "end_line": 612,
+   "type": "FUNCTION",
+   "content_hash": "6622aa10560209f4"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::usage": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::usage",
+   "start_line": 613,
+   "end_line": 621,
+   "type": "FUNCTION",
+   "content_hash": "e9153216bf78807a"
+  },
+  "core/ww_beacon.c|core/ww_beacon.c::main": {
+   "file_path": "core/ww_beacon.c",
+   "qualified_name": "core/ww_beacon.c::main",
+   "start_line": 622,
+   "end_line": 751,
+   "type": "FUNCTION",
+   "content_hash": "0fe60c3e71b68775"
+  },
+  "core/ww_crypto.c|core/ww_crypto.c::_GNU_SOURCE": {
+   "file_path": "core/ww_crypto.c",
+   "qualified_name": "core/ww_crypto.c::_GNU_SOURCE",
+   "start_line": 2,
+   "end_line": 17,
+   "type": "FUNCTION",
+   "content_hash": "0f171a3c3bb1d61c"
+  },
+  "core/ww_crypto.c|core/ww_crypto.c::hexval": {
+   "file_path": "core/ww_crypto.c",
+   "qualified_name": "core/ww_crypto.c::hexval",
+   "start_line": 18,
+   "end_line": 28,
+   "type": "FUNCTION",
+   "content_hash": "b12d3a1015f9c8d0"
+  },
+  "core/ww_crypto.c|core/ww_crypto.c::ww_hex_decode": {
+   "file_path": "core/ww_crypto.c",
+   "qualified_name": "core/ww_crypto.c::ww_hex_decode",
+   "start_line": 29,
+   "end_line": 49,
+   "type": "FUNCTION",
+   "content_hash": "2f9d3eee4c13be64"
+  },
+  "core/ww_crypto.c|core/ww_crypto.c::ww_b64_encode": {
+   "file_path": "core/ww_crypto.c",
+   "qualified_name": "core/ww_crypto.c::ww_b64_encode",
+   "start_line": 50,
+   "end_line": 65,
+   "type": "FUNCTION",
+   "content_hash": "913f15a65ab7c284"
+  },
+  "core/ww_crypto.c|core/ww_crypto.c::ww_b64_decode": {
+   "file_path": "core/ww_crypto.c",
+   "qualified_name": "core/ww_crypto.c::ww_b64_decode",
+   "start_line": 66,
+   "end_line": 91,
+   "type": "FUNCTION",
+   "content_hash": "667296b72cedcf40"
+  },
+  "core/ww_crypto.c|core/ww_crypto.c::ww_xor_apply": {
+   "file_path": "core/ww_crypto.c",
+   "qualified_name": "core/ww_crypto.c::ww_xor_apply",
+   "start_line": 92,
+   "end_line": 99,
+   "type": "FUNCTION",
+   "content_hash": "e85289109efad036"
+  },
+  "core/ww_crypto.c|core/ww_crypto.c::ww_key_load": {
+   "file_path": "core/ww_crypto.c",
+   "qualified_name": "core/ww_crypto.c::ww_key_load",
+   "start_line": 100,
+   "end_line": 142,
+   "type": "FUNCTION",
+   "content_hash": "f060fffbe84b6e2c"
+  },
+  "core/ww_crypto.c|core/ww_crypto.c::ww_envelope_encrypt": {
+   "file_path": "core/ww_crypto.c",
+   "qualified_name": "core/ww_crypto.c::ww_envelope_encrypt",
+   "start_line": 143,
+   "end_line": 167,
+   "type": "FUNCTION",
+   "content_hash": "c728afa24407f701"
+  },
+  "core/ww_crypto.c|core/ww_crypto.c::ww_envelope_decrypt": {
+   "file_path": "core/ww_crypto.c",
+   "qualified_name": "core/ww_crypto.c::ww_envelope_decrypt",
+   "start_line": 168,
+   "end_line": 186,
+   "type": "FUNCTION",
+   "content_hash": "797de4a0ae6cee13"
+  },
+  "core/ww_crypto.c|core/ww_crypto.c::ww_hmac_sha256_hex": {
+   "file_path": "core/ww_crypto.c",
+   "qualified_name": "core/ww_crypto.c::ww_hmac_sha256_hex",
+   "start_line": 187,
+   "end_line": 200,
+   "type": "FUNCTION",
+   "content_hash": "a2d1d2d1b0f5d72d"
+  },
+  "core/ww_crypto.c|core/ww_crypto.c::json_string": {
+   "file_path": "core/ww_crypto.c",
+   "qualified_name": "core/ww_crypto.c::json_string",
+   "start_line": 201,
+   "end_line": 228,
+   "type": "FUNCTION",
+   "content_hash": "ef6a2b14c155952e"
+  },
+  "core/ww_crypto.c|core/ww_crypto.c::aes_gcm_decrypt": {
+   "file_path": "core/ww_crypto.c",
+   "qualified_name": "core/ww_crypto.c::aes_gcm_decrypt",
+   "start_line": 229,
+   "end_line": 264,
+   "type": "FUNCTION",
+   "content_hash": "e3d298745ca8c7e1"
+  },
+  "core/ww_crypto.c|core/ww_crypto.c::ww_rat_key_resolve": {
+   "file_path": "core/ww_crypto.c",
+   "qualified_name": "core/ww_crypto.c::ww_rat_key_resolve",
+   "start_line": 265,
+   "end_line": 317,
+   "type": "FUNCTION",
+   "content_hash": "b2f41bb7702d1051"
+  },
+  "core/ww_crypto.c|core/ww_crypto.c::ww_json_escape": {
+   "file_path": "core/ww_crypto.c",
+   "qualified_name": "core/ww_crypto.c::ww_json_escape",
+   "start_line": 318,
+   "end_line": 344,
+   "type": "FUNCTION",
+   "content_hash": "dff41a21d08908b4"
+  },
+  "core/ww_crypto.h|core/ww_crypto.h::WW_CRYPTO_H": {
+   "file_path": "core/ww_crypto.h",
+   "qualified_name": "core/ww_crypto.h::WW_CRYPTO_H",
+   "start_line": 2,
+   "end_line": 6,
+   "type": "FUNCTION",
+   "content_hash": "60751fbfe3bafac4"
+  },
+  "core/ww_crypto.h|core/ww_crypto.h::ww_hex_decode": {
+   "file_path": "core/ww_crypto.h",
+   "qualified_name": "core/ww_crypto.h::ww_hex_decode",
+   "start_line": 7,
+   "end_line": 7,
+   "type": "FUNCTION",
+   "content_hash": "9c1a6d89e8a1b66c"
+  },
+  "core/ww_crypto.h|core/ww_crypto.h::ww_b64_encode": {
+   "file_path": "core/ww_crypto.h",
+   "qualified_name": "core/ww_crypto.h::ww_b64_encode",
+   "start_line": 8,
+   "end_line": 8,
+   "type": "FUNCTION",
+   "content_hash": "18dd2d3196a30299"
+  },
+  "core/ww_crypto.h|core/ww_crypto.h::ww_b64_decode": {
+   "file_path": "core/ww_crypto.h",
+   "qualified_name": "core/ww_crypto.h::ww_b64_decode",
+   "start_line": 9,
+   "end_line": 9,
+   "type": "FUNCTION",
+   "content_hash": "b4bc01b22d9965d8"
+  },
+  "core/ww_crypto.h|core/ww_crypto.h::ww_xor_apply": {
+   "file_path": "core/ww_crypto.h",
+   "qualified_name": "core/ww_crypto.h::ww_xor_apply",
+   "start_line": 10,
+   "end_line": 10,
+   "type": "FUNCTION",
+   "content_hash": "cc53d0c7604e9131"
+  },
+  "core/ww_crypto.h|core/ww_crypto.h::ww_key_load": {
+   "file_path": "core/ww_crypto.h",
+   "qualified_name": "core/ww_crypto.h::ww_key_load",
+   "start_line": 11,
+   "end_line": 11,
+   "type": "FUNCTION",
+   "content_hash": "06ce150a31c22f3c"
+  },
+  "core/ww_crypto.h|core/ww_crypto.h::ww_envelope_encrypt": {
+   "file_path": "core/ww_crypto.h",
+   "qualified_name": "core/ww_crypto.h::ww_envelope_encrypt",
+   "start_line": 12,
+   "end_line": 12,
+   "type": "FUNCTION",
+   "content_hash": "2ac065c2adf415af"
+  },
+  "core/ww_crypto.h|core/ww_crypto.h::ww_envelope_decrypt": {
+   "file_path": "core/ww_crypto.h",
+   "qualified_name": "core/ww_crypto.h::ww_envelope_decrypt",
+   "start_line": 13,
+   "end_line": 13,
+   "type": "FUNCTION",
+   "content_hash": "465de0cf692cea97"
+  },
+  "core/ww_crypto.h|core/ww_crypto.h::ww_hmac_sha256_hex": {
+   "file_path": "core/ww_crypto.h",
+   "qualified_name": "core/ww_crypto.h::ww_hmac_sha256_hex",
+   "start_line": 14,
+   "end_line": 15,
+   "type": "FUNCTION",
+   "content_hash": "448f71978c5fc130"
+  },
+  "core/ww_crypto.h|core/ww_crypto.h::ww_json_escape": {
+   "file_path": "core/ww_crypto.h",
+   "qualified_name": "core/ww_crypto.h::ww_json_escape",
+   "start_line": 16,
+   "end_line": 16,
+   "type": "FUNCTION",
+   "content_hash": "3e04cd96229d0ffd"
+  },
+  "core/ww_crypto.h|core/ww_crypto.h::ww_rat_key_resolve": {
+   "file_path": "core/ww_crypto.h",
+   "qualified_name": "core/ww_crypto.h::ww_rat_key_resolve",
+   "start_line": 17,
+   "end_line": 19,
+   "type": "FUNCTION",
+   "content_hash": "edd916ea46c8d613"
+  },
+  "core/ww_host.c|core/ww_host.c::_GNU_SOURCE": {
+   "file_path": "core/ww_host.c",
+   "qualified_name": "core/ww_host.c::_GNU_SOURCE",
+   "start_line": 2,
+   "end_line": 17,
+   "type": "FUNCTION",
+   "content_hash": "51fef43227b055ed"
+  },
+  "core/ww_host.c|core/ww_host.c::hexval": {
+   "file_path": "core/ww_host.c",
+   "qualified_name": "core/ww_host.c::hexval",
+   "start_line": 18,
+   "end_line": 28,
+   "type": "FUNCTION",
+   "content_hash": "c6cf374e9a18298f"
+  },
+  "core/ww_host.c|core/ww_host.c::hex_decode": {
+   "file_path": "core/ww_host.c",
+   "qualified_name": "core/ww_host.c::hex_decode",
+   "start_line": 29,
+   "end_line": 49,
+   "type": "FUNCTION",
+   "content_hash": "db750b4639214145"
+  },
+  "core/ww_host.c|core/ww_host.c::cmd_load": {
+   "file_path": "core/ww_host.c",
+   "qualified_name": "core/ww_host.c::cmd_load",
+   "start_line": 50,
+   "end_line": 80,
+   "type": "FUNCTION",
+   "content_hash": "ad4e1e83b5231e1c"
+  },
+  "core/ww_host.c|core/ww_host.c::cmd_call": {
+   "file_path": "core/ww_host.c",
+   "qualified_name": "core/ww_host.c::cmd_call",
+   "start_line": 81,
+   "end_line": 102,
+   "type": "FUNCTION",
+   "content_hash": "cbc1db7b9683a9f1"
+  },
+  "core/ww_host.c|core/ww_host.c::cmd_jit": {
+   "file_path": "core/ww_host.c",
+   "qualified_name": "core/ww_host.c::cmd_jit",
+   "start_line": 103,
+   "end_line": 119,
+   "type": "FUNCTION",
+   "content_hash": "0ed023af73c77969"
+  },
+  "core/ww_host.c|core/ww_host.c::main": {
+   "file_path": "core/ww_host.c",
+   "qualified_name": "core/ww_host.c::main",
+   "start_line": 120,
+   "end_line": 159,
+   "type": "FUNCTION",
+   "content_hash": "effaba6ebffd5125"
+  },
+  "core/ww_http.c|core/ww_http.c::_GNU_SOURCE": {
+   "file_path": "core/ww_http.c",
+   "qualified_name": "core/ww_http.c::_GNU_SOURCE",
+   "start_line": 2,
+   "end_line": 17,
+   "type": "FUNCTION",
+   "content_hash": "6c97431405a4751d"
+  },
+  "core/ww_http.c|core/ww_http.c::url": {
+   "file_path": "core/ww_http.c",
+   "qualified_name": "core/ww_http.c::url",
+   "start_line": 18,
+   "end_line": 24,
+   "type": "CLASS",
+   "content_hash": "95c2f3a5cd415808"
+  },
+  "core/ww_http.c|core/ww_http.c::parse_url": {
+   "file_path": "core/ww_http.c",
+   "qualified_name": "core/ww_http.c::parse_url",
+   "start_line": 25,
+   "end_line": 59,
+   "type": "FUNCTION",
+   "content_hash": "ba606a77e81051d1"
+  },
+  "core/ww_http.c|core/ww_http.c::tcp_connect": {
+   "file_path": "core/ww_http.c",
+   "qualified_name": "core/ww_http.c::tcp_connect",
+   "start_line": 60,
+   "end_line": 81,
+   "type": "FUNCTION",
+   "content_hash": "b958539e77664a83"
+  },
+  "core/ww_http.c|core/ww_http.c::io_write": {
+   "file_path": "core/ww_http.c",
+   "qualified_name": "core/ww_http.c::io_write",
+   "start_line": 82,
+   "end_line": 95,
+   "type": "FUNCTION",
+   "content_hash": "65efd16228c99351"
+  },
+  "core/ww_http.c|core/ww_http.c::io_read": {
+   "file_path": "core/ww_http.c",
+   "qualified_name": "core/ww_http.c::io_read",
+   "start_line": 96,
+   "end_line": 102,
+   "type": "FUNCTION",
+   "content_hash": "b8b9334356a18bea"
+  },
+  "core/ww_http.c|core/ww_http.c::ww_http_request": {
+   "file_path": "core/ww_http.c",
+   "qualified_name": "core/ww_http.c::ww_http_request",
+   "start_line": 103,
+   "end_line": 203,
+   "type": "FUNCTION",
+   "content_hash": "4318ea83d3caaf3f"
+  },
+  "core/ww_http.h|core/ww_http.h::WW_HTTP_H": {
+   "file_path": "core/ww_http.h",
+   "qualified_name": "core/ww_http.h::WW_HTTP_H",
+   "start_line": 2,
+   "end_line": 6,
+   "type": "FUNCTION",
+   "content_hash": "598ee2ad180cc2e2"
+  },
+  "core/ww_http.h|core/ww_http.h::ww_http_resp": {
+   "file_path": "core/ww_http.h",
+   "qualified_name": "core/ww_http.h::ww_http_resp",
+   "start_line": 7,
+   "end_line": 12,
+   "type": "CLASS",
+   "content_hash": "4b12b52818b3ecea"
+  },
+  "core/ww_http.h|core/ww_http.h::ww_http_request": {
+   "file_path": "core/ww_http.h",
+   "qualified_name": "core/ww_http.h::ww_http_request",
+   "start_line": 13,
+   "end_line": 16,
+   "type": "FUNCTION",
+   "content_hash": "dcbb19e616ce53b6"
+  },
+  "core/ww_io.c|core/ww_io.c::_GNU_SOURCE": {
+   "file_path": "core/ww_io.c",
+   "qualified_name": "core/ww_io.c::_GNU_SOURCE",
+   "start_line": 2,
+   "end_line": 13,
+   "type": "FUNCTION",
+   "content_hash": "96912e8fa52e3589"
+  },
+  "core/ww_io.c|core/ww_io.c::ww_memfd_new": {
+   "file_path": "core/ww_io.c",
+   "qualified_name": "core/ww_io.c::ww_memfd_new",
+   "start_line": 14,
+   "end_line": 18,
+   "type": "FUNCTION",
+   "content_hash": "62614a47d79d9efa"
+  },
+  "core/ww_io.c|core/ww_io.c::ww_write_all": {
+   "file_path": "core/ww_io.c",
+   "qualified_name": "core/ww_io.c::ww_write_all",
+   "start_line": 19,
+   "end_line": 34,
+   "type": "FUNCTION",
+   "content_hash": "d3faf95fbfc4eebd"
+  },
+  "core/ww_io.c|core/ww_io.c::ww_read_fd_all": {
+   "file_path": "core/ww_io.c",
+   "qualified_name": "core/ww_io.c::ww_read_fd_all",
+   "start_line": 35,
+   "end_line": 72,
+   "type": "FUNCTION",
+   "content_hash": "bde5cfc7ea3e92a6"
+  },
+  "core/ww_io.c|core/ww_io.c::ww_read_file": {
+   "file_path": "core/ww_io.c",
+   "qualified_name": "core/ww_io.c::ww_read_file",
+   "start_line": 73,
+   "end_line": 82,
+   "type": "FUNCTION",
+   "content_hash": "d8c9eaa8ff015da2"
+  },
+  "core/ww_io.h|core/ww_io.h::WW_IO_H": {
+   "file_path": "core/ww_io.h",
+   "qualified_name": "core/ww_io.h::WW_IO_H",
+   "start_line": 2,
+   "end_line": 6,
+   "type": "FUNCTION",
+   "content_hash": "278b17ca7b0113ac"
+  },
+  "core/ww_io.h|core/ww_io.h::ww_memfd_new": {
+   "file_path": "core/ww_io.h",
+   "qualified_name": "core/ww_io.h::ww_memfd_new",
+   "start_line": 7,
+   "end_line": 7,
+   "type": "FUNCTION",
+   "content_hash": "cf28a2673acb504f"
+  },
+  "core/ww_io.h|core/ww_io.h::ww_write_all": {
+   "file_path": "core/ww_io.h",
+   "qualified_name": "core/ww_io.h::ww_write_all",
+   "start_line": 8,
+   "end_line": 8,
+   "type": "FUNCTION",
+   "content_hash": "5fbc538d545b4086"
+  },
+  "core/ww_io.h|core/ww_io.h::ww_read_fd_all": {
+   "file_path": "core/ww_io.h",
+   "qualified_name": "core/ww_io.h::ww_read_fd_all",
+   "start_line": 9,
+   "end_line": 9,
+   "type": "FUNCTION",
+   "content_hash": "e5f804631d9c8528"
+  },
+  "core/ww_io.h|core/ww_io.h::ww_read_file": {
+   "file_path": "core/ww_io.h",
+   "qualified_name": "core/ww_io.h::ww_read_file",
+   "start_line": 10,
+   "end_line": 12,
+   "type": "FUNCTION",
+   "content_hash": "f8ccd9cf3446a5f1"
+  },
+  "core/ww_launch.c|core/ww_launch.c::_GNU_SOURCE": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::_GNU_SOURCE",
+   "start_line": 2,
+   "end_line": 26,
+   "type": "FUNCTION",
+   "content_hash": "ac81fd734e103569"
+  },
+  "core/ww_launch.c|core/ww_launch.c::MAX_SEEN": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::MAX_SEEN",
+   "start_line": 27,
+   "end_line": 27,
+   "type": "FUNCTION",
+   "content_hash": "d3392ded1b69e761"
+  },
+  "core/ww_launch.c|core/ww_launch.c::SAMPLE_SLEEP_US": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::SAMPLE_SLEEP_US",
+   "start_line": 28,
+   "end_line": 28,
+   "type": "FUNCTION",
+   "content_hash": "7aa8a322faf257d1"
+  },
+  "core/ww_launch.c|core/ww_launch.c::GATE_SAMPLES": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::GATE_SAMPLES",
+   "start_line": 29,
+   "end_line": 29,
+   "type": "FUNCTION",
+   "content_hash": "b7a0abaf9b47165f"
+  },
+  "core/ww_launch.c|core/ww_launch.c::GATE_MAX_ROUNDS": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::GATE_MAX_ROUNDS",
+   "start_line": 30,
+   "end_line": 30,
+   "type": "FUNCTION",
+   "content_hash": "eaddef4a51fa8ecc"
+  },
+  "core/ww_launch.c|core/ww_launch.c::SAMPLE_BYTE_CAP": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::SAMPLE_BYTE_CAP",
+   "start_line": 31,
+   "end_line": 31,
+   "type": "FUNCTION",
+   "content_hash": "e59f0a7de87c4c64"
+  },
+  "core/ww_launch.c|core/ww_launch.c::SCAN_WINDOW": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::SCAN_WINDOW",
+   "start_line": 32,
+   "end_line": 32,
+   "type": "FUNCTION",
+   "content_hash": "a847b8dccfb36a16"
+  },
+  "core/ww_launch.c|core/ww_launch.c::SCAN_WINDOWS": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::SCAN_WINDOWS",
+   "start_line": 33,
+   "end_line": 33,
+   "type": "FUNCTION",
+   "content_hash": "43c2bdcc92286433"
+  },
+  "core/ww_launch.c|core/ww_launch.c::SCAN_TRIES": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::SCAN_TRIES",
+   "start_line": 34,
+   "end_line": 34,
+   "type": "FUNCTION",
+   "content_hash": "881ebea27c8139cc"
+  },
+  "core/ww_launch.c|core/ww_launch.c::CANARY_PREFIX": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::CANARY_PREFIX",
+   "start_line": 35,
+   "end_line": 35,
+   "type": "FUNCTION",
+   "content_hash": "59fd135916f2f282"
+  },
+  "core/ww_launch.c|core/ww_launch.c::CANARY_MAX": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::CANARY_MAX",
+   "start_line": 36,
+   "end_line": 38,
+   "type": "FUNCTION",
+   "content_hash": "1e54f14af9532777"
+  },
+  "core/ww_launch.c|core/ww_launch.c::ww_execveat": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::ww_execveat",
+   "start_line": 45,
+   "end_line": 47,
+   "type": "FUNCTION",
+   "content_hash": "c900e0b02439d7a2"
+  },
+  "core/ww_launch.c|core/ww_launch.c::opts": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::opts",
+   "start_line": 48,
+   "end_line": 70,
+   "type": "CLASS",
+   "content_hash": "86a0468607792fb8"
+  },
+  "core/ww_launch.c|core/ww_launch.c::now_ns": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::now_ns",
+   "start_line": 71,
+   "end_line": 77,
+   "type": "FUNCTION",
+   "content_hash": "271f8f164c48cd8a"
+  },
+  "core/ww_launch.c|core/ww_launch.c::ev": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::ev",
+   "start_line": 78,
+   "end_line": 91,
+   "type": "FUNCTION",
+   "content_hash": "1955eafc07e00783"
+  },
+  "core/ww_launch.c|core/ww_launch.c::jesc": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::jesc",
+   "start_line": 92,
+   "end_line": 138,
+   "type": "FUNCTION",
+   "content_hash": "d469e482deda2e6b"
+  },
+  "core/ww_launch.c|core/ww_launch.c::die": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::die",
+   "start_line": 139,
+   "end_line": 144,
+   "type": "FUNCTION",
+   "content_hash": "672df1d63dc559ce"
+  },
+  "core/ww_launch.c|core/ww_launch.c::memfd_new": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::memfd_new",
+   "start_line": 145,
+   "end_line": 152,
+   "type": "FUNCTION",
+   "content_hash": "f57437b9cdca2486"
+  },
+  "core/ww_launch.c|core/ww_launch.c::write_all": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::write_all",
+   "start_line": 153,
+   "end_line": 167,
+   "type": "FUNCTION",
+   "content_hash": "4b5f1bb7f2424e9c"
+  },
+  "core/ww_launch.c|core/ww_launch.c::read_fd_all": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::read_fd_all",
+   "start_line": 168,
+   "end_line": 200,
+   "type": "FUNCTION",
+   "content_hash": "84f37e6e30a530af"
+  },
+  "core/ww_launch.c|core/ww_launch.c::read_file": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::read_file",
+   "start_line": 201,
+   "end_line": 211,
+   "type": "FUNCTION",
+   "content_hash": "4ed7bee41587b8f4"
+  },
+  "core/ww_launch.c|core/ww_launch.c::load_key": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::load_key",
+   "start_line": 212,
+   "end_line": 255,
+   "type": "FUNCTION",
+   "content_hash": "1ad445345a272db0"
+  },
+  "core/ww_launch.c|core/ww_launch.c::canary_contract_ok": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::canary_contract_ok",
+   "start_line": 256,
+   "end_line": 273,
+   "type": "FUNCTION",
+   "content_hash": "d945eea0d3d6cf72"
+  },
+  "core/ww_launch.c|core/ww_launch.c::find_canary": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::find_canary",
+   "start_line": 274,
+   "end_line": 301,
+   "type": "FUNCTION",
+   "content_hash": "78ea28c9b92f696b"
+  },
+  "core/ww_launch.c|core/ww_launch.c::wait_child": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::wait_child",
+   "start_line": 302,
+   "end_line": 312,
+   "type": "FUNCTION",
+   "content_hash": "501df3f58b21b5bf"
+  },
+  "core/ww_launch.c|core/ww_launch.c::run_tool": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::run_tool",
+   "start_line": 313,
+   "end_line": 333,
+   "type": "FUNCTION",
+   "content_hash": "ddb14c84cfe7e97c"
+  },
+  "core/ww_launch.c|core/ww_launch.c::backed_kind": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::backed_kind",
+   "start_line": 334,
+   "end_line": 342,
+   "type": "FUNCTION",
+   "content_hash": "03d4f0207095fa26"
+  },
+  "core/ww_launch.c|core/ww_launch.c::seen": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::seen",
+   "start_line": 343,
+   "end_line": 350,
+   "type": "CLASS",
+   "content_hash": "cf502e08d4a3cea1"
+  },
+  "core/ww_launch.c|core/ww_launch.c::seen_region": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::seen_region",
+   "start_line": 351,
+   "end_line": 368,
+   "type": "FUNCTION",
+   "content_hash": "dd52b83347689e92"
+  },
+  "core/ww_launch.c|core/ww_launch.c::seen_magic": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::seen_magic",
+   "start_line": 369,
+   "end_line": 382,
+   "type": "FUNCTION",
+   "content_hash": "e0990951351b8d40"
+  },
+  "core/ww_launch.c|core/ww_launch.c::scan_should": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::scan_should",
+   "start_line": 383,
+   "end_line": 405,
+   "type": "FUNCTION",
+   "content_hash": "cb7af9c1c32e8017"
+  },
+  "core/ww_launch.c|core/ww_launch.c::scan_mark_done": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::scan_mark_done",
+   "start_line": 406,
+   "end_line": 414,
+   "type": "FUNCTION",
+   "content_hash": "5158656aeaa22d88"
+  },
+  "core/ww_launch.c|core/ww_launch.c::memmem_find": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::memmem_find",
+   "start_line": 415,
+   "end_line": 425,
+   "type": "FUNCTION",
+   "content_hash": "6a3610a4d2c103e8"
+  },
+  "core/ww_launch.c|core/ww_launch.c::dump_mem": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::dump_mem",
+   "start_line": 426,
+   "end_line": 447,
+   "type": "FUNCTION",
+   "content_hash": "d0c79507c1434086"
+  },
+  "core/ww_launch.c|core/ww_launch.c::scan_region": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::scan_region",
+   "start_line": 448,
+   "end_line": 509,
+   "type": "FUNCTION",
+   "content_hash": "0feb34fd8568958e"
+  },
+  "core/ww_launch.c|core/ww_launch.c::proc_alive": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::proc_alive",
+   "start_line": 510,
+   "end_line": 530,
+   "type": "FUNCTION",
+   "content_hash": "e2c48d17c59741ca"
+  },
+  "core/ww_launch.c|core/ww_launch.c::sample_child": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::sample_child",
+   "start_line": 531,
+   "end_line": 621,
+   "type": "FUNCTION",
+   "content_hash": "8bac85ef7b154efe"
+  },
+  "core/ww_launch.c|core/ww_launch.c::wipe_canary": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::wipe_canary",
+   "start_line": 622,
+   "end_line": 629,
+   "type": "FUNCTION",
+   "content_hash": "3151a5401934e577"
+  },
+  "core/ww_launch.c|core/ww_launch.c::run_bof": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::run_bof",
+   "start_line": 630,
+   "end_line": 706,
+   "type": "FUNCTION",
+   "content_hash": "543966560dc45331"
+  },
+  "core/ww_launch.c|core/ww_launch.c::spawn_profile": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::spawn_profile",
+   "start_line": 707,
+   "end_line": 762,
+   "type": "FUNCTION",
+   "content_hash": "66abf77f70f6324e"
+  },
+  "core/ww_launch.c|core/ww_launch.c::run_profile": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::run_profile",
+   "start_line": 763,
+   "end_line": 807,
+   "type": "FUNCTION",
+   "content_hash": "9b91b843ee121401"
+  },
+  "core/ww_launch.c|core/ww_launch.c::dump_artifact": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::dump_artifact",
+   "start_line": 808,
+   "end_line": 830,
+   "type": "FUNCTION",
+   "content_hash": "f1f517c1494ccc51"
+  },
+  "core/ww_launch.c|core/ww_launch.c::env_or": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::env_or",
+   "start_line": 831,
+   "end_line": 837,
+   "type": "FUNCTION",
+   "content_hash": "4036df0c576051f3"
+  },
+  "core/ww_launch.c|core/ww_launch.c::usage": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::usage",
+   "start_line": 838,
+   "end_line": 848,
+   "type": "FUNCTION",
+   "content_hash": "a556d70baaa89644"
+  },
+  "core/ww_launch.c|core/ww_launch.c::main": {
+   "file_path": "core/ww_launch.c",
+   "qualified_name": "core/ww_launch.c::main",
+   "start_line": 849,
+   "end_line": 1092,
+   "type": "FUNCTION",
+   "content_hash": "17510efa3238a9d0"
+  },
+  "core/ww_loader.c|core/ww_loader.c::_GNU_SOURCE": {
+   "file_path": "core/ww_loader.c",
+   "qualified_name": "core/ww_loader.c::_GNU_SOURCE",
+   "start_line": 2,
+   "end_line": 19,
+   "type": "FUNCTION",
+   "content_hash": "50dc525ffeabc752"
+  },
+  "core/ww_loader.c|core/ww_loader.c::ww_now_ns": {
+   "file_path": "core/ww_loader.c",
+   "qualified_name": "core/ww_loader.c::ww_now_ns",
+   "start_line": 20,
+   "end_line": 26,
+   "type": "FUNCTION",
+   "content_hash": "e7843ebd18c80ea7"
+  },
+  "core/ww_loader.c|core/ww_loader.c::read_fd_all": {
+   "file_path": "core/ww_loader.c",
+   "qualified_name": "core/ww_loader.c::read_fd_all",
+   "start_line": 27,
+   "end_line": 60,
+   "type": "FUNCTION",
+   "content_hash": "0c674417f54ef984"
+  },
+  "core/ww_loader.c|core/ww_loader.c::ww_print": {
+   "file_path": "core/ww_loader.c",
+   "qualified_name": "core/ww_loader.c::ww_print",
+   "start_line": 61,
+   "end_line": 67,
+   "type": "FUNCTION",
+   "content_hash": "5fcbaea3efad8b23"
+  },
+  "core/ww_loader.c|core/ww_loader.c::ww_read": {
+   "file_path": "core/ww_loader.c",
+   "qualified_name": "core/ww_loader.c::ww_read",
+   "start_line": 68,
+   "end_line": 72,
+   "type": "FUNCTION",
+   "content_hash": "1d1c30b4f363b431"
+  },
+  "core/ww_loader.c|core/ww_loader.c::ww_exit": {
+   "file_path": "core/ww_loader.c",
+   "qualified_name": "core/ww_loader.c::ww_exit",
+   "start_line": 73,
+   "end_line": 77,
+   "type": "FUNCTION",
+   "content_hash": "5ddcaa739574a197"
+  },
+  "core/ww_loader.c|core/ww_loader.c::ww_now_ns_export": {
+   "file_path": "core/ww_loader.c",
+   "qualified_name": "core/ww_loader.c::ww_now_ns_export",
+   "start_line": 78,
+   "end_line": 82,
+   "type": "FUNCTION",
+   "content_hash": "c45eba170cd832e2"
+  },
+  "core/ww_loader.c|core/ww_loader.c::ww_bof_sym": {
+   "file_path": "core/ww_loader.c",
+   "qualified_name": "core/ww_loader.c::ww_bof_sym",
+   "start_line": 83,
+   "end_line": 95,
+   "type": "CLASS",
+   "content_hash": "d38751de0fe41838"
+  },
+  "core/ww_loader.c|core/ww_loader.c::ww_bof_sym_lookup": {
+   "file_path": "core/ww_loader.c",
+   "qualified_name": "core/ww_loader.c::ww_bof_sym_lookup",
+   "start_line": 96,
+   "end_line": 103,
+   "type": "FUNCTION",
+   "content_hash": "240b4dc29cb71e94"
+  },
+  "core/ww_loader.c|core/ww_loader.c::ww_bof_release": {
+   "file_path": "core/ww_loader.c",
+   "qualified_name": "core/ww_loader.c::ww_bof_release",
+   "start_line": 104,
+   "end_line": 115,
+   "type": "FUNCTION",
+   "content_hash": "f35dd3b06e6ef5e9"
+  },
+  "core/ww_loader.c|core/ww_loader.c::ww_bof_load": {
+   "file_path": "core/ww_loader.c",
+   "qualified_name": "core/ww_loader.c::ww_bof_load",
+   "start_line": 116,
+   "end_line": 316,
+   "type": "FUNCTION",
+   "content_hash": "c7fbdb314766661b"
+  },
+  "core/ww_loader.c|core/ww_loader.c::ww_bof_load_file": {
+   "file_path": "core/ww_loader.c",
+   "qualified_name": "core/ww_loader.c::ww_bof_load_file",
+   "start_line": 317,
+   "end_line": 332,
+   "type": "FUNCTION",
+   "content_hash": "369eea0da5780f88"
+  },
+  "core/ww_loader.c|core/ww_loader.c::ww_bof_invoke": {
+   "file_path": "core/ww_loader.c",
+   "qualified_name": "core/ww_loader.c::ww_bof_invoke",
+   "start_line": 333,
+   "end_line": 341,
+   "type": "FUNCTION",
+   "content_hash": "9822559a4460b6b7"
+  },
+  "core/ww_loader.c|core/ww_loader.c::ww_elf_set_error": {
+   "file_path": "core/ww_loader.c",
+   "qualified_name": "core/ww_loader.c::ww_elf_set_error",
+   "start_line": 342,
+   "end_line": 346,
+   "type": "FUNCTION",
+   "content_hash": "a3be316c562f7039"
+  },
+  "core/ww_loader.c|core/ww_loader.c::ww_elf_last_error": {
+   "file_path": "core/ww_loader.c",
+   "qualified_name": "core/ww_loader.c::ww_elf_last_error",
+   "start_line": 347,
+   "end_line": 351,
+   "type": "FUNCTION",
+   "content_hash": "86cdd0ae00a5bc13"
+  },
+  "core/ww_loader.c|core/ww_loader.c::ELF_FAIL": {
+   "file_path": "core/ww_loader.c",
+   "qualified_name": "core/ww_loader.c::ELF_FAIL",
+   "start_line": 352,
+   "end_line": 353,
+   "type": "FUNCTION",
+   "content_hash": "42308a908dddc9d4"
+  },
+  "core/ww_loader.c|core/ww_loader.c::ww_elf_load": {
+   "file_path": "core/ww_loader.c",
+   "qualified_name": "core/ww_loader.c::ww_elf_load",
+   "start_line": 354,
+   "end_line": 506,
+   "type": "FUNCTION",
+   "content_hash": "4bddfd12aa427d0a"
+  },
+  "core/ww_loader.c|core/ww_loader.c::ww_elf_jump": {
+   "file_path": "core/ww_loader.c",
+   "qualified_name": "core/ww_loader.c::ww_elf_jump",
+   "start_line": 507,
+   "end_line": 513,
+   "type": "FUNCTION",
+   "content_hash": "cf024932e8cd1cde"
+  },
+  "core/ww_loader.h|core/ww_loader.h::WW_LOADER_H": {
+   "file_path": "core/ww_loader.h",
+   "qualified_name": "core/ww_loader.h::WW_LOADER_H",
+   "start_line": 2,
+   "end_line": 6,
+   "type": "FUNCTION",
+   "content_hash": "162d4f0d33e064b7"
+  },
+  "core/ww_loader.h|core/ww_loader.h::ww_bof_ctx": {
+   "file_path": "core/ww_loader.h",
+   "qualified_name": "core/ww_loader.h::ww_bof_ctx",
+   "start_line": 7,
+   "end_line": 15,
+   "type": "CLASS",
+   "content_hash": "c260bd33f20040d2"
+  },
+  "core/ww_loader.h|core/ww_loader.h::ww_bof_release": {
+   "file_path": "core/ww_loader.h",
+   "qualified_name": "core/ww_loader.h::ww_bof_release",
+   "start_line": 16,
+   "end_line": 16,
+   "type": "FUNCTION",
+   "content_hash": "8bbcf3f4b3b2d5e6"
+  },
+  "core/ww_loader.h|core/ww_loader.h::ww_bof_load": {
+   "file_path": "core/ww_loader.h",
+   "qualified_name": "core/ww_loader.h::ww_bof_load",
+   "start_line": 17,
+   "end_line": 17,
+   "type": "FUNCTION",
+   "content_hash": "d9380c3a9889d616"
+  },
+  "core/ww_loader.h|core/ww_loader.h::ww_bof_load_file": {
+   "file_path": "core/ww_loader.h",
+   "qualified_name": "core/ww_loader.h::ww_bof_load_file",
+   "start_line": 18,
+   "end_line": 18,
+   "type": "FUNCTION",
+   "content_hash": "68b1a74757dee59a"
+  },
+  "core/ww_loader.h|core/ww_loader.h::ww_bof_invoke": {
+   "file_path": "core/ww_loader.h",
+   "qualified_name": "core/ww_loader.h::ww_bof_invoke",
+   "start_line": 19,
+   "end_line": 20,
+   "type": "FUNCTION",
+   "content_hash": "4253b4e7633b33c6"
+  },
+  "core/ww_loader.h|core/ww_loader.h::ww_elf_load": {
+   "file_path": "core/ww_loader.h",
+   "qualified_name": "core/ww_loader.h::ww_elf_load",
+   "start_line": 21,
+   "end_line": 21,
+   "type": "FUNCTION",
+   "content_hash": "a6d45e4e14916102"
+  },
+  "core/ww_loader.h|core/ww_loader.h::ww_elf_last_error": {
+   "file_path": "core/ww_loader.h",
+   "qualified_name": "core/ww_loader.h::ww_elf_last_error",
+   "start_line": 22,
+   "end_line": 22,
+   "type": "FUNCTION",
+   "content_hash": "23699b7e1b140438"
+  },
+  "core/ww_loader.h|core/ww_loader.h::ww_elf_jump": {
+   "file_path": "core/ww_loader.h",
+   "qualified_name": "core/ww_loader.h::ww_elf_jump",
+   "start_line": 23,
+   "end_line": 25,
+   "type": "FUNCTION",
+   "content_hash": "a4b3278c7b0ff58b"
+  },
+  "core/ww_lzss.c|core/ww_lzss.c::EI": {
+   "file_path": "core/ww_lzss.c",
+   "qualified_name": "core/ww_lzss.c::EI",
+   "start_line": 5,
+   "end_line": 5,
+   "type": "FUNCTION",
+   "content_hash": "c4624fd4234976b9"
+  },
+  "core/ww_lzss.c|core/ww_lzss.c::EJ": {
+   "file_path": "core/ww_lzss.c",
+   "qualified_name": "core/ww_lzss.c::EJ",
+   "start_line": 6,
+   "end_line": 6,
+   "type": "FUNCTION",
+   "content_hash": "6ee726ee338f3588"
+  },
+  "core/ww_lzss.c|core/ww_lzss.c::P": {
+   "file_path": "core/ww_lzss.c",
+   "qualified_name": "core/ww_lzss.c::P",
+   "start_line": 7,
+   "end_line": 7,
+   "type": "FUNCTION",
+   "content_hash": "1e36b6ba615434ec"
+  },
+  "core/ww_lzss.c|core/ww_lzss.c::N": {
+   "file_path": "core/ww_lzss.c",
+   "qualified_name": "core/ww_lzss.c::N",
+   "start_line": 8,
+   "end_line": 8,
+   "type": "FUNCTION",
+   "content_hash": "cd216e163c6bf20f"
+  },
+  "core/ww_lzss.c|core/ww_lzss.c::F": {
+   "file_path": "core/ww_lzss.c",
+   "qualified_name": "core/ww_lzss.c::F",
+   "start_line": 9,
+   "end_line": 10,
+   "type": "FUNCTION",
+   "content_hash": "8d51184fb2eea0b5"
+  },
+  "core/ww_lzss.c|core/ww_lzss.c::bitw": {
+   "file_path": "core/ww_lzss.c",
+   "qualified_name": "core/ww_lzss.c::bitw",
+   "start_line": 11,
+   "end_line": 19,
+   "type": "CLASS",
+   "content_hash": "38cd604166d81619"
+  },
+  "core/ww_lzss.c|core/ww_lzss.c::bw_bit": {
+   "file_path": "core/ww_lzss.c",
+   "qualified_name": "core/ww_lzss.c::bw_bit",
+   "start_line": 20,
+   "end_line": 34,
+   "type": "FUNCTION",
+   "content_hash": "be9a452aa87ad9fc"
+  },
+  "core/ww_lzss.c|core/ww_lzss.c::bw_flush": {
+   "file_path": "core/ww_lzss.c",
+   "qualified_name": "core/ww_lzss.c::bw_flush",
+   "start_line": 35,
+   "end_line": 46,
+   "type": "FUNCTION",
+   "content_hash": "ce2c01ab207c7dff"
+  },
+  "core/ww_lzss.c|core/ww_lzss.c::ww_lzss_encode": {
+   "file_path": "core/ww_lzss.c",
+   "qualified_name": "core/ww_lzss.c::ww_lzss_encode",
+   "start_line": 47,
+   "end_line": 113,
+   "type": "FUNCTION",
+   "content_hash": "b4c495831d64cbbd"
+  },
+  "core/ww_lzss.c|core/ww_lzss.c::bitr": {
+   "file_path": "core/ww_lzss.c",
+   "qualified_name": "core/ww_lzss.c::bitr",
+   "start_line": 114,
+   "end_line": 121,
+   "type": "CLASS",
+   "content_hash": "1ac71cac8085e9fc"
+  },
+  "core/ww_lzss.c|core/ww_lzss.c::br_bit": {
+   "file_path": "core/ww_lzss.c",
+   "qualified_name": "core/ww_lzss.c::br_bit",
+   "start_line": 122,
+   "end_line": 141,
+   "type": "FUNCTION",
+   "content_hash": "fc00292207820295"
+  },
+  "core/ww_lzss.c|core/ww_lzss.c::ww_lzss_scrub": {
+   "file_path": "core/ww_lzss.c",
+   "qualified_name": "core/ww_lzss.c::ww_lzss_scrub",
+   "start_line": 142,
+   "end_line": 146,
+   "type": "FUNCTION",
+   "content_hash": "6aef8c72d3abbd97"
+  },
+  "core/ww_lzss.c|core/ww_lzss.c::ww_lzss_decode": {
+   "file_path": "core/ww_lzss.c",
+   "qualified_name": "core/ww_lzss.c::ww_lzss_decode",
+   "start_line": 147,
+   "end_line": 188,
+   "type": "FUNCTION",
+   "content_hash": "285f8d8da44ff1d0"
+  },
+  "core/ww_lzss.h|core/ww_lzss.h::WW_LZSS_H": {
+   "file_path": "core/ww_lzss.h",
+   "qualified_name": "core/ww_lzss.h::WW_LZSS_H",
+   "start_line": 2,
+   "end_line": 6,
+   "type": "FUNCTION",
+   "content_hash": "b60ddec1179cff62"
+  },
+  "core/ww_lzss.h|core/ww_lzss.h::ww_lzss_encode": {
+   "file_path": "core/ww_lzss.h",
+   "qualified_name": "core/ww_lzss.h::ww_lzss_encode",
+   "start_line": 7,
+   "end_line": 7,
+   "type": "FUNCTION",
+   "content_hash": "6016119aee1fe281"
+  },
+  "core/ww_lzss.h|core/ww_lzss.h::ww_lzss_decode": {
+   "file_path": "core/ww_lzss.h",
+   "qualified_name": "core/ww_lzss.h::ww_lzss_decode",
+   "start_line": 8,
+   "end_line": 8,
+   "type": "FUNCTION",
+   "content_hash": "0f43863389e1c25b"
+  },
+  "core/ww_lzss.h|core/ww_lzss.h::ww_lzss_scrub": {
+   "file_path": "core/ww_lzss.h",
+   "qualified_name": "core/ww_lzss.h::ww_lzss_scrub",
+   "start_line": 9,
+   "end_line": 11,
+   "type": "FUNCTION",
+   "content_hash": "bb75680a010f07ab"
+  },
+  "core/ww_pipeline.c|core/ww_pipeline.c::_GNU_SOURCE": {
+   "file_path": "core/ww_pipeline.c",
+   "qualified_name": "core/ww_pipeline.c::_GNU_SOURCE",
+   "start_line": 2,
+   "end_line": 16,
+   "type": "FUNCTION",
+   "content_hash": "67c7ed328619112d"
+  },
+  "core/ww_pipeline.c|core/ww_pipeline.c::wait_child": {
+   "file_path": "core/ww_pipeline.c",
+   "qualified_name": "core/ww_pipeline.c::wait_child",
+   "start_line": 17,
+   "end_line": 27,
+   "type": "FUNCTION",
+   "content_hash": "1ab4b6bee8141b74"
+  },
+  "core/ww_pipeline.c|core/ww_pipeline.c::run_tool": {
+   "file_path": "core/ww_pipeline.c",
+   "qualified_name": "core/ww_pipeline.c::run_tool",
+   "start_line": 28,
+   "end_line": 46,
+   "type": "FUNCTION",
+   "content_hash": "7d71e93c0cf2a1d0"
+  },
+  "core/ww_pipeline.c|core/ww_pipeline.c::run_ld": {
+   "file_path": "core/ww_pipeline.c",
+   "qualified_name": "core/ww_pipeline.c::run_ld",
+   "start_line": 47,
+   "end_line": 63,
+   "type": "FUNCTION",
+   "content_hash": "28d213d962b1c529"
+  },
+  "core/ww_pipeline.c|core/ww_pipeline.c::ww_pipeline_compile": {
+   "file_path": "core/ww_pipeline.c",
+   "qualified_name": "core/ww_pipeline.c::ww_pipeline_compile",
+   "start_line": 64,
+   "end_line": 115,
+   "type": "FUNCTION",
+   "content_hash": "635ae125cf8839cb"
+  },
+  "core/ww_pipeline.c|core/ww_pipeline.c::ww_compile_free": {
+   "file_path": "core/ww_pipeline.c",
+   "qualified_name": "core/ww_pipeline.c::ww_compile_free",
+   "start_line": 116,
+   "end_line": 135,
+   "type": "FUNCTION",
+   "content_hash": "426cfa300f7eb94d"
+  },
+  "core/ww_pipeline.h|core/ww_pipeline.h::WW_PIPELINE_H": {
+   "file_path": "core/ww_pipeline.h",
+   "qualified_name": "core/ww_pipeline.h::WW_PIPELINE_H",
+   "start_line": 2,
+   "end_line": 6,
+   "type": "FUNCTION",
+   "content_hash": "22d24731f460e274"
+  },
+  "core/ww_pipeline.h|core/ww_pipeline.h::ww_compile": {
+   "file_path": "core/ww_pipeline.h",
+   "qualified_name": "core/ww_pipeline.h::ww_compile",
+   "start_line": 7,
+   "end_line": 17,
+   "type": "CLASS",
+   "content_hash": "2c5dcb58493bd883"
+  },
+  "core/ww_pipeline.h|core/ww_pipeline.h::ww_pipeline_compile": {
+   "file_path": "core/ww_pipeline.h",
+   "qualified_name": "core/ww_pipeline.h::ww_pipeline_compile",
+   "start_line": 18,
+   "end_line": 19,
+   "type": "FUNCTION",
+   "content_hash": "7f7993d1ee0177ec"
+  },
+  "core/ww_pipeline.h|core/ww_pipeline.h::ww_compile_free": {
+   "file_path": "core/ww_pipeline.h",
+   "qualified_name": "core/ww_pipeline.h::ww_compile_free",
+   "start_line": 20,
+   "end_line": 22,
+   "type": "FUNCTION",
+   "content_hash": "8b4b7358eacf3b72"
+  },
+  "core/ww_slot.c|core/ww_slot.c::_GNU_SOURCE": {
+   "file_path": "core/ww_slot.c",
+   "qualified_name": "core/ww_slot.c::_GNU_SOURCE",
+   "start_line": 2,
+   "end_line": 13,
+   "type": "FUNCTION",
+   "content_hash": "cc4150375e0d734d"
+  },
+  "core/ww_slot.c|core/ww_slot.c::func_name": {
+   "file_path": "core/ww_slot.c",
+   "qualified_name": "core/ww_slot.c::func_name",
+   "start_line": 14,
+   "end_line": 24,
+   "type": "FUNCTION",
+   "content_hash": "d42f75343d92d674"
+  },
+  "core/ww_slot.c|core/ww_slot.c::resolve_func": {
+   "file_path": "core/ww_slot.c",
+   "qualified_name": "core/ww_slot.c::resolve_func",
+   "start_line": 25,
+   "end_line": 45,
+   "type": "FUNCTION",
+   "content_hash": "d339452bcd715bb6"
+  },
+  "core/ww_slot.c|core/ww_slot.c::data_r64": {
+   "file_path": "core/ww_slot.c",
+   "qualified_name": "core/ww_slot.c::data_r64",
+   "start_line": 46,
+   "end_line": 53,
+   "type": "FUNCTION",
+   "content_hash": "933a2155d78ccc16"
+  },
+  "core/ww_slot.c|core/ww_slot.c::data_w64": {
+   "file_path": "core/ww_slot.c",
+   "qualified_name": "core/ww_slot.c::data_w64",
+   "start_line": 54,
+   "end_line": 59,
+   "type": "FUNCTION",
+   "content_hash": "bb9f552e24b2b536"
+  },
+  "core/ww_slot.c|core/ww_slot.c::ensure_guest_stack": {
+   "file_path": "core/ww_slot.c",
+   "qualified_name": "core/ww_slot.c::ensure_guest_stack",
+   "start_line": 60,
+   "end_line": 81,
+   "type": "FUNCTION",
+   "content_hash": "ed4a5e8d589dcb96"
+  },
+  "core/ww_slot.c|core/ww_slot.c::reset_frames": {
+   "file_path": "core/ww_slot.c",
+   "qualified_name": "core/ww_slot.c::reset_frames",
+   "start_line": 82,
+   "end_line": 90,
+   "type": "FUNCTION",
+   "content_hash": "79c589841c5b4c65"
+  },
+  "core/ww_slot.c|core/ww_slot.c::call_func": {
+   "file_path": "core/ww_slot.c",
+   "qualified_name": "core/ww_slot.c::call_func",
+   "start_line": 91,
+   "end_line": 127,
+   "type": "FUNCTION",
+   "content_hash": "a320ae706f2580c0"
+  },
+  "core/ww_slot.c|core/ww_slot.c::ww_slot_find": {
+   "file_path": "core/ww_slot.c",
+   "qualified_name": "core/ww_slot.c::ww_slot_find",
+   "start_line": 128,
+   "end_line": 135,
+   "type": "FUNCTION",
+   "content_hash": "9560007fb2b4f833"
+  },
+  "core/ww_slot.c|core/ww_slot.c::free_slot": {
+   "file_path": "core/ww_slot.c",
+   "qualified_name": "core/ww_slot.c::free_slot",
+   "start_line": 136,
+   "end_line": 143,
+   "type": "FUNCTION",
+   "content_hash": "ccf592cbb9acd689"
+  },
+  "core/ww_slot.c|core/ww_slot.c::ww_slot_load": {
+   "file_path": "core/ww_slot.c",
+   "qualified_name": "core/ww_slot.c::ww_slot_load",
+   "start_line": 144,
+   "end_line": 171,
+   "type": "FUNCTION",
+   "content_hash": "43f2e44b318d946d"
+  },
+  "core/ww_slot.c|core/ww_slot.c::ww_slot_call": {
+   "file_path": "core/ww_slot.c",
+   "qualified_name": "core/ww_slot.c::ww_slot_call",
+   "start_line": 172,
+   "end_line": 218,
+   "type": "FUNCTION",
+   "content_hash": "3d2711c3356889b8"
+  },
+  "core/ww_slot.c|core/ww_slot.c::ww_slot_drop": {
+   "file_path": "core/ww_slot.c",
+   "qualified_name": "core/ww_slot.c::ww_slot_drop",
+   "start_line": 219,
+   "end_line": 228,
+   "type": "FUNCTION",
+   "content_hash": "fabc4935af3046ec"
+  },
+  "core/ww_slot.c|core/ww_slot.c::ww_slot_destroy_all": {
+   "file_path": "core/ww_slot.c",
+   "qualified_name": "core/ww_slot.c::ww_slot_destroy_all",
+   "start_line": 229,
+   "end_line": 237,
+   "type": "FUNCTION",
+   "content_hash": "6c670f7cabe2dc06"
+  },
+  "core/ww_slot.c|core/ww_slot.c::ww_slot_list": {
+   "file_path": "core/ww_slot.c",
+   "qualified_name": "core/ww_slot.c::ww_slot_list",
+   "start_line": 238,
+   "end_line": 252,
+   "type": "FUNCTION",
+   "content_hash": "89a25f787dbc4999"
+  },
+  "core/ww_slot.h|core/ww_slot.h::WW_SLOT_H": {
+   "file_path": "core/ww_slot.h",
+   "qualified_name": "core/ww_slot.h::WW_SLOT_H",
+   "start_line": 2,
+   "end_line": 9,
+   "type": "FUNCTION",
+   "content_hash": "8e20602366b35662"
+  },
+  "core/ww_slot.h|core/ww_slot.h::WW_MAX_SLOTS": {
+   "file_path": "core/ww_slot.h",
+   "qualified_name": "core/ww_slot.h::WW_MAX_SLOTS",
+   "start_line": 10,
+   "end_line": 11,
+   "type": "FUNCTION",
+   "content_hash": "6a6fe95076a1a0c0"
+  },
+  "core/ww_slot.h|core/ww_slot.h::ww_slot": {
+   "file_path": "core/ww_slot.h",
+   "qualified_name": "core/ww_slot.h::ww_slot",
+   "start_line": 12,
+   "end_line": 17,
+   "type": "CLASS",
+   "content_hash": "3ebddc07e07fa774"
+  },
+  "core/ww_slot.h|core/ww_slot.h::ww_slot_find": {
+   "file_path": "core/ww_slot.h",
+   "qualified_name": "core/ww_slot.h::ww_slot_find",
+   "start_line": 18,
+   "end_line": 18,
+   "type": "FUNCTION",
+   "content_hash": "406ae220c14ad1eb"
+  },
+  "core/ww_slot.h|core/ww_slot.h::ww_slot_load": {
+   "file_path": "core/ww_slot.h",
+   "qualified_name": "core/ww_slot.h::ww_slot_load",
+   "start_line": 19,
+   "end_line": 20,
+   "type": "FUNCTION",
+   "content_hash": "53565dc8f307244c"
+  },
+  "core/ww_slot.h|core/ww_slot.h::ww_slot_call": {
+   "file_path": "core/ww_slot.h",
+   "qualified_name": "core/ww_slot.h::ww_slot_call",
+   "start_line": 21,
+   "end_line": 22,
+   "type": "FUNCTION",
+   "content_hash": "d2b09bf78dcd9229"
+  },
+  "core/ww_slot.h|core/ww_slot.h::ww_slot_drop": {
+   "file_path": "core/ww_slot.h",
+   "qualified_name": "core/ww_slot.h::ww_slot_drop",
+   "start_line": 23,
+   "end_line": 23,
+   "type": "FUNCTION",
+   "content_hash": "ab0845538e14ca22"
+  },
+  "core/ww_slot.h|core/ww_slot.h::ww_slot_destroy_all": {
+   "file_path": "core/ww_slot.h",
+   "qualified_name": "core/ww_slot.h::ww_slot_destroy_all",
+   "start_line": 24,
+   "end_line": 24,
+   "type": "FUNCTION",
+   "content_hash": "a67855cf70e6e09c"
+  },
+  "core/ww_slot.h|core/ww_slot.h::ww_slot_list": {
+   "file_path": "core/ww_slot.h",
+   "qualified_name": "core/ww_slot.h::ww_slot_list",
+   "start_line": 25,
+   "end_line": 27,
+   "type": "FUNCTION",
+   "content_hash": "c231b31571c0b51f"
+  },
+  "core/ww_tasking.c|core/ww_tasking.c::rd32": {
+   "file_path": "core/ww_tasking.c",
+   "qualified_name": "core/ww_tasking.c::rd32",
+   "start_line": 10,
+   "end_line": 14,
+   "type": "FUNCTION",
+   "content_hash": "af908206e1f3f4ae"
+  },
+  "core/ww_tasking.c|core/ww_tasking.c::wr32": {
+   "file_path": "core/ww_tasking.c",
+   "qualified_name": "core/ww_tasking.c::wr32",
+   "start_line": 15,
+   "end_line": 22,
+   "type": "FUNCTION",
+   "content_hash": "10787fe43c9d004f"
+  },
+  "core/ww_tasking.c|core/ww_tasking.c::ww_tasking_unpack": {
+   "file_path": "core/ww_tasking.c",
+   "qualified_name": "core/ww_tasking.c::ww_tasking_unpack",
+   "start_line": 23,
+   "end_line": 79,
+   "type": "FUNCTION",
+   "content_hash": "6535b548eeae2441"
+  },
+  "core/ww_tasking.c|core/ww_tasking.c::ww_tasking_pack": {
+   "file_path": "core/ww_tasking.c",
+   "qualified_name": "core/ww_tasking.c::ww_tasking_pack",
+   "start_line": 80,
+   "end_line": 150,
+   "type": "FUNCTION",
+   "content_hash": "c9733163a05d9b42"
+  },
+  "core/ww_tasking.h|core/ww_tasking.h::WW_TASKING_H": {
+   "file_path": "core/ww_tasking.h",
+   "qualified_name": "core/ww_tasking.h::WW_TASKING_H",
+   "start_line": 2,
+   "end_line": 6,
+   "type": "FUNCTION",
+   "content_hash": "82c3909381e6c5ad"
+  },
+  "core/ww_tasking.h|core/ww_tasking.h::WW_TASKING_MAGIC": {
+   "file_path": "core/ww_tasking.h",
+   "qualified_name": "core/ww_tasking.h::WW_TASKING_MAGIC",
+   "start_line": 7,
+   "end_line": 7,
+   "type": "FUNCTION",
+   "content_hash": "36c1d14319c2019a"
+  },
+  "core/ww_tasking.h|core/ww_tasking.h::WW_TASKING_HDR": {
+   "file_path": "core/ww_tasking.h",
+   "qualified_name": "core/ww_tasking.h::WW_TASKING_HDR",
+   "start_line": 8,
+   "end_line": 8,
+   "type": "FUNCTION",
+   "content_hash": "0abc989a29a0e86a"
+  },
+  "core/ww_tasking.h|core/ww_tasking.h::WW_TASKING_VERSION": {
+   "file_path": "core/ww_tasking.h",
+   "qualified_name": "core/ww_tasking.h::WW_TASKING_VERSION",
+   "start_line": 9,
+   "end_line": 16,
+   "type": "FUNCTION",
+   "content_hash": "851e9eb341478780"
+  },
+  "core/ww_tasking.h|core/ww_tasking.h::ww_tasking_unpack": {
+   "file_path": "core/ww_tasking.h",
+   "qualified_name": "core/ww_tasking.h::ww_tasking_unpack",
+   "start_line": 17,
+   "end_line": 18,
+   "type": "FUNCTION",
+   "content_hash": "a08e692f9b0a9eb4"
+  },
+  "core/ww_tasking.h|core/ww_tasking.h::ww_tasking_pack": {
+   "file_path": "core/ww_tasking.h",
+   "qualified_name": "core/ww_tasking.h::ww_tasking_pack",
+   "start_line": 19,
+   "end_line": 22,
+   "type": "FUNCTION",
+   "content_hash": "ff0436d033b78c73"
+  },
+  "deploy.sh|deploy.sh::ensure_pkg": {
+   "file_path": "deploy.sh",
+   "qualified_name": "deploy.sh::ensure_pkg",
+   "start_line": 22,
+   "end_line": 44,
+   "type": "FUNCTION",
+   "content_hash": "79736d55910e2195"
+  },
+  "oracle/canary.py|oracle/canary.py::new_canary": {
+   "file_path": "oracle/canary.py",
+   "qualified_name": "oracle/canary.py::new_canary",
+   "start_line": 13,
+   "end_line": 18,
+   "type": "FUNCTION",
+   "content_hash": "f69631fda9909a71"
+  },
+  "oracle/canary.py|oracle/canary.py::extract": {
+   "file_path": "oracle/canary.py",
+   "qualified_name": "oracle/canary.py::extract",
+   "start_line": 19,
+   "end_line": 28,
+   "type": "FUNCTION",
+   "content_hash": "b52f6889e0c3e935"
+  },
+  "oracle/canary.py|oracle/canary.py::validate": {
+   "file_path": "oracle/canary.py",
+   "qualified_name": "oracle/canary.py::validate",
+   "start_line": 29,
+   "end_line": 31,
+   "type": "FUNCTION",
+   "content_hash": "61c696242f0601e2"
+  },
+  "rules/volatility/ww_cvm_scan.py|rules/volatility/ww_cvm_scan.py::WWCvmScan": {
+   "file_path": "rules/volatility/ww_cvm_scan.py",
+   "qualified_name": "rules/volatility/ww_cvm_scan.py::WWCvmScan",
+   "start_line": 20,
+   "end_line": 26,
+   "type": "CLASS",
+   "content_hash": "ab6202f5ce5cd173"
+  },
+  "rules/volatility/ww_cvm_scan.py|rules/volatility/ww_cvm_scan.py::get_requirements": {
+   "file_path": "rules/volatility/ww_cvm_scan.py",
+   "qualified_name": "rules/volatility/ww_cvm_scan.py::get_requirements",
+   "start_line": 27,
+   "end_line": 38,
+   "type": "FUNCTION",
+   "content_hash": "c3476e94ac32df46"
+  },
+  "rules/volatility/ww_cvm_scan.py|rules/volatility/ww_cvm_scan.py::_scan_process": {
+   "file_path": "rules/volatility/ww_cvm_scan.py",
+   "qualified_name": "rules/volatility/ww_cvm_scan.py::_scan_process",
+   "start_line": 39,
+   "end_line": 53,
+   "type": "FUNCTION",
+   "content_hash": "37527a81703b1482"
+  },
+  "rules/volatility/ww_cvm_scan.py|rules/volatility/ww_cvm_scan.py::_generator": {
+   "file_path": "rules/volatility/ww_cvm_scan.py",
+   "qualified_name": "rules/volatility/ww_cvm_scan.py::_generator",
+   "start_line": 54,
+   "end_line": 65,
+   "type": "FUNCTION",
+   "content_hash": "20f445834d64f3ba"
+  },
+  "rules/volatility/ww_cvm_scan.py|rules/volatility/ww_cvm_scan.py::run": {
+   "file_path": "rules/volatility/ww_cvm_scan.py",
+   "qualified_name": "rules/volatility/ww_cvm_scan.py::run",
+   "start_line": 66,
+   "end_line": 70,
+   "type": "FUNCTION",
+   "content_hash": "76ab5d74f230d449"
+  },
+  "scenarios/S01_compile_on_victim/payload.c|scenarios/S01_compile_on_victim/payload.c::main": {
+   "file_path": "scenarios/S01_compile_on_victim/payload.c",
+   "qualified_name": "scenarios/S01_compile_on_victim/payload.c::main",
+   "start_line": 4,
+   "end_line": 11,
+   "type": "FUNCTION",
+   "content_hash": "68b43261e7f57b44"
+  },
+  "scenarios/S02_encrypted_tasking/payload.c|scenarios/S02_encrypted_tasking/payload.c::main": {
+   "file_path": "scenarios/S02_encrypted_tasking/payload.c",
+   "qualified_name": "scenarios/S02_encrypted_tasking/payload.c::main",
+   "start_line": 4,
+   "end_line": 11,
+   "type": "FUNCTION",
+   "content_hash": "11fb05fafc5609a8"
+  },
+  "scenarios/S09_frosty_bridge/component.py|scenarios/S09_frosty_bridge/component.py::morph": {
+   "file_path": "scenarios/S09_frosty_bridge/component.py",
+   "qualified_name": "scenarios/S09_frosty_bridge/component.py::morph",
+   "start_line": 25,
+   "end_line": 29,
+   "type": "FUNCTION",
+   "content_hash": "97682126c83cbe5e"
+  },
+  "scenarios/S09_frosty_bridge/component.py|scenarios/S09_frosty_bridge/component.py::jline": {
+   "file_path": "scenarios/S09_frosty_bridge/component.py",
+   "qualified_name": "scenarios/S09_frosty_bridge/component.py::jline",
+   "start_line": 30,
+   "end_line": 33,
+   "type": "FUNCTION",
+   "content_hash": "20ac040bfb54c610"
+  },
+  "scenarios/S09_frosty_bridge/component.py|scenarios/S09_frosty_bridge/component.py::_recv": {
+   "file_path": "scenarios/S09_frosty_bridge/component.py",
+   "qualified_name": "scenarios/S09_frosty_bridge/component.py::_recv",
+   "start_line": 34,
+   "end_line": 40,
+   "type": "FUNCTION",
+   "content_hash": "a02c93f6dc509a7e"
+  },
+  "scenarios/S09_frosty_bridge/component.py|scenarios/S09_frosty_bridge/component.py::main": {
+   "file_path": "scenarios/S09_frosty_bridge/component.py",
+   "qualified_name": "scenarios/S09_frosty_bridge/component.py::main",
+   "start_line": 41,
+   "end_line": 47,
+   "type": "FUNCTION",
+   "content_hash": "22c904087a564721"
+  },
+  "scenarios/S09_frosty_bridge/component.py|scenarios/S09_frosty_bridge/component.py::note": {
+   "file_path": "scenarios/S09_frosty_bridge/component.py",
+   "qualified_name": "scenarios/S09_frosty_bridge/component.py::note",
+   "start_line": 48,
+   "end_line": 126,
+   "type": "FUNCTION",
+   "content_hash": "08971a62c7f0321c"
+  },
+  "scenarios/_template/payload.c|scenarios/_template/payload.c::main": {
+   "file_path": "scenarios/_template/payload.c",
+   "qualified_name": "scenarios/_template/payload.c::main",
+   "start_line": 4,
+   "end_line": 11,
+   "type": "FUNCTION",
+   "content_hash": "bb19f8c4585c85fb"
+  },
+  "tests/t_ww.py|tests/t_ww.py::write_exe": {
+   "file_path": "tests/t_ww.py",
+   "qualified_name": "tests/t_ww.py::write_exe",
+   "start_line": 75,
+   "end_line": 79,
+   "type": "FUNCTION",
+   "content_hash": "e9a91a1adced0699"
+  },
+  "tests/t_ww.py|tests/t_ww.py::build_fixtures": {
+   "file_path": "tests/t_ww.py",
+   "qualified_name": "tests/t_ww.py::build_fixtures",
+   "start_line": 80,
+   "end_line": 116,
+   "type": "FUNCTION",
+   "content_hash": "6a2d314542f3828f"
+  },
+  "tests/t_ww.py|tests/t_ww.py::Harness": {
+   "file_path": "tests/t_ww.py",
+   "qualified_name": "tests/t_ww.py::Harness",
+   "start_line": 117,
+   "end_line": 117,
+   "type": "CLASS",
+   "content_hash": "74f2b4a0d46e1e13"
+  },
+  "tests/t_ww.py|tests/t_ww.py::__init__": {
+   "file_path": "tests/t_ww.py",
+   "qualified_name": "tests/t_ww.py::__init__",
+   "start_line": 118,
+   "end_line": 122,
+   "type": "FUNCTION",
+   "content_hash": "d3cd3078ab3ea83e"
+  },
+  "tests/t_ww.py|tests/t_ww.py::cleanup": {
+   "file_path": "tests/t_ww.py",
+   "qualified_name": "tests/t_ww.py::cleanup",
+   "start_line": 123,
+   "end_line": 125,
+   "type": "FUNCTION",
+   "content_hash": "e74eb5669246cd68"
+  },
+  "tests/t_ww.py|tests/t_ww.py::run": {
+   "file_path": "tests/t_ww.py",
+   "qualified_name": "tests/t_ww.py::run",
+   "start_line": 126,
+   "end_line": 172,
+   "type": "FUNCTION",
+   "content_hash": "7df7b226e6e8ed1b"
+  },
+  "tests/t_ww.py|tests/t_ww.py::check": {
+   "file_path": "tests/t_ww.py",
+   "qualified_name": "tests/t_ww.py::check",
+   "start_line": 173,
+   "end_line": 175,
+   "type": "FUNCTION",
+   "content_hash": "1d3aa828a0dfbe7e"
+  },
+  "tests/t_ww.py|tests/t_ww.py::t1_gate_lost": {
+   "file_path": "tests/t_ww.py",
+   "qualified_name": "tests/t_ww.py::t1_gate_lost",
+   "start_line": 176,
+   "end_line": 184,
+   "type": "FUNCTION",
+   "content_hash": "e01ec339b19bbf59"
+  },
+  "tests/t_ww.py|tests/t_ww.py::t2_regions": {
+   "file_path": "tests/t_ww.py",
+   "qualified_name": "tests/t_ww.py::t2_regions",
+   "start_line": 185,
+   "end_line": 189,
+   "type": "FUNCTION",
+   "content_hash": "a1adba050f0861ec"
+  },
+  "tests/t_ww.py|tests/t_ww.py::t3_json_escape": {
+   "file_path": "tests/t_ww.py",
+   "qualified_name": "tests/t_ww.py::t3_json_escape",
+   "start_line": 190,
+   "end_line": 202,
+   "type": "FUNCTION",
+   "content_hash": "8a702623de70c5a4"
+  },
+  "tests/t_ww.py|tests/t_ww.py::t4_et_exec_reflect": {
+   "file_path": "tests/t_ww.py",
+   "qualified_name": "tests/t_ww.py::t4_et_exec_reflect",
+   "start_line": 203,
+   "end_line": 213,
+   "type": "FUNCTION",
+   "content_hash": "d7416d7514a9249e"
+  },
+  "tests/t_ww.py|tests/t_ww.py::t5_rw_to_rx": {
+   "file_path": "tests/t_ww.py",
+   "qualified_name": "tests/t_ww.py::t5_rw_to_rx",
+   "start_line": 214,
+   "end_line": 222,
+   "type": "FUNCTION",
+   "content_hash": "bc58da0427956ec6"
+  },
+  "tests/t_ww.py|tests/t_ww.py::t6_canary_scan": {
+   "file_path": "tests/t_ww.py",
+   "qualified_name": "tests/t_ww.py::t6_canary_scan",
+   "start_line": 223,
+   "end_line": 232,
+   "type": "FUNCTION",
+   "content_hash": "4e8f33d37ee07f75"
+  },
+  "tests/t_ww.py|tests/t_ww.py::t7_bof_gate_phase": {
+   "file_path": "tests/t_ww.py",
+   "qualified_name": "tests/t_ww.py::t7_bof_gate_phase",
+   "start_line": 233,
+   "end_line": 245,
+   "type": "FUNCTION",
+   "content_hash": "b1635db7f0a8c3ff"
+  },
+  "tests/t_ww.py|tests/t_ww.py::t8_bof_data_write": {
+   "file_path": "tests/t_ww.py",
+   "qualified_name": "tests/t_ww.py::t8_bof_data_write",
+   "start_line": 246,
+   "end_line": 254,
+   "type": "FUNCTION",
+   "content_hash": "76e23fd89b04c009"
+  },
+  "tests/t_ww.py|tests/t_ww.py::t9_canary_contract": {
+   "file_path": "tests/t_ww.py",
+   "qualified_name": "tests/t_ww.py::t9_canary_contract",
+   "start_line": 255,
+   "end_line": 268,
+   "type": "FUNCTION",
+   "content_hash": "0a90829a8b6aacae"
+  },
+  "tests/t_ww.py|tests/t_ww.py::report": {
+   "file_path": "tests/t_ww.py",
+   "qualified_name": "tests/t_ww.py::report",
+   "start_line": 269,
+   "end_line": 277,
+   "type": "FUNCTION",
+   "content_hash": "636bad3fa9d3cdab"
+  },
+  "tests/t_ww.py|tests/t_ww.py::main": {
+   "file_path": "tests/t_ww.py",
+   "qualified_name": "tests/t_ww.py::main",
+   "start_line": 278,
+   "end_line": 299,
+   "type": "FUNCTION",
+   "content_hash": "9e334dcee926db6d"
+  },
+  "tests/test_c_beacon.py|tests/test_c_beacon.py::CBeaconTests": {
+   "file_path": "tests/test_c_beacon.py",
+   "qualified_name": "tests/test_c_beacon.py::CBeaconTests",
+   "start_line": 15,
+   "end_line": 15,
+   "type": "CLASS",
+   "content_hash": "d24410646c7ef740"
+  },
+  "tests/test_c_beacon.py|tests/test_c_beacon.py::setUp": {
+   "file_path": "tests/test_c_beacon.py",
+   "qualified_name": "tests/test_c_beacon.py::setUp",
+   "start_line": 16,
+   "end_line": 25,
+   "type": "FUNCTION",
+   "content_hash": "d825d069061cbead"
+  },
+  "tests/test_c_beacon.py|tests/test_c_beacon.py::_run": {
+   "file_path": "tests/test_c_beacon.py",
+   "qualified_name": "tests/test_c_beacon.py::_run",
+   "start_line": 26,
+   "end_line": 51,
+   "type": "FUNCTION",
+   "content_hash": "26b42b1d40c3520c"
+  },
+  "tests/test_c_beacon.py|tests/test_c_beacon.py::test_id_roundtrip": {
+   "file_path": "tests/test_c_beacon.py",
+   "qualified_name": "tests/test_c_beacon.py::test_id_roundtrip",
+   "start_line": 52,
+   "end_line": 58,
+   "type": "FUNCTION",
+   "content_hash": "29b810b224e8afba"
+  },
+  "tests/test_c_beacon.py|tests/test_c_beacon.py::test_execute_compiles_in_memory": {
+   "file_path": "tests/test_c_beacon.py",
+   "qualified_name": "tests/test_c_beacon.py::test_execute_compiles_in_memory",
+   "start_line": 59,
+   "end_line": 71,
+   "type": "FUNCTION",
+   "content_hash": "fe700a9c260173cf"
+  },
+  "tests/test_c_beacon.py|tests/test_c_beacon.py::test_module_resident_across_commands": {
+   "file_path": "tests/test_c_beacon.py",
+   "qualified_name": "tests/test_c_beacon.py::test_module_resident_across_commands",
+   "start_line": 72,
+   "end_line": 109,
+   "type": "FUNCTION",
+   "content_hash": "06cb99d8c1ec86c7"
+  },
+  "tests/test_canary.py|tests/test_canary.py::CanaryTests": {
+   "file_path": "tests/test_canary.py",
+   "qualified_name": "tests/test_canary.py::CanaryTests",
+   "start_line": 11,
+   "end_line": 11,
+   "type": "CLASS",
+   "content_hash": "6a8effc55329792d"
+  },
+  "tests/test_canary.py|tests/test_canary.py::test_contract_shape": {
+   "file_path": "tests/test_canary.py",
+   "qualified_name": "tests/test_canary.py::test_contract_shape",
+   "start_line": 12,
+   "end_line": 16,
+   "type": "FUNCTION",
+   "content_hash": "79bdeaadef0c7f8f"
+  },
+  "tests/test_canary.py|tests/test_canary.py::test_rejects_non_contract": {
+   "file_path": "tests/test_canary.py",
+   "qualified_name": "tests/test_canary.py::test_rejects_non_contract",
+   "start_line": 17,
+   "end_line": 20,
+   "type": "FUNCTION",
+   "content_hash": "2a5ec851e00c6ec3"
+  },
+  "tests/test_canary.py|tests/test_canary.py::test_extract": {
+   "file_path": "tests/test_canary.py",
+   "qualified_name": "tests/test_canary.py::test_extract",
+   "start_line": 21,
+   "end_line": 25,
+   "type": "FUNCTION",
+   "content_hash": "79eb4c2f544ef54b"
+  },
+  "tests/test_canary.py|tests/test_canary.py::test_unique_nonce": {
+   "file_path": "tests/test_canary.py",
+   "qualified_name": "tests/test_canary.py::test_unique_nonce",
+   "start_line": 26,
+   "end_line": 33,
+   "type": "FUNCTION",
+   "content_hash": "97db13740cd0a87b"
+  },
+  "tests/test_host.py|tests/test_host.py::ResidentModuleTests": {
+   "file_path": "tests/test_host.py",
+   "qualified_name": "tests/test_host.py::ResidentModuleTests",
+   "start_line": 26,
+   "end_line": 26,
+   "type": "CLASS",
+   "content_hash": "c4094f4c708e1759"
+  },
+  "tests/test_host.py|tests/test_host.py::test_compile_from_wwt1_and_resident_state": {
+   "file_path": "tests/test_host.py",
+   "qualified_name": "tests/test_host.py::test_compile_from_wwt1_and_resident_state",
+   "start_line": 27,
+   "end_line": 42,
+   "type": "FUNCTION",
+   "content_hash": "823946be380c6af1"
+  },
+  "tests/test_lazyc2_link.py|tests/test_lazyc2_link.py::LazyC2LinkTests": {
+   "file_path": "tests/test_lazyc2_link.py",
+   "qualified_name": "tests/test_lazyc2_link.py::LazyC2LinkTests",
+   "start_line": 13,
+   "end_line": 13,
+   "type": "CLASS",
+   "content_hash": "decf5d3d6e766086"
+  },
+  "tests/test_lazyc2_link.py|tests/test_lazyc2_link.py::test_envelope_roundtrip": {
+   "file_path": "tests/test_lazyc2_link.py",
+   "qualified_name": "tests/test_lazyc2_link.py::test_envelope_roundtrip",
+   "start_line": 14,
+   "end_line": 19,
+   "type": "FUNCTION",
+   "content_hash": "c9825419e72b44f4"
+  },
+  "tests/test_lazyc2_link.py|tests/test_lazyc2_link.py::test_envelope_matches_lazyc2_wire_format": {
+   "file_path": "tests/test_lazyc2_link.py",
+   "qualified_name": "tests/test_lazyc2_link.py::test_envelope_matches_lazyc2_wire_format",
+   "start_line": 20,
+   "end_line": 30,
+   "type": "FUNCTION",
+   "content_hash": "a732156ad9a33a8e"
+  },
+  "tests/test_lazyc2_link.py|tests/test_lazyc2_link.py::test_key_loading": {
+   "file_path": "tests/test_lazyc2_link.py",
+   "qualified_name": "tests/test_lazyc2_link.py::test_key_loading",
+   "start_line": 31,
+   "end_line": 42,
+   "type": "FUNCTION",
+   "content_hash": "275eba6a305bcb45"
+  },
+  "tests/test_lazyc2_link.py|tests/test_lazyc2_link.py::MockLazyC2ServerTests": {
+   "file_path": "tests/test_lazyc2_link.py",
+   "qualified_name": "tests/test_lazyc2_link.py::MockLazyC2ServerTests",
+   "start_line": 43,
+   "end_line": 43,
+   "type": "CLASS",
+   "content_hash": "ce258fad2f0d06d5"
+  },
+  "tests/test_lazyc2_link.py|tests/test_lazyc2_link.py::test_report_reaches_lazyc2_wire_protocol": {
+   "file_path": "tests/test_lazyc2_link.py",
+   "qualified_name": "tests/test_lazyc2_link.py::test_report_reaches_lazyc2_wire_protocol",
+   "start_line": 44,
+   "end_line": 51,
+   "type": "FUNCTION",
+   "content_hash": "11a0304571d5d62e"
+  },
+  "tests/test_lazyc2_link.py|tests/test_lazyc2_link.py::Handler": {
+   "file_path": "tests/test_lazyc2_link.py",
+   "qualified_name": "tests/test_lazyc2_link.py::Handler",
+   "start_line": 52,
+   "end_line": 52,
+   "type": "CLASS",
+   "content_hash": "a36db99c0d39ae5d"
+  },
+  "tests/test_lazyc2_link.py|tests/test_lazyc2_link.py::do_POST": {
+   "file_path": "tests/test_lazyc2_link.py",
+   "qualified_name": "tests/test_lazyc2_link.py::do_POST",
+   "start_line": 53,
+   "end_line": 60,
+   "type": "FUNCTION",
+   "content_hash": "242ece64312ad0ce"
+  },
+  "tests/test_lazyc2_link.py|tests/test_lazyc2_link.py::log_message": {
+   "file_path": "tests/test_lazyc2_link.py",
+   "qualified_name": "tests/test_lazyc2_link.py::log_message",
+   "start_line": 61,
+   "end_line": 75,
+   "type": "FUNCTION",
+   "content_hash": "895b1587e7e80771"
+  },
+  "tests/test_manifest.py|tests/test_manifest.py::ManifestTests": {
+   "file_path": "tests/test_manifest.py",
+   "qualified_name": "tests/test_manifest.py::ManifestTests",
+   "start_line": 25,
+   "end_line": 25,
+   "type": "CLASS",
+   "content_hash": "c1182fef33d7b43f"
+  },
+  "tests/test_manifest.py|tests/test_manifest.py::test_minimal_manifest_valid": {
+   "file_path": "tests/test_manifest.py",
+   "qualified_name": "tests/test_manifest.py::test_minimal_manifest_valid",
+   "start_line": 26,
+   "end_line": 28,
+   "type": "FUNCTION",
+   "content_hash": "ad03a6b2a345ea41"
+  },
+  "tests/test_manifest.py|tests/test_manifest.py::test_rejects_bad_profile": {
+   "file_path": "tests/test_manifest.py",
+   "qualified_name": "tests/test_manifest.py::test_rejects_bad_profile",
+   "start_line": 29,
+   "end_line": 32,
+   "type": "FUNCTION",
+   "content_hash": "77147c80c5507bcd"
+  },
+  "tests/test_manifest.py|tests/test_manifest.py::test_rejects_missing_fields": {
+   "file_path": "tests/test_manifest.py",
+   "qualified_name": "tests/test_manifest.py::test_rejects_missing_fields",
+   "start_line": 33,
+   "end_line": 36,
+   "type": "FUNCTION",
+   "content_hash": "fd97b374c221cccb"
+  },
+  "tests/test_manifest.py|tests/test_manifest.py::test_sign_verify_when_available": {
+   "file_path": "tests/test_manifest.py",
+   "qualified_name": "tests/test_manifest.py::test_sign_verify_when_available",
+   "start_line": 37,
+   "end_line": 54,
+   "type": "FUNCTION",
+   "content_hash": "d6baca3644d633b7"
+  },
+  "tests/test_native_beacon.py|tests/test_native_beacon.py::_free_port": {
+   "file_path": "tests/test_native_beacon.py",
+   "qualified_name": "tests/test_native_beacon.py::_free_port",
+   "start_line": 15,
+   "end_line": 20,
+   "type": "FUNCTION",
+   "content_hash": "f65bd40bcffb74b8"
+  },
+  "tests/test_native_beacon.py|tests/test_native_beacon.py::_server": {
+   "file_path": "tests/test_native_beacon.py",
+   "qualified_name": "tests/test_native_beacon.py::_server",
+   "start_line": 21,
+   "end_line": 35,
+   "type": "FUNCTION",
+   "content_hash": "ce694fa0efef26b3"
+  },
+  "tests/test_native_beacon.py|tests/test_native_beacon.py::NativeBeaconTests": {
+   "file_path": "tests/test_native_beacon.py",
+   "qualified_name": "tests/test_native_beacon.py::NativeBeaconTests",
+   "start_line": 36,
+   "end_line": 36,
+   "type": "CLASS",
+   "content_hash": "97e88ed4253f0d26"
+  },
+  "tests/test_native_beacon.py|tests/test_native_beacon.py::setUp": {
+   "file_path": "tests/test_native_beacon.py",
+   "qualified_name": "tests/test_native_beacon.py::setUp",
+   "start_line": 37,
+   "end_line": 43,
+   "type": "FUNCTION",
+   "content_hash": "3f10a05b2f40c387"
+  },
+  "tests/test_native_beacon.py|tests/test_native_beacon.py::_beacon": {
+   "file_path": "tests/test_native_beacon.py",
+   "qualified_name": "tests/test_native_beacon.py::_beacon",
+   "start_line": 44,
+   "end_line": 62,
+   "type": "FUNCTION",
+   "content_hash": "aa6fc7683be46576"
+  },
+  "tests/test_native_beacon.py|tests/test_native_beacon.py::test_exit_command_reports_to_mock": {
+   "file_path": "tests/test_native_beacon.py",
+   "qualified_name": "tests/test_native_beacon.py::test_exit_command_reports_to_mock",
+   "start_line": 63,
+   "end_line": 75,
+   "type": "FUNCTION",
+   "content_hash": "741541a137d4b07e"
+  },
+  "tests/test_native_beacon.py|tests/test_native_beacon.py::test_unknown_command_is_rejected": {
+   "file_path": "tests/test_native_beacon.py",
+   "qualified_name": "tests/test_native_beacon.py::test_unknown_command_is_rejected",
+   "start_line": 76,
+   "end_line": 86,
+   "type": "FUNCTION",
+   "content_hash": "c566355e0986b9a7"
+  },
+  "tests/test_native_beacon.py|tests/test_native_beacon.py::test_hmac_signed_poll": {
+   "file_path": "tests/test_native_beacon.py",
+   "qualified_name": "tests/test_native_beacon.py::test_hmac_signed_poll",
+   "start_line": 87,
+   "end_line": 96,
+   "type": "FUNCTION",
+   "content_hash": "b11cb9ee711b6982"
+  },
+  "tests/test_native_beacon.py|tests/test_native_beacon.py::test_wrong_rat_key_is_visible": {
+   "file_path": "tests/test_native_beacon.py",
+   "qualified_name": "tests/test_native_beacon.py::test_wrong_rat_key_is_visible",
+   "start_line": 97,
+   "end_line": 106,
+   "type": "FUNCTION",
+   "content_hash": "bb93e648595a8c4f"
+  },
+  "tests/test_native_beacon.py|tests/test_native_beacon.py::test_remote_payload_staged_in_memfd": {
+   "file_path": "tests/test_native_beacon.py",
+   "qualified_name": "tests/test_native_beacon.py::test_remote_payload_staged_in_memfd",
+   "start_line": 107,
+   "end_line": 127,
+   "type": "FUNCTION",
+   "content_hash": "4cfe6dafab98e7a4"
+  },
+  "tests/test_rules.py|tests/test_rules.py::RulePackTests": {
+   "file_path": "tests/test_rules.py",
+   "qualified_name": "tests/test_rules.py::RulePackTests",
+   "start_line": 12,
+   "end_line": 12,
+   "type": "CLASS",
+   "content_hash": "77c810c96f8419be"
+  },
+  "tests/test_rules.py|tests/test_rules.py::test_suricata_rules_have_real_magic": {
+   "file_path": "tests/test_rules.py",
+   "qualified_name": "tests/test_rules.py::test_suricata_rules_have_real_magic",
+   "start_line": 13,
+   "end_line": 17,
+   "type": "FUNCTION",
+   "content_hash": "0d0534c8af5de961"
+  },
+  "tests/test_rules.py|tests/test_rules.py::test_sigma_yaml_parses": {
+   "file_path": "tests/test_rules.py",
+   "qualified_name": "tests/test_rules.py::test_sigma_yaml_parses",
+   "start_line": 18,
+   "end_line": 29,
+   "type": "FUNCTION",
+   "content_hash": "f891a7c80a63041d"
+  },
+  "tests/test_rules.py|tests/test_rules.py::test_yara_compiles": {
+   "file_path": "tests/test_rules.py",
+   "qualified_name": "tests/test_rules.py::test_yara_compiles",
+   "start_line": 30,
+   "end_line": 37,
+   "type": "FUNCTION",
+   "content_hash": "307887a7a74e9205"
+  },
+  "tests/test_rules.py|tests/test_rules.py::test_volatility_plugin_compiles": {
+   "file_path": "tests/test_rules.py",
+   "qualified_name": "tests/test_rules.py::test_volatility_plugin_compiles",
+   "start_line": 38,
+   "end_line": 42,
+   "type": "FUNCTION",
+   "content_hash": "35d5d88b0f389d70"
+  },
+  "tests/test_rules.py|tests/test_rules.py::test_attack_layer_json": {
+   "file_path": "tests/test_rules.py",
+   "qualified_name": "tests/test_rules.py::test_attack_layer_json",
+   "start_line": 43,
+   "end_line": 48,
+   "type": "FUNCTION",
+   "content_hash": "31c808c52a5b523e"
+  },
+  "tests/test_rules.py|tests/test_rules.py::test_scenario_expected_detections_are_namespaced": {
+   "file_path": "tests/test_rules.py",
+   "qualified_name": "tests/test_rules.py::test_scenario_expected_detections_are_namespaced",
+   "start_line": 49,
+   "end_line": 62,
+   "type": "FUNCTION",
+   "content_hash": "0a2dfaf4bb134a9a"
+  },
+  "tests/test_tasking.py|tests/test_tasking.py::TaskingTests": {
+   "file_path": "tests/test_tasking.py",
+   "qualified_name": "tests/test_tasking.py::TaskingTests",
+   "start_line": 17,
+   "end_line": 17,
+   "type": "CLASS",
+   "content_hash": "1e0ab41b18ac4e6f"
+  },
+  "tests/test_tasking.py|tests/test_tasking.py::test_lzss_roundtrip": {
+   "file_path": "tests/test_tasking.py",
+   "qualified_name": "tests/test_tasking.py::test_lzss_roundtrip",
+   "start_line": 18,
+   "end_line": 23,
+   "type": "FUNCTION",
+   "content_hash": "7c39cdaea46266c0"
+  },
+  "tests/test_tasking.py|tests/test_tasking.py::test_frame_roundtrip_all_modes": {
+   "file_path": "tests/test_tasking.py",
+   "qualified_name": "tests/test_tasking.py::test_frame_roundtrip_all_modes",
+   "start_line": 24,
+   "end_line": 31,
+   "type": "FUNCTION",
+   "content_hash": "e120973cc3e7520b"
+  },
+  "tests/test_tasking.py|tests/test_tasking.py::test_aes_requires_key": {
+   "file_path": "tests/test_tasking.py",
+   "qualified_name": "tests/test_tasking.py::test_aes_requires_key",
+   "start_line": 32,
+   "end_line": 35,
+   "type": "FUNCTION",
+   "content_hash": "ee13005532f1dac6"
+  },
+  "tests/test_tasking.py|tests/test_tasking.py::test_bad_magic": {
+   "file_path": "tests/test_tasking.py",
+   "qualified_name": "tests/test_tasking.py::test_bad_magic",
+   "start_line": 36,
+   "end_line": 39,
+   "type": "FUNCTION",
+   "content_hash": "673cb9e966913318"
+  },
+  "tests/test_tasking.py|tests/test_tasking.py::test_truncated": {
+   "file_path": "tests/test_tasking.py",
+   "qualified_name": "tests/test_tasking.py::test_truncated",
+   "start_line": 40,
+   "end_line": 44,
+   "type": "FUNCTION",
+   "content_hash": "80b56a216ea279f4"
+  },
+  "tests/test_tasking.py|tests/test_tasking.py::test_c_interop_when_built": {
+   "file_path": "tests/test_tasking.py",
+   "qualified_name": "tests/test_tasking.py::test_c_interop_when_built",
+   "start_line": 45,
+   "end_line": 59,
+   "type": "FUNCTION",
+   "content_hash": "f2e9528bc24171b6"
+  },
+  "tools/ww_mock_c2.c|tools/ww_mock_c2.c::_GNU_SOURCE": {
+   "file_path": "tools/ww_mock_c2.c",
+   "qualified_name": "tools/ww_mock_c2.c::_GNU_SOURCE",
+   "start_line": 2,
+   "end_line": 15,
+   "type": "FUNCTION",
+   "content_hash": "0a22e632f74af1c7"
+  },
+  "tools/ww_mock_c2.c|tools/ww_mock_c2.c::MAX_COMMANDS": {
+   "file_path": "tools/ww_mock_c2.c",
+   "qualified_name": "tools/ww_mock_c2.c::MAX_COMMANDS",
+   "start_line": 16,
+   "end_line": 23,
+   "type": "FUNCTION",
+   "content_hash": "6828413dc8be6e8f"
+  },
+  "tools/ww_mock_c2.c|tools/ww_mock_c2.c::key_from_spec": {
+   "file_path": "tools/ww_mock_c2.c",
+   "qualified_name": "tools/ww_mock_c2.c::key_from_spec",
+   "start_line": 24,
+   "end_line": 38,
+   "type": "FUNCTION",
+   "content_hash": "17d9734713f2d382"
+  },
+  "tools/ww_mock_c2.c|tools/ww_mock_c2.c::read_request": {
+   "file_path": "tools/ww_mock_c2.c",
+   "qualified_name": "tools/ww_mock_c2.c::read_request",
+   "start_line": 39,
+   "end_line": 98,
+   "type": "FUNCTION",
+   "content_hash": "cd4c66d2ebf10d86"
+  },
+  "tools/ww_mock_c2.c|tools/ww_mock_c2.c::respond": {
+   "file_path": "tools/ww_mock_c2.c",
+   "qualified_name": "tools/ww_mock_c2.c::respond",
+   "start_line": 99,
+   "end_line": 109,
+   "type": "FUNCTION",
+   "content_hash": "c640a6b373738700"
+  },
+  "tools/ww_mock_c2.c|tools/ww_mock_c2.c::main": {
+   "file_path": "tools/ww_mock_c2.c",
+   "qualified_name": "tools/ww_mock_c2.c::main",
+   "start_line": 110,
+   "end_line": 196,
+   "type": "FUNCTION",
+   "content_hash": "86c79d544b964a0a"
+  },
+  "tools/ww_morph.c|tools/ww_morph.c::hexval": {
+   "file_path": "tools/ww_morph.c",
+   "qualified_name": "tools/ww_morph.c::hexval",
+   "start_line": 4,
+   "end_line": 14,
+   "type": "FUNCTION",
+   "content_hash": "c1dbeb4c3007903f"
+  },
+  "tools/ww_morph.c|tools/ww_morph.c::main": {
+   "file_path": "tools/ww_morph.c",
+   "qualified_name": "tools/ww_morph.c::main",
+   "start_line": 15,
+   "end_line": 39,
+   "type": "FUNCTION",
+   "content_hash": "15561d4d5cbb7034"
+  },
+  "ww/cli.py|ww/cli.py::_key": {
+   "file_path": "ww/cli.py",
+   "qualified_name": "ww/cli.py::_key",
+   "start_line": 21,
+   "end_line": 24,
+   "type": "FUNCTION",
+   "content_hash": "7660317a3bfb2829"
+  },
+  "ww/cli.py|ww/cli.py::_ensure_key": {
+   "file_path": "ww/cli.py",
+   "qualified_name": "ww/cli.py::_ensure_key",
+   "start_line": 25,
+   "end_line": 32,
+   "type": "FUNCTION",
+   "content_hash": "492921fd548a8726"
+  },
+  "ww/cli.py|ww/cli.py::cmd_build": {
+   "file_path": "ww/cli.py",
+   "qualified_name": "ww/cli.py::cmd_build",
+   "start_line": 33,
+   "end_line": 39,
+   "type": "FUNCTION",
+   "content_hash": "6eb07492f05b1b1d"
+  },
+  "ww/cli.py|ww/cli.py::cmd_pack": {
+   "file_path": "ww/cli.py",
+   "qualified_name": "ww/cli.py::cmd_pack",
+   "start_line": 40,
+   "end_line": 48,
+   "type": "FUNCTION",
+   "content_hash": "a91bdf8ce41c86cd"
+  },
+  "ww/cli.py|ww/cli.py::cmd_keygen": {
+   "file_path": "ww/cli.py",
+   "qualified_name": "ww/cli.py::cmd_keygen",
+   "start_line": 49,
+   "end_line": 62,
+   "type": "FUNCTION",
+   "content_hash": "fd30979021766f42"
+  },
+  "ww/cli.py|ww/cli.py::cmd_run": {
+   "file_path": "ww/cli.py",
+   "qualified_name": "ww/cli.py::cmd_run",
+   "start_line": 63,
+   "end_line": 91,
+   "type": "FUNCTION",
+   "content_hash": "401b9aabb5079cf2"
+  },
+  "ww/cli.py|ww/cli.py::cmd_validate": {
+   "file_path": "ww/cli.py",
+   "qualified_name": "ww/cli.py::cmd_validate",
+   "start_line": 92,
+   "end_line": 104,
+   "type": "FUNCTION",
+   "content_hash": "91f8e12201a3ff7d"
+  },
+  "ww/cli.py|ww/cli.py::cmd_report": {
+   "file_path": "ww/cli.py",
+   "qualified_name": "ww/cli.py::cmd_report",
+   "start_line": 105,
+   "end_line": 116,
+   "type": "FUNCTION",
+   "content_hash": "7bb22b6de5dcfc0b"
+  },
+  "ww/cli.py|ww/cli.py::cmd_verify": {
+   "file_path": "ww/cli.py",
+   "qualified_name": "ww/cli.py::cmd_verify",
+   "start_line": 117,
+   "end_line": 122,
+   "type": "FUNCTION",
+   "content_hash": "490edc370c072f66"
+  },
+  "ww/cli.py|ww/cli.py::cmd_collect": {
+   "file_path": "ww/cli.py",
+   "qualified_name": "ww/cli.py::cmd_collect",
+   "start_line": 123,
+   "end_line": 131,
+   "type": "FUNCTION",
+   "content_hash": "ecda57b2d10a0ea2"
+  },
+  "ww/cli.py|ww/cli.py::cmd_lazyc2": {
+   "file_path": "ww/cli.py",
+   "qualified_name": "ww/cli.py::cmd_lazyc2",
+   "start_line": 132,
+   "end_line": 141,
+   "type": "FUNCTION",
+   "content_hash": "58b29675a39f1524"
+  },
+  "ww/cli.py|ww/cli.py::cmd_ratkey": {
+   "file_path": "ww/cli.py",
+   "qualified_name": "ww/cli.py::cmd_ratkey",
+   "start_line": 142,
+   "end_line": 151,
+   "type": "FUNCTION",
+   "content_hash": "681587ef23e2cb97"
+  },
+  "ww/cli.py|ww/cli.py::cmd_cbeacon": {
+   "file_path": "ww/cli.py",
+   "qualified_name": "ww/cli.py::cmd_cbeacon",
+   "start_line": 152,
+   "end_line": 168,
+   "type": "FUNCTION",
+   "content_hash": "6978971e0711f777"
+  },
+  "ww/cli.py|ww/cli.py::build_parser": {
+   "file_path": "ww/cli.py",
+   "qualified_name": "ww/cli.py::build_parser",
+   "start_line": 169,
+   "end_line": 243,
+   "type": "FUNCTION",
+   "content_hash": "9a461e20c2f3bce7"
+  },
+  "ww/cli.py|ww/cli.py::main": {
+   "file_path": "ww/cli.py",
+   "qualified_name": "ww/cli.py::main",
+   "start_line": 244,
+   "end_line": 253,
+   "type": "FUNCTION",
+   "content_hash": "8601cf589cefb243"
+  },
+  "ww/collector.py|ww/collector.py::CollectResult": {
+   "file_path": "ww/collector.py",
+   "qualified_name": "ww/collector.py::CollectResult",
+   "start_line": 28,
+   "end_line": 36,
+   "type": "CLASS",
+   "content_hash": "809e838e4ee172a3"
+  },
+  "ww/collector.py|ww/collector.py::merged": {
+   "file_path": "ww/collector.py",
+   "qualified_name": "ww/collector.py::merged",
+   "start_line": 37,
+   "end_line": 41,
+   "type": "FUNCTION",
+   "content_hash": "45e2be734d86666d"
+  },
+  "ww/collector.py|ww/collector.py::_backed_from_fd": {
+   "file_path": "ww/collector.py",
+   "qualified_name": "ww/collector.py::_backed_from_fd",
+   "start_line": 42,
+   "end_line": 52,
+   "type": "FUNCTION",
+   "content_hash": "3f25a6a8898b91b7"
+  },
+  "ww/collector.py|ww/collector.py::parse_strace": {
+   "file_path": "ww/collector.py",
+   "qualified_name": "ww/collector.py::parse_strace",
+   "start_line": 53,
+   "end_line": 131,
+   "type": "FUNCTION",
+   "content_hash": "6aba5f06587cd53f"
+  },
+  "ww/collector.py|ww/collector.py::_read_pcap": {
+   "file_path": "ww/collector.py",
+   "qualified_name": "ww/collector.py::_read_pcap",
+   "start_line": 132,
+   "end_line": 190,
+   "type": "FUNCTION",
+   "content_hash": "d97f664e95a089e4"
+  },
+  "ww/collector.py|ww/collector.py::run": {
+   "file_path": "ww/collector.py",
+   "qualified_name": "ww/collector.py::run",
+   "start_line": 191,
+   "end_line": 236,
+   "type": "FUNCTION",
+   "content_hash": "00f57b97c4c4a692"
+  },
+  "ww/hostctl.py|ww/hostctl.py::CvmHostError": {
+   "file_path": "ww/hostctl.py",
+   "qualified_name": "ww/hostctl.py::CvmHostError",
+   "start_line": 22,
+   "end_line": 25,
+   "type": "CLASS",
+   "content_hash": "555c77565c182a89"
+  },
+  "ww/hostctl.py|ww/hostctl.py::CvmHost": {
+   "file_path": "ww/hostctl.py",
+   "qualified_name": "ww/hostctl.py::CvmHost",
+   "start_line": 26,
+   "end_line": 28,
+   "type": "CLASS",
+   "content_hash": "d03e11ea922826fb"
+  },
+  "ww/hostctl.py|ww/hostctl.py::__init__": {
+   "file_path": "ww/hostctl.py",
+   "qualified_name": "ww/hostctl.py::__init__",
+   "start_line": 29,
+   "end_line": 32,
+   "type": "FUNCTION",
+   "content_hash": "a775d63b3c77ba76"
+  },
+  "ww/hostctl.py|ww/hostctl.py::start": {
+   "file_path": "ww/hostctl.py",
+   "qualified_name": "ww/hostctl.py::start",
+   "start_line": 33,
+   "end_line": 46,
+   "type": "FUNCTION",
+   "content_hash": "d5f7565b48bc1c2f"
+  },
+  "ww/hostctl.py|ww/hostctl.py::_read": {
+   "file_path": "ww/hostctl.py",
+   "qualified_name": "ww/hostctl.py::_read",
+   "start_line": 47,
+   "end_line": 53,
+   "type": "FUNCTION",
+   "content_hash": "eec6e87fb765ae1f"
+  },
+  "ww/hostctl.py|ww/hostctl.py::request": {
+   "file_path": "ww/hostctl.py",
+   "qualified_name": "ww/hostctl.py::request",
+   "start_line": 54,
+   "end_line": 61,
+   "type": "FUNCTION",
+   "content_hash": "f5abc3ac8fbc02fb"
+  },
+  "ww/hostctl.py|ww/hostctl.py::load": {
+   "file_path": "ww/hostctl.py",
+   "qualified_name": "ww/hostctl.py::load",
+   "start_line": 62,
+   "end_line": 64,
+   "type": "FUNCTION",
+   "content_hash": "b0905b5e84e44546"
+  },
+  "ww/hostctl.py|ww/hostctl.py::call": {
+   "file_path": "ww/hostctl.py",
+   "qualified_name": "ww/hostctl.py::call",
+   "start_line": 65,
+   "end_line": 68,
+   "type": "FUNCTION",
+   "content_hash": "ab90ab84d6b015b2"
+  },
+  "ww/hostctl.py|ww/hostctl.py::drop": {
+   "file_path": "ww/hostctl.py",
+   "qualified_name": "ww/hostctl.py::drop",
+   "start_line": 69,
+   "end_line": 71,
+   "type": "FUNCTION",
+   "content_hash": "bc2df575982a135f"
+  },
+  "ww/hostctl.py|ww/hostctl.py::jit": {
+   "file_path": "ww/hostctl.py",
+   "qualified_name": "ww/hostctl.py::jit",
+   "start_line": 72,
+   "end_line": 74,
+   "type": "FUNCTION",
+   "content_hash": "730238025e3fec9d"
+  },
+  "ww/hostctl.py|ww/hostctl.py::list": {
+   "file_path": "ww/hostctl.py",
+   "qualified_name": "ww/hostctl.py::list",
+   "start_line": 75,
+   "end_line": 88,
+   "type": "FUNCTION",
+   "content_hash": "b37168040e3d0600"
+  },
+  "ww/hostctl.py|ww/hostctl.py::stop": {
+   "file_path": "ww/hostctl.py",
+   "qualified_name": "ww/hostctl.py::stop",
+   "start_line": 89,
+   "end_line": 102,
+   "type": "FUNCTION",
+   "content_hash": "231fa78d8c26c3d8"
+  },
+  "ww/hostctl.py|ww/hostctl.py::compile_cvm": {
+   "file_path": "ww/hostctl.py",
+   "qualified_name": "ww/hostctl.py::compile_cvm",
+   "start_line": 103,
+   "end_line": 128,
+   "type": "FUNCTION",
+   "content_hash": "e69a9216a18a99f9"
+  },
+  "ww/lazyc2_link.py|ww/lazyc2_link.py::encrypt": {
+   "file_path": "ww/lazyc2_link.py",
+   "qualified_name": "ww/lazyc2_link.py::encrypt",
+   "start_line": 25,
+   "end_line": 32,
+   "type": "FUNCTION",
+   "content_hash": "cf919f46e91dd2e6"
+  },
+  "ww/lazyc2_link.py|ww/lazyc2_link.py::decrypt": {
+   "file_path": "ww/lazyc2_link.py",
+   "qualified_name": "ww/lazyc2_link.py::decrypt",
+   "start_line": 33,
+   "end_line": 41,
+   "type": "FUNCTION",
+   "content_hash": "5b1afc3fbe4ffa4f"
+  },
+  "ww/lazyc2_link.py|ww/lazyc2_link.py::load_key": {
+   "file_path": "ww/lazyc2_link.py",
+   "qualified_name": "ww/lazyc2_link.py::load_key",
+   "start_line": 42,
+   "end_line": 55,
+   "type": "FUNCTION",
+   "content_hash": "bdb1f0d7dd4e0f5e"
+  },
+  "ww/lazyc2_link.py|ww/lazyc2_link.py::_is_sealed": {
+   "file_path": "ww/lazyc2_link.py",
+   "qualified_name": "ww/lazyc2_link.py::_is_sealed",
+   "start_line": 56,
+   "end_line": 59,
+   "type": "FUNCTION",
+   "content_hash": "bb9835c8fb41747d"
+  },
+  "ww/lazyc2_link.py|ww/lazyc2_link.py::_load_payload_rat_key": {
+   "file_path": "ww/lazyc2_link.py",
+   "qualified_name": "ww/lazyc2_link.py::_load_payload_rat_key",
+   "start_line": 60,
+   "end_line": 90,
+   "type": "FUNCTION",
+   "content_hash": "ae522b42adcef2d6"
+  },
+  "ww/lazyc2_link.py|ww/lazyc2_link.py::load_rat_key": {
+   "file_path": "ww/lazyc2_link.py",
+   "qualified_name": "ww/lazyc2_link.py::load_rat_key",
+   "start_line": 91,
+   "end_line": 114,
+   "type": "FUNCTION",
+   "content_hash": "c6a2afe06a79dc38"
+  },
+  "ww/lazyc2_link.py|ww/lazyc2_link.py::_local_ips": {
+   "file_path": "ww/lazyc2_link.py",
+   "qualified_name": "ww/lazyc2_link.py::_local_ips",
+   "start_line": 115,
+   "end_line": 127,
+   "type": "FUNCTION",
+   "content_hash": "b79ede30a209f989"
+  },
+  "ww/lazyc2_link.py|ww/lazyc2_link.py::LazyC2Link": {
+   "file_path": "ww/lazyc2_link.py",
+   "qualified_name": "ww/lazyc2_link.py::LazyC2Link",
+   "start_line": 128,
+   "end_line": 128,
+   "type": "CLASS",
+   "content_hash": "6aa82eeea831518b"
+  },
+  "ww/lazyc2_link.py|ww/lazyc2_link.py::__init__": {
+   "file_path": "ww/lazyc2_link.py",
+   "qualified_name": "ww/lazyc2_link.py::__init__",
+   "start_line": 129,
+   "end_line": 148,
+   "type": "FUNCTION",
+   "content_hash": "d13be32078955b02"
+  },
+  "ww/lazyc2_link.py|ww/lazyc2_link.py::_request": {
+   "file_path": "ww/lazyc2_link.py",
+   "qualified_name": "ww/lazyc2_link.py::_request",
+   "start_line": 149,
+   "end_line": 160,
+   "type": "FUNCTION",
+   "content_hash": "43f65c3f76efcfca"
+  },
+  "ww/lazyc2_link.py|ww/lazyc2_link.py::poll": {
+   "file_path": "ww/lazyc2_link.py",
+   "qualified_name": "ww/lazyc2_link.py::poll",
+   "start_line": 161,
+   "end_line": 170,
+   "type": "FUNCTION",
+   "content_hash": "295db8b737d6088a"
+  },
+  "ww/lazyc2_link.py|ww/lazyc2_link.py::report": {
+   "file_path": "ww/lazyc2_link.py",
+   "qualified_name": "ww/lazyc2_link.py::report",
+   "start_line": 171,
+   "end_line": 189,
+   "type": "FUNCTION",
+   "content_hash": "5ae92cc1d6540843"
+  },
+  "ww/lazyc2_link.py|ww/lazyc2_link.py::report_manifest": {
+   "file_path": "ww/lazyc2_link.py",
+   "qualified_name": "ww/lazyc2_link.py::report_manifest",
+   "start_line": 190,
+   "end_line": 200,
+   "type": "FUNCTION",
+   "content_hash": "b8dc311cbc86d568"
+  },
+  "ww/manifest.py|ww/manifest.py::load_schema": {
+   "file_path": "ww/manifest.py",
+   "qualified_name": "ww/manifest.py::load_schema",
+   "start_line": 17,
+   "end_line": 20,
+   "type": "FUNCTION",
+   "content_hash": "38aa0d5dcafcd960"
+  },
+  "ww/manifest.py|ww/manifest.py::validate": {
+   "file_path": "ww/manifest.py",
+   "qualified_name": "ww/manifest.py::validate",
+   "start_line": 21,
+   "end_line": 30,
+   "type": "FUNCTION",
+   "content_hash": "f977b46827d3be2e"
+  },
+  "ww/manifest.py|ww/manifest.py::write": {
+   "file_path": "ww/manifest.py",
+   "qualified_name": "ww/manifest.py::write",
+   "start_line": 31,
+   "end_line": 39,
+   "type": "FUNCTION",
+   "content_hash": "6bd41dfcb8b3bc08"
+  },
+  "ww/manifest.py|ww/manifest.py::keygen": {
+   "file_path": "ww/manifest.py",
+   "qualified_name": "ww/manifest.py::keygen",
+   "start_line": 40,
+   "end_line": 57,
+   "type": "FUNCTION",
+   "content_hash": "b68556142d828e4c"
+  },
+  "ww/manifest.py|ww/manifest.py::sign": {
+   "file_path": "ww/manifest.py",
+   "qualified_name": "ww/manifest.py::sign",
+   "start_line": 58,
+   "end_line": 74,
+   "type": "FUNCTION",
+   "content_hash": "c8e89d8ab684c6a2"
+  },
+  "ww/manifest.py|ww/manifest.py::verify": {
+   "file_path": "ww/manifest.py",
+   "qualified_name": "ww/manifest.py::verify",
+   "start_line": 75,
+   "end_line": 98,
+   "type": "FUNCTION",
+   "content_hash": "842b2f0020fa0914"
+  },
+  "ww/manifest.py|ww/manifest.py::sha256_file": {
+   "file_path": "ww/manifest.py",
+   "qualified_name": "ww/manifest.py::sha256_file",
+   "start_line": 99,
+   "end_line": 108,
+   "type": "FUNCTION",
+   "content_hash": "99317d962ce8f28b"
+  },
+  "ww/manifest.py|ww/manifest.py::have_ssh_keygen": {
+   "file_path": "ww/manifest.py",
+   "qualified_name": "ww/manifest.py::have_ssh_keygen",
+   "start_line": 109,
+   "end_line": 110,
+   "type": "FUNCTION",
+   "content_hash": "840636e9967b8372"
+  },
+  "ww/report.py|ww/report.py::_is_vdso": {
+   "file_path": "ww/report.py",
+   "qualified_name": "ww/report.py::_is_vdso",
+   "start_line": 24,
+   "end_line": 28,
+   "type": "FUNCTION",
+   "content_hash": "a14e19d30de9188f"
+  },
+  "ww/report.py|ww/report.py::signals": {
+   "file_path": "ww/report.py",
+   "qualified_name": "ww/report.py::signals",
+   "start_line": 29,
+   "end_line": 78,
+   "type": "FUNCTION",
+   "content_hash": "a93293b9cfa555e0"
+  },
+  "ww/report.py|ww/report.py::matrix": {
+   "file_path": "ww/report.py",
+   "qualified_name": "ww/report.py::matrix",
+   "start_line": 79,
+   "end_line": 87,
+   "type": "FUNCTION",
+   "content_hash": "93fc9ffe1aee2210"
+  },
+  "ww/report.py|ww/report.py::to_markdown": {
+   "file_path": "ww/report.py",
+   "qualified_name": "ww/report.py::to_markdown",
+   "start_line": 88,
+   "end_line": 99,
+   "type": "FUNCTION",
+   "content_hash": "839ecad461b8ee4e"
+  },
+  "ww/runner.py|ww/runner.py::Scenario": {
+   "file_path": "ww/runner.py",
+   "qualified_name": "ww/runner.py::Scenario",
+   "start_line": 33,
+   "end_line": 47,
+   "type": "CLASS",
+   "content_hash": "8a099f62b12ed07a"
+  },
+  "ww/runner.py|ww/runner.py::_simple_yaml": {
+   "file_path": "ww/runner.py",
+   "qualified_name": "ww/runner.py::_simple_yaml",
+   "start_line": 48,
+   "end_line": 75,
+   "type": "FUNCTION",
+   "content_hash": "04260deb1d9b835e"
+  },
+  "ww/runner.py|ww/runner.py::_scalar": {
+   "file_path": "ww/runner.py",
+   "qualified_name": "ww/runner.py::_scalar",
+   "start_line": 76,
+   "end_line": 87,
+   "type": "FUNCTION",
+   "content_hash": "3afab76e455e3ad6"
+  },
+  "ww/runner.py|ww/runner.py::load_scenario": {
+   "file_path": "ww/runner.py",
+   "qualified_name": "ww/runner.py::load_scenario",
+   "start_line": 88,
+   "end_line": 108,
+   "type": "FUNCTION",
+   "content_hash": "c8c30aa92b5f2c4b"
+  },
+  "ww/runner.py|ww/runner.py::profile_label": {
+   "file_path": "ww/runner.py",
+   "qualified_name": "ww/runner.py::profile_label",
+   "start_line": 109,
+   "end_line": 112,
+   "type": "FUNCTION",
+   "content_hash": "ff73b42dbd2fec0f"
+  },
+  "ww/runner.py|ww/runner.py::load_key": {
+   "file_path": "ww/runner.py",
+   "qualified_name": "ww/runner.py::load_key",
+   "start_line": 113,
+   "end_line": 121,
+   "type": "FUNCTION",
+   "content_hash": "1ff1cad7bf365dcb"
+  },
+  "ww/runner.py|ww/runner.py::run_profile": {
+   "file_path": "ww/runner.py",
+   "qualified_name": "ww/runner.py::run_profile",
+   "start_line": 122,
+   "end_line": 224,
+   "type": "FUNCTION",
+   "content_hash": "b6c16c97cdc8cebb"
+  },
+  "ww/runner.py|ww/runner.py::run_host_scenario": {
+   "file_path": "ww/runner.py",
+   "qualified_name": "ww/runner.py::run_host_scenario",
+   "start_line": 225,
+   "end_line": 288,
+   "type": "FUNCTION",
+   "content_hash": "f7924dd665c4f68d"
+  },
+  "ww/runner.py|ww/runner.py::run_scenario": {
+   "file_path": "ww/runner.py",
+   "qualified_name": "ww/runner.py::run_scenario",
+   "start_line": 289,
+   "end_line": 330,
+   "type": "FUNCTION",
+   "content_hash": "555f0ce965454200"
+  },
+  "ww/runner.py|ww/runner.py::latest_run": {
+   "file_path": "ww/runner.py",
+   "qualified_name": "ww/runner.py::latest_run",
+   "start_line": 331,
+   "end_line": 338,
+   "type": "FUNCTION",
+   "content_hash": "0e451ddc256deffc"
+  },
+  "ww/runner.py|ww/runner.py::manifests_in": {
+   "file_path": "ww/runner.py",
+   "qualified_name": "ww/runner.py::manifests_in",
+   "start_line": 339,
+   "end_line": 340,
+   "type": "FUNCTION",
+   "content_hash": "44294723695c880c"
+  },
+  "ww/tasking.py|ww/tasking.py::_BitWriter": {
+   "file_path": "ww/tasking.py",
+   "qualified_name": "ww/tasking.py::_BitWriter",
+   "start_line": 30,
+   "end_line": 30,
+   "type": "CLASS",
+   "content_hash": "ef006009934628eb"
+  },
+  "ww/tasking.py|ww/tasking.py::__init__": {
+   "file_path": "ww/tasking.py",
+   "qualified_name": "ww/tasking.py::__init__",
+   "start_line": 53,
+   "end_line": 58,
+   "type": "FUNCTION",
+   "content_hash": "efd437c97c5e9d71"
+  },
+  "ww/tasking.py|ww/tasking.py::bit": {
+   "file_path": "ww/tasking.py",
+   "qualified_name": "ww/tasking.py::bit",
+   "start_line": 36,
+   "end_line": 44,
+   "type": "FUNCTION",
+   "content_hash": "9518033b8f59e910"
+  },
+  "ww/tasking.py|ww/tasking.py::flush": {
+   "file_path": "ww/tasking.py",
+   "qualified_name": "ww/tasking.py::flush",
+   "start_line": 45,
+   "end_line": 51,
+   "type": "FUNCTION",
+   "content_hash": "8d4b13126345e8bb"
+  },
+  "ww/tasking.py|ww/tasking.py::_BitReader": {
+   "file_path": "ww/tasking.py",
+   "qualified_name": "ww/tasking.py::_BitReader",
+   "start_line": 52,
+   "end_line": 52,
+   "type": "CLASS",
+   "content_hash": "a5b4acb14ea1c06f"
+  },
+  "ww/tasking.py|ww/tasking.py::bits": {
+   "file_path": "ww/tasking.py",
+   "qualified_name": "ww/tasking.py::bits",
+   "start_line": 59,
+   "end_line": 74,
+   "type": "FUNCTION",
+   "content_hash": "ebb7339ef31ee170"
+  },
+  "ww/tasking.py|ww/tasking.py::lzss_encode": {
+   "file_path": "ww/tasking.py",
+   "qualified_name": "ww/tasking.py::lzss_encode",
+   "start_line": 75,
+   "end_line": 129,
+   "type": "FUNCTION",
+   "content_hash": "cbd3f30d1e32e18c"
+  },
+  "ww/tasking.py|ww/tasking.py::lzss_decode": {
+   "file_path": "ww/tasking.py",
+   "qualified_name": "ww/tasking.py::lzss_decode",
+   "start_line": 130,
+   "end_line": 164,
+   "type": "FUNCTION",
+   "content_hash": "546159d6fe28bef5"
+  },
+  "ww/tasking.py|ww/tasking.py::_aes_cfb_encrypt": {
+   "file_path": "ww/tasking.py",
+   "qualified_name": "ww/tasking.py::_aes_cfb_encrypt",
+   "start_line": 165,
+   "end_line": 171,
+   "type": "FUNCTION",
+   "content_hash": "3116dda2a57cae47"
+  },
+  "ww/tasking.py|ww/tasking.py::_aes_cfb_decrypt": {
+   "file_path": "ww/tasking.py",
+   "qualified_name": "ww/tasking.py::_aes_cfb_decrypt",
+   "start_line": 172,
+   "end_line": 178,
+   "type": "FUNCTION",
+   "content_hash": "016b2042f54c3b46"
+  },
+  "ww/tasking.py|ww/tasking.py::pack": {
+   "file_path": "ww/tasking.py",
+   "qualified_name": "ww/tasking.py::pack",
+   "start_line": 179,
+   "end_line": 196,
+   "type": "FUNCTION",
+   "content_hash": "50d1bccaae357710"
+  },
+  "ww/tasking.py|ww/tasking.py::unpack": {
+   "file_path": "ww/tasking.py",
+   "qualified_name": "ww/tasking.py::unpack",
+   "start_line": 197,
+   "end_line": 217,
+   "type": "FUNCTION",
+   "content_hash": "86a82b671c9c083a"
+  },
+  "ww/validate.py|ww/validate.py::RuleResult": {
+   "file_path": "ww/validate.py",
+   "qualified_name": "ww/validate.py::RuleResult",
+   "start_line": 19,
+   "end_line": 27,
+   "type": "CLASS",
+   "content_hash": "d62c27a9bd382f0d"
+  },
+  "ww/validate.py|ww/validate.py::as_dict": {
+   "file_path": "ww/validate.py",
+   "qualified_name": "ww/validate.py::as_dict",
+   "start_line": 28,
+   "end_line": 32,
+   "type": "FUNCTION",
+   "content_hash": "e9b069f235658236"
+  },
+  "ww/validate.py|ww/validate.py::Report": {
+   "file_path": "ww/validate.py",
+   "qualified_name": "ww/validate.py::Report",
+   "start_line": 33,
+   "end_line": 35,
+   "type": "CLASS",
+   "content_hash": "149bb5bb13bbcbfc"
+  },
+  "ww/validate.py|ww/validate.py::add": {
+   "file_path": "ww/validate.py",
+   "qualified_name": "ww/validate.py::add",
+   "start_line": 36,
+   "end_line": 38,
+   "type": "FUNCTION",
+   "content_hash": "bfcd1723c15aaa54"
+  },
+  "ww/validate.py|ww/validate.py::summary": {
+   "file_path": "ww/validate.py",
+   "qualified_name": "ww/validate.py::summary",
+   "start_line": 39,
+   "end_line": 60,
+   "type": "FUNCTION",
+   "content_hash": "0016fd6c2b4c59d5"
+  },
+  "ww/validate.py|ww/validate.py::failed": {
+   "file_path": "ww/validate.py",
+   "qualified_name": "ww/validate.py::failed",
+   "start_line": 61,
+   "end_line": 63,
+   "type": "FUNCTION",
+   "content_hash": "f3ba71a02600940a"
+  },
+  "ww/validate.py|ww/validate.py::to_markdown": {
+   "file_path": "ww/validate.py",
+   "qualified_name": "ww/validate.py::to_markdown",
+   "start_line": 64,
+   "end_line": 79,
+   "type": "FUNCTION",
+   "content_hash": "c0963ea4b11dc76a"
+  },
+  "ww/validate.py|ww/validate.py::_load_manifests": {
+   "file_path": "ww/validate.py",
+   "qualified_name": "ww/validate.py::_load_manifests",
+   "start_line": 80,
+   "end_line": 92,
+   "type": "FUNCTION",
+   "content_hash": "1b2b5d0a5da5b81a"
+  },
+  "ww/validate.py|ww/validate.py::_expected": {
+   "file_path": "ww/validate.py",
+   "qualified_name": "ww/validate.py::_expected",
+   "start_line": 93,
+   "end_line": 96,
+   "type": "FUNCTION",
+   "content_hash": "cd14ea039278e388"
+  },
+  "ww/validate.py|ww/validate.py::validate_yara": {
+   "file_path": "ww/validate.py",
+   "qualified_name": "ww/validate.py::validate_yara",
+   "start_line": 97,
+   "end_line": 168,
+   "type": "FUNCTION",
+   "content_hash": "e8eccf30d55572f5"
+  },
+  "ww/validate.py|ww/validate.py::_event_matches": {
+   "file_path": "ww/validate.py",
+   "qualified_name": "ww/validate.py::_event_matches",
+   "start_line": 169,
+   "end_line": 197,
+   "type": "FUNCTION",
+   "content_hash": "bc362d67c90dda30"
+  },
+  "ww/validate.py|ww/validate.py::_normalized_events": {
+   "file_path": "ww/validate.py",
+   "qualified_name": "ww/validate.py::_normalized_events",
+   "start_line": 198,
+   "end_line": 233,
+   "type": "FUNCTION",
+   "content_hash": "b6eaa92a3006cd80"
+  },
+  "ww/validate.py|ww/validate.py::validate_sigma": {
+   "file_path": "ww/validate.py",
+   "qualified_name": "ww/validate.py::validate_sigma",
+   "start_line": 234,
+   "end_line": 269,
+   "type": "FUNCTION",
+   "content_hash": "6a47b76a8caee077"
+  },
+  "ww/validate.py|ww/validate.py::_suricata_content": {
+   "file_path": "ww/validate.py",
+   "qualified_name": "ww/validate.py::_suricata_content",
+   "start_line": 270,
+   "end_line": 292,
+   "type": "FUNCTION",
+   "content_hash": "4e5c336c2ead3d55"
+  },
+  "ww/validate.py|ww/validate.py::validate_suricata": {
+   "file_path": "ww/validate.py",
+   "qualified_name": "ww/validate.py::validate_suricata",
+   "start_line": 293,
+   "end_line": 334,
+   "type": "FUNCTION",
+   "content_hash": "5aaa5cc8b0bf5faf"
+  },
+  "ww/validate.py|ww/validate.py::validate_other": {
+   "file_path": "ww/validate.py",
+   "qualified_name": "ww/validate.py::validate_other",
+   "start_line": 335,
+   "end_line": 361,
+   "type": "FUNCTION",
+   "content_hash": "97506d61532544bc"
+  },
+  "ww/validate.py|ww/validate.py::validate_canary_contract": {
+   "file_path": "ww/validate.py",
+   "qualified_name": "ww/validate.py::validate_canary_contract",
+   "start_line": 362,
+   "end_line": 381,
+   "type": "FUNCTION",
+   "content_hash": "6a3fb857e21e79d9"
+  },
+  "ww/validate.py|ww/validate.py::validate_schema": {
+   "file_path": "ww/validate.py",
+   "qualified_name": "ww/validate.py::validate_schema",
+   "start_line": 382,
+   "end_line": 398,
+   "type": "FUNCTION",
+   "content_hash": "b7fcb6436940a156"
+  },
+  "ww/validate.py|ww/validate.py::run_validation": {
+   "file_path": "ww/validate.py",
+   "qualified_name": "ww/validate.py::run_validation",
+   "start_line": 399,
+   "end_line": 412,
+   "type": "FUNCTION",
+   "content_hash": "3667b87aa2fb6576"
+  }
+ },
+ "components": [
+  {
+   "name": "core: ww_beacon",
+   "description": "core: ww_beacon groups 10 files (c, h) around WW_IO_H, ww_memfd_new, ww_write_all, ww_read_fd_all, ww_read_file.",
+   "key_entities": [
+    {
+     "qualified_name": "core/ww_io.h::WW_IO_H",
+     "reference_file": "core/ww_io.h",
+     "reference_start_line": 2,
+     "reference_end_line": 6
+    },
+    {
+     "qualified_name": "core/ww_io.h::ww_memfd_new",
+     "reference_file": "core/ww_io.h",
+     "reference_start_line": 7,
+     "reference_end_line": 7
+    },
+    {
+     "qualified_name": "core/ww_io.h::ww_write_all",
+     "reference_file": "core/ww_io.h",
+     "reference_start_line": 8,
+     "reference_end_line": 8
+    },
+    {
+     "qualified_name": "core/ww_io.h::ww_read_fd_all",
+     "reference_file": "core/ww_io.h",
+     "reference_start_line": 9,
+     "reference_end_line": 9
+    },
+    {
+     "qualified_name": "core/ww_io.h::ww_read_file",
+     "reference_file": "core/ww_io.h",
+     "reference_start_line": 10,
+     "reference_end_line": 12
+    },
+    {
+     "qualified_name": "core/ww_crypto.h::WW_CRYPTO_H",
+     "reference_file": "core/ww_crypto.h",
+     "reference_start_line": 2,
+     "reference_end_line": 6
+    },
+    {
+     "qualified_name": "core/ww_crypto.h::ww_hex_decode",
+     "reference_file": "core/ww_crypto.h",
+     "reference_start_line": 7,
+     "reference_end_line": 7
+    },
+    {
+     "qualified_name": "core/ww_crypto.h::ww_b64_encode",
+     "reference_file": "core/ww_crypto.h",
+     "reference_start_line": 8,
+     "reference_end_line": 8
+    }
+   ],
+   "source_cluster_ids": [],
+   "file_methods": [
+    {
+     "file_path": "core/ww_beacon.c",
+     "methods": [
+      "core/ww_beacon.c::_GNU_SOURCE",
+      "core/ww_beacon.c::WW_MAX_C2",
+      "core/ww_beacon.c::WW_MAX_SETTINGS",
+      "core/ww_beacon.c::WW_OUT_MAX",
+      "core/ww_beacon.c::c2_entry",
+      "core/ww_beacon.c::ww_settings",
+      "core/ww_beacon.c::on_signal",
+      "core/ww_beacon.c::now_ms",
+      "core/ww_beacon.c::sleep_jitter",
+      "core/ww_beacon.c::xor_apply",
+      "core/ww_beacon.c::c2_poll",
+      "core/ww_beacon.c::local_ips",
+      "core/ww_beacon.c::c2_report",
+      "core/ww_beacon.c::outbuf",
+      "core/ww_beacon.c::out_printf",
+      "core/ww_beacon.c::compile_source",
+      "core/ww_beacon.c::op_execute",
+      "core/ww_beacon.c::op_load",
+      "core/ww_beacon.c::op_bof",
+      "core/ww_beacon.c::op_elf",
+      "core/ww_beacon.c::setting_get",
+      "core/ww_beacon.c::setting_set",
+      "core/ww_beacon.c::c2_add",
+      "core/ww_beacon.c::dispatch",
+      "core/ww_beacon.c::usage",
+      "core/ww_beacon.c::main"
+     ]
+    },
+    {
+     "file_path": "core/ww_crypto.c",
+     "methods": [
+      "core/ww_crypto.c::_GNU_SOURCE",
+      "core/ww_crypto.c::hexval",
+      "core/ww_crypto.c::ww_hex_decode",
+      "core/ww_crypto.c::ww_b64_encode",
+      "core/ww_crypto.c::ww_b64_decode",
+      "core/ww_crypto.c::ww_xor_apply",
+      "core/ww_crypto.c::ww_key_load",
+      "core/ww_crypto.c::ww_envelope_encrypt",
+      "core/ww_crypto.c::ww_envelope_decrypt",
+      "core/ww_crypto.c::ww_hmac_sha256_hex",
+      "core/ww_crypto.c::json_string",
+      "core/ww_crypto.c::aes_gcm_decrypt",
+      "core/ww_crypto.c::ww_rat_key_resolve",
+      "core/ww_crypto.c::ww_json_escape"
+     ]
+    },
+    {
+     "file_path": "core/ww_crypto.h",
+     "methods": [
+      "core/ww_crypto.h::WW_CRYPTO_H",
+      "core/ww_crypto.h::ww_hex_decode",
+      "core/ww_crypto.h::ww_b64_encode",
+      "core/ww_crypto.h::ww_b64_decode",
+      "core/ww_crypto.h::ww_xor_apply",
+      "core/ww_crypto.h::ww_key_load",
+      "core/ww_crypto.h::ww_envelope_encrypt",
+      "core/ww_crypto.h::ww_envelope_decrypt",
+      "core/ww_crypto.h::ww_hmac_sha256_hex",
+      "core/ww_crypto.h::ww_json_escape",
+      "core/ww_crypto.h::ww_rat_key_resolve"
+     ]
+    },
+    {
+     "file_path": "core/ww_http.c",
+     "methods": [
+      "core/ww_http.c::_GNU_SOURCE",
+      "core/ww_http.c::url",
+      "core/ww_http.c::parse_url",
+      "core/ww_http.c::tcp_connect",
+      "core/ww_http.c::io_write",
+      "core/ww_http.c::io_read",
+      "core/ww_http.c::ww_http_request"
+     ]
+    },
+    {
+     "file_path": "core/ww_http.h",
+     "methods": [
+      "core/ww_http.h::WW_HTTP_H",
+      "core/ww_http.h::ww_http_resp",
+      "core/ww_http.h::ww_http_request"
+     ]
+    },
+    {
+     "file_path": "core/ww_io.c",
+     "methods": [
+      "core/ww_io.c::_GNU_SOURCE",
+      "core/ww_io.c::ww_memfd_new",
+      "core/ww_io.c::ww_write_all",
+      "core/ww_io.c::ww_read_fd_all",
+      "core/ww_io.c::ww_read_file"
+     ]
+    },
+    {
+     "file_path": "core/ww_io.h",
+     "methods": [
+      "core/ww_io.h::WW_IO_H",
+      "core/ww_io.h::ww_memfd_new",
+      "core/ww_io.h::ww_write_all",
+      "core/ww_io.h::ww_read_fd_all",
+      "core/ww_io.h::ww_read_file"
+     ]
+    },
+    {
+     "file_path": "core/ww_pipeline.c",
+     "methods": [
+      "core/ww_pipeline.c::_GNU_SOURCE",
+      "core/ww_pipeline.c::wait_child",
+      "core/ww_pipeline.c::run_tool",
+      "core/ww_pipeline.c::run_ld",
+      "core/ww_pipeline.c::ww_pipeline_compile",
+      "core/ww_pipeline.c::ww_compile_free"
+     ]
+    },
+    {
+     "file_path": "core/ww_pipeline.h",
+     "methods": [
+      "core/ww_pipeline.h::WW_PIPELINE_H",
+      "core/ww_pipeline.h::ww_compile",
+      "core/ww_pipeline.h::ww_pipeline_compile",
+      "core/ww_pipeline.h::ww_compile_free"
+     ]
+    },
+    {
+     "file_path": "tools/ww_mock_c2.c",
+     "methods": [
+      "tools/ww_mock_c2.c::_GNU_SOURCE",
+      "tools/ww_mock_c2.c::MAX_COMMANDS",
+      "tools/ww_mock_c2.c::key_from_spec",
+      "tools/ww_mock_c2.c::read_request",
+      "tools/ww_mock_c2.c::respond",
+      "tools/ww_mock_c2.c::main"
+     ]
+    }
+   ],
+   "component_id": "1",
+   "can_expand": true,
+   "components": [
+    {
+     "name": "core",
+     "description": "core groups 9 files (c, h) around WW_IO_H, ww_memfd_new, ww_write_all, ww_read_fd_all, ww_read_file.",
+     "key_entities": [
+      {
+       "qualified_name": "core/ww_io.h::WW_IO_H",
+       "reference_file": "core/ww_io.h",
+       "reference_start_line": 2,
+       "reference_end_line": 6
+      },
+      {
+       "qualified_name": "core/ww_io.h::ww_memfd_new",
+       "reference_file": "core/ww_io.h",
+       "reference_start_line": 7,
+       "reference_end_line": 7
+      },
+      {
+       "qualified_name": "core/ww_io.h::ww_write_all",
+       "reference_file": "core/ww_io.h",
+       "reference_start_line": 8,
+       "reference_end_line": 8
+      },
+      {
+       "qualified_name": "core/ww_io.h::ww_read_fd_all",
+       "reference_file": "core/ww_io.h",
+       "reference_start_line": 9,
+       "reference_end_line": 9
+      },
+      {
+       "qualified_name": "core/ww_io.h::ww_read_file",
+       "reference_file": "core/ww_io.h",
+       "reference_start_line": 10,
+       "reference_end_line": 12
+      },
+      {
+       "qualified_name": "core/ww_crypto.h::WW_CRYPTO_H",
+       "reference_file": "core/ww_crypto.h",
+       "reference_start_line": 2,
+       "reference_end_line": 6
+      },
+      {
+       "qualified_name": "core/ww_crypto.h::ww_hex_decode",
+       "reference_file": "core/ww_crypto.h",
+       "reference_start_line": 7,
+       "reference_end_line": 7
+      },
+      {
+       "qualified_name": "core/ww_crypto.h::ww_b64_encode",
+       "reference_file": "core/ww_crypto.h",
+       "reference_start_line": 8,
+       "reference_end_line": 8
+      }
+     ],
+     "source_cluster_ids": [],
+     "file_methods": [
+      {
+       "file_path": "core/ww_beacon.c",
+       "methods": [
+        "core/ww_beacon.c::_GNU_SOURCE",
+        "core/ww_beacon.c::WW_MAX_C2",
+        "core/ww_beacon.c::WW_MAX_SETTINGS",
+        "core/ww_beacon.c::WW_OUT_MAX",
+        "core/ww_beacon.c::c2_entry",
+        "core/ww_beacon.c::ww_settings",
+        "core/ww_beacon.c::on_signal",
+        "core/ww_beacon.c::now_ms",
+        "core/ww_beacon.c::sleep_jitter",
+        "core/ww_beacon.c::xor_apply",
+        "core/ww_beacon.c::c2_poll",
+        "core/ww_beacon.c::local_ips",
+        "core/ww_beacon.c::c2_report",
+        "core/ww_beacon.c::outbuf",
+        "core/ww_beacon.c::out_printf",
+        "core/ww_beacon.c::compile_source",
+        "core/ww_beacon.c::op_execute",
+        "core/ww_beacon.c::op_load",
+        "core/ww_beacon.c::op_bof",
+        "core/ww_beacon.c::op_elf",
+        "core/ww_beacon.c::setting_get",
+        "core/ww_beacon.c::setting_set",
+        "core/ww_beacon.c::c2_add",
+        "core/ww_beacon.c::dispatch",
+        "core/ww_beacon.c::usage",
+        "core/ww_beacon.c::main"
+       ]
+      },
+      {
+       "file_path": "core/ww_crypto.c",
+       "methods": [
+        "core/ww_crypto.c::_GNU_SOURCE",
+        "core/ww_crypto.c::hexval",
+        "core/ww_crypto.c::ww_hex_decode",
+        "core/ww_crypto.c::ww_b64_encode",
+        "core/ww_crypto.c::ww_b64_decode",
+        "core/ww_crypto.c::ww_xor_apply",
+        "core/ww_crypto.c::ww_key_load",
+        "core/ww_crypto.c::ww_envelope_encrypt",
+        "core/ww_crypto.c::ww_envelope_decrypt",
+        "core/ww_crypto.c::ww_hmac_sha256_hex",
+        "core/ww_crypto.c::json_string",
+        "core/ww_crypto.c::aes_gcm_decrypt",
+        "core/ww_crypto.c::ww_rat_key_resolve",
+        "core/ww_crypto.c::ww_json_escape"
+       ]
+      },
+      {
+       "file_path": "core/ww_crypto.h",
+       "methods": [
+        "core/ww_crypto.h::WW_CRYPTO_H",
+        "core/ww_crypto.h::ww_hex_decode",
+        "core/ww_crypto.h::ww_b64_encode",
+        "core/ww_crypto.h::ww_b64_decode",
+        "core/ww_crypto.h::ww_xor_apply",
+        "core/ww_crypto.h::ww_key_load",
+        "core/ww_crypto.h::ww_envelope_encrypt",
+        "core/ww_crypto.h::ww_envelope_decrypt",
+        "core/ww_crypto.h::ww_hmac_sha256_hex",
+        "core/ww_crypto.h::ww_json_escape",
+        "core/ww_crypto.h::ww_rat_key_resolve"
+       ]
+      },
+      {
+       "file_path": "core/ww_http.c",
+       "methods": [
+        "core/ww_http.c::_GNU_SOURCE",
+        "core/ww_http.c::url",
+        "core/ww_http.c::parse_url",
+        "core/ww_http.c::tcp_connect",
+        "core/ww_http.c::io_write",
+        "core/ww_http.c::io_read",
+        "core/ww_http.c::ww_http_request"
+       ]
+      },
+      {
+       "file_path": "core/ww_http.h",
+       "methods": [
+        "core/ww_http.h::WW_HTTP_H",
+        "core/ww_http.h::ww_http_resp",
+        "core/ww_http.h::ww_http_request"
+       ]
+      },
+      {
+       "file_path": "core/ww_io.c",
+       "methods": [
+        "core/ww_io.c::_GNU_SOURCE",
+        "core/ww_io.c::ww_memfd_new",
+        "core/ww_io.c::ww_write_all",
+        "core/ww_io.c::ww_read_fd_all",
+        "core/ww_io.c::ww_read_file"
+       ]
+      },
+      {
+       "file_path": "core/ww_io.h",
+       "methods": [
+        "core/ww_io.h::WW_IO_H",
+        "core/ww_io.h::ww_memfd_new",
+        "core/ww_io.h::ww_write_all",
+        "core/ww_io.h::ww_read_fd_all",
+        "core/ww_io.h::ww_read_file"
+       ]
+      },
+      {
+       "file_path": "core/ww_pipeline.c",
+       "methods": [
+        "core/ww_pipeline.c::_GNU_SOURCE",
+        "core/ww_pipeline.c::wait_child",
+        "core/ww_pipeline.c::run_tool",
+        "core/ww_pipeline.c::run_ld",
+        "core/ww_pipeline.c::ww_pipeline_compile",
+        "core/ww_pipeline.c::ww_compile_free"
+       ]
+      },
+      {
+       "file_path": "core/ww_pipeline.h",
+       "methods": [
+        "core/ww_pipeline.h::WW_PIPELINE_H",
+        "core/ww_pipeline.h::ww_compile",
+        "core/ww_pipeline.h::ww_pipeline_compile",
+        "core/ww_pipeline.h::ww_compile_free"
+       ]
+      }
+     ],
+     "component_id": "1.1",
+     "can_expand": false,
+     "components": [],
+     "components_relations": [],
+     "layer": "utility",
+     "symbol_count": 81,
+     "top_symbols": [
+      {
+       "n": "WW_IO_H",
+       "k": "macro"
+      },
+      {
+       "n": "ww_memfd_new",
+       "k": "function"
+      },
+      {
+       "n": "ww_write_all",
+       "k": "function"
+      }
+     ],
+     "top_symbols_more": 57
+    },
+    {
+     "name": "tools",
+     "description": "tools groups 1 files (c) around _GNU_SOURCE, MAX_COMMANDS, key_from_spec, read_request, respond.",
+     "key_entities": [
+      {
+       "qualified_name": "tools/ww_mock_c2.c::_GNU_SOURCE",
+       "reference_file": "tools/ww_mock_c2.c",
+       "reference_start_line": 2,
+       "reference_end_line": 15
+      },
+      {
+       "qualified_name": "tools/ww_mock_c2.c::MAX_COMMANDS",
+       "reference_file": "tools/ww_mock_c2.c",
+       "reference_start_line": 16,
+       "reference_end_line": 23
+      },
+      {
+       "qualified_name": "tools/ww_mock_c2.c::key_from_spec",
+       "reference_file": "tools/ww_mock_c2.c",
+       "reference_start_line": 24,
+       "reference_end_line": 38
+      },
+      {
+       "qualified_name": "tools/ww_mock_c2.c::read_request",
+       "reference_file": "tools/ww_mock_c2.c",
+       "reference_start_line": 39,
+       "reference_end_line": 98
+      },
+      {
+       "qualified_name": "tools/ww_mock_c2.c::respond",
+       "reference_file": "tools/ww_mock_c2.c",
+       "reference_start_line": 99,
+       "reference_end_line": 109
+      },
+      {
+       "qualified_name": "tools/ww_mock_c2.c::main",
+       "reference_file": "tools/ww_mock_c2.c",
+       "reference_start_line": 110,
+       "reference_end_line": 196
+      }
+     ],
+     "source_cluster_ids": [],
+     "file_methods": [
+      {
+       "file_path": "tools/ww_mock_c2.c",
+       "methods": [
+        "tools/ww_mock_c2.c::_GNU_SOURCE",
+        "tools/ww_mock_c2.c::MAX_COMMANDS",
+        "tools/ww_mock_c2.c::key_from_spec",
+        "tools/ww_mock_c2.c::read_request",
+        "tools/ww_mock_c2.c::respond",
+        "tools/ww_mock_c2.c::main"
+       ]
+      }
+     ],
+     "component_id": "1.2",
+     "can_expand": false,
+     "components": [],
+     "components_relations": [],
+     "layer": "testing",
+     "symbol_count": 6,
+     "top_symbols": [
+      {
+       "n": "_GNU_SOURCE",
+       "k": "macro"
+      },
+      {
+       "n": "MAX_COMMANDS",
+       "k": "macro"
+      },
+      {
+       "n": "key_from_spec",
+       "k": "function"
+      }
+     ],
+     "top_symbols_more": 3
+    }
+   ],
+   "components_relations": [
+    {
+     "relation": "calls into",
+     "src_name": "tools",
+     "dst_name": "core",
+     "evidence": "1 imports, 4 calls across the boundary",
+     "import_count": 1,
+     "call_count": 4,
+     "key_edges": [
+      {
+       "source": "tools/ww_mock_c2.c|tools/ww_mock_c2.c::key_from_spec",
+       "target": "core/ww_crypto.h|core/ww_crypto.h::ww_key_load",
+       "call_sites": [
+        {
+         "line": 36,
+         "column": 11
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tools/ww_mock_c2.c|tools/ww_mock_c2.c::main",
+       "target": "core/ww_crypto.h|core/ww_crypto.h::ww_hmac_sha256_hex",
+       "call_sites": [
+        {
+         "line": 157,
+         "column": 16
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tools/ww_mock_c2.c|tools/ww_mock_c2.c::main",
+       "target": "core/ww_crypto.h|core/ww_crypto.h::ww_envelope_encrypt",
+       "call_sites": [
+        {
+         "line": 166,
+         "column": 26
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tools/ww_mock_c2.c|tools/ww_mock_c2.c::main",
+       "target": "core/ww_crypto.h|core/ww_crypto.h::ww_envelope_decrypt",
+       "call_sites": [
+        {
+         "line": 176,
+         "column": 24
+        }
+       ],
+       "description": ""
+      }
+     ],
+     "src_id": "1.2",
+     "dst_id": "1.1",
+     "is_static": true,
+     "all_edges": [
+      {
+       "source": "tools/ww_mock_c2.c|tools/ww_mock_c2.c::key_from_spec",
+       "target": "core/ww_crypto.h|core/ww_crypto.h::ww_key_load",
+       "call_sites": [
+        {
+         "line": 36,
+         "column": 11
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tools/ww_mock_c2.c|tools/ww_mock_c2.c::main",
+       "target": "core/ww_crypto.h|core/ww_crypto.h::ww_hmac_sha256_hex",
+       "call_sites": [
+        {
+         "line": 157,
+         "column": 16
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tools/ww_mock_c2.c|tools/ww_mock_c2.c::main",
+       "target": "core/ww_crypto.h|core/ww_crypto.h::ww_envelope_encrypt",
+       "call_sites": [
+        {
+         "line": 166,
+         "column": 26
+        }
+       ],
+       "description": ""
+      },
+      {
+       "source": "tools/ww_mock_c2.c|tools/ww_mock_c2.c::main",
+       "target": "core/ww_crypto.h|core/ww_crypto.h::ww_envelope_decrypt",
+       "call_sites": [
+        {
+         "line": 176,
+         "column": 24
+        }
+       ],
+       "description": ""
+      }
+     ]
+    }
+   ],
+   "layer": "utility",
+   "symbol_count": 87,
+   "top_symbols": [
+    {
+     "n": "WW_IO_H",
+     "k": "macro"
+    },
+    {
+     "n": "ww_memfd_new",
+     "k": "function"
+    },
+    {
+     "n": "ww_write_all",
+     "k": "function"
+    }
+   ],
+   "top_symbols_more": 61,
+   "hub": true
+  },
+  {
+   "name": "core: ww_launch",
+   "description": "core: ww_launch groups 7 files (c, h) around WW_LZSS_H, ww_lzss_encode, ww_lzss_decode, ww_lzss_scrub, WW_LOADER_H. ww_execveat: if defined(__GLIBC__) && (__GLIBC__ < 2 || (__GLIBC__ == 2 &&...",
+   "key_entities": [
+    {
+     "qualified_name": "core/ww_lzss.h::WW_LZSS_H",
+     "reference_file": "core/ww_lzss.h",
+     "reference_start_line": 2,
+     "reference_end_line": 6
+    },
+    {
+     "qualified_name": "core/ww_lzss.h::ww_lzss_encode",
+     "reference_file": "core/ww_lzss.h",
+     "reference_start_line": 7,
+     "reference_end_line": 7
+    },
+    {
+     "qualified_name": "core/ww_lzss.h::ww_lzss_decode",
+     "reference_file": "core/ww_lzss.h",
+     "reference_start_line": 8,
+     "reference_end_line": 8
+    },
+    {
+     "qualified_name": "core/ww_lzss.h::ww_lzss_scrub",
+     "reference_file": "core/ww_lzss.h",
+     "reference_start_line": 9,
+     "reference_end_line": 11
+    },
+    {
+     "qualified_name": "core/ww_loader.h::WW_LOADER_H",
+     "reference_file": "core/ww_loader.h",
+     "reference_start_line": 2,
+     "reference_end_line": 6
+    },
+    {
+     "qualified_name": "core/ww_loader.h::ww_bof_ctx",
+     "reference_file": "core/ww_loader.h",
+     "reference_start_line": 7,
+     "reference_end_line": 15
+    },
+    {
+     "qualified_name": "core/ww_loader.h::ww_bof_release",
+     "reference_file": "core/ww_loader.h",
+     "reference_start_line": 16,
+     "reference_end_line": 16
+    },
+    {
+     "qualified_name": "core/ww_loader.h::ww_bof_load",
+     "reference_file": "core/ww_loader.h",
+     "reference_start_line": 17,
+     "reference_end_line": 17
+    }
+   ],
+   "source_cluster_ids": [],
+   "file_methods": [
+    {
+     "file_path": "core/ww_launch.c",
+     "methods": [
+      "core/ww_launch.c::_GNU_SOURCE",
+      "core/ww_launch.c::MAX_SEEN",
+      "core/ww_launch.c::SAMPLE_SLEEP_US",
+      "core/ww_launch.c::GATE_SAMPLES",
+      "core/ww_launch.c::GATE_MAX_ROUNDS",
+      "core/ww_launch.c::SAMPLE_BYTE_CAP",
+      "core/ww_launch.c::SCAN_WINDOW",
+      "core/ww_launch.c::SCAN_WINDOWS",
+      "core/ww_launch.c::SCAN_TRIES",
+      "core/ww_launch.c::CANARY_PREFIX",
+      "core/ww_launch.c::CANARY_MAX",
+      "core/ww_launch.c::ww_execveat",
+      "core/ww_launch.c::ww_execveat",
+      "core/ww_launch.c::opts",
+      "core/ww_launch.c::now_ns",
+      "core/ww_launch.c::ev",
+      "core/ww_launch.c::jesc",
+      "core/ww_launch.c::die",
+      "core/ww_launch.c::memfd_new",
+      "core/ww_launch.c::write_all",
+      "core/ww_launch.c::read_fd_all",
+      "core/ww_launch.c::read_file",
+      "core/ww_launch.c::load_key",
+      "core/ww_launch.c::canary_contract_ok",
+      "core/ww_launch.c::find_canary",
+      "core/ww_launch.c::wait_child",
+      "core/ww_launch.c::run_tool",
+      "core/ww_launch.c::backed_kind",
+      "core/ww_launch.c::seen",
+      "core/ww_launch.c::seen_region",
+      "core/ww_launch.c::seen_magic",
+      "core/ww_launch.c::scan_should",
+      "core/ww_launch.c::scan_mark_done",
+      "core/ww_launch.c::memmem_find",
+      "core/ww_launch.c::dump_mem",
+      "core/ww_launch.c::scan_region",
+      "core/ww_launch.c::proc_alive",
+      "core/ww_launch.c::sample_child",
+      "core/ww_launch.c::wipe_canary",
+      "core/ww_launch.c::run_bof",
+      "core/ww_launch.c::spawn_profile",
+      "core/ww_launch.c::run_profile",
+      "core/ww_launch.c::dump_artifact",
+      "core/ww_launch.c::env_or",
+      "core/ww_launch.c::usage",
+      "core/ww_launch.c::main"
+     ]
+    },
+    {
+     "file_path": "core/ww_loader.c",
+     "methods": [
+      "core/ww_loader.c::_GNU_SOURCE",
+      "core/ww_loader.c::ww_now_ns",
+      "core/ww_loader.c::read_fd_all",
+      "core/ww_loader.c::ww_print",
+      "core/ww_loader.c::ww_read",
+      "core/ww_loader.c::ww_exit",
+      "core/ww_loader.c::ww_now_ns_export",
+      "core/ww_loader.c::ww_bof_sym",
+      "core/ww_loader.c::ww_bof_sym_lookup",
+      "core/ww_loader.c::ww_bof_release",
+      "core/ww_loader.c::ww_bof_load",
+      "core/ww_loader.c::ww_bof_load_file",
+      "core/ww_loader.c::ww_bof_invoke",
+      "core/ww_loader.c::ww_elf_set_error",
+      "core/ww_loader.c::ww_elf_last_error",
+      "core/ww_loader.c::ELF_FAIL",
+      "core/ww_loader.c::ww_elf_load",
+      "core/ww_loader.c::ww_elf_jump"
+     ]
+    },
+    {
+     "file_path": "core/ww_loader.h",
+     "methods": [
+      "core/ww_loader.h::WW_LOADER_H",
+      "core/ww_loader.h::ww_bof_ctx",
+      "core/ww_loader.h::ww_bof_release",
+      "core/ww_loader.h::ww_bof_load",
+      "core/ww_loader.h::ww_bof_load_file",
+      "core/ww_loader.h::ww_bof_invoke",
+      "core/ww_loader.h::ww_elf_load",
+      "core/ww_loader.h::ww_elf_last_error",
+      "core/ww_loader.h::ww_elf_jump"
+     ]
+    },
+    {
+     "file_path": "core/ww_lzss.c",
+     "methods": [
+      "core/ww_lzss.c::EI",
+      "core/ww_lzss.c::EJ",
+      "core/ww_lzss.c::P",
+      "core/ww_lzss.c::N",
+      "core/ww_lzss.c::F",
+      "core/ww_lzss.c::bitw",
+      "core/ww_lzss.c::bw_bit",
+      "core/ww_lzss.c::bw_flush",
+      "core/ww_lzss.c::ww_lzss_encode",
+      "core/ww_lzss.c::bitr",
+      "core/ww_lzss.c::br_bit",
+      "core/ww_lzss.c::ww_lzss_scrub",
+      "core/ww_lzss.c::ww_lzss_decode"
+     ]
+    },
+    {
+     "file_path": "core/ww_lzss.h",
+     "methods": [
+      "core/ww_lzss.h::WW_LZSS_H",
+      "core/ww_lzss.h::ww_lzss_encode",
+      "core/ww_lzss.h::ww_lzss_decode",
+      "core/ww_lzss.h::ww_lzss_scrub"
+     ]
+    },
+    {
+     "file_path": "core/ww_tasking.c",
+     "methods": [
+      "core/ww_tasking.c::rd32",
+      "core/ww_tasking.c::wr32",
+      "core/ww_tasking.c::ww_tasking_unpack",
+      "core/ww_tasking.c::ww_tasking_pack"
+     ]
+    },
+    {
+     "file_path": "core/ww_tasking.h",
+     "methods": [
+      "core/ww_tasking.h::WW_TASKING_H",
+      "core/ww_tasking.h::WW_TASKING_MAGIC",
+      "core/ww_tasking.h::WW_TASKING_HDR",
+      "core/ww_tasking.h::WW_TASKING_VERSION",
+      "core/ww_tasking.h::ww_tasking_unpack",
+      "core/ww_tasking.h::ww_tasking_pack"
+     ]
+    }
+   ],
+   "component_id": "2",
+   "can_expand": false,
+   "components": [],
+   "components_relations": [],
+   "layer": "utility",
+   "symbol_count": 100,
+   "top_symbols": [
+    {
+     "n": "WW_LZSS_H",
+     "k": "macro"
+    },
+    {
+     "n": "ww_lzss_encode",
+     "k": "function"
+    },
+    {
+     "n": "ww_lzss_decode",
+     "k": "function"
+    }
+   ],
+   "top_symbols_more": 82,
+   "hub": false
+  },
+  {
+   "name": "ww: __init__",
+   "description": "ww: __init__ groups 4 files (py) around LazyC2LinkTests, test_envelope_roundtrip, test_envelope_matches_lazyc2_wire_format, test_key_loading, MockLazyC2ServerTests.",
+   "key_entities": [
+    {
+     "qualified_name": "tests/test_lazyc2_link.py::LazyC2LinkTests",
+     "reference_file": "tests/test_lazyc2_link.py",
+     "reference_start_line": 13,
+     "reference_end_line": 13
+    },
+    {
+     "qualified_name": "tests/test_lazyc2_link.py::test_envelope_roundtrip",
+     "reference_file": "tests/test_lazyc2_link.py",
+     "reference_start_line": 14,
+     "reference_end_line": 19
+    },
+    {
+     "qualified_name": "tests/test_lazyc2_link.py::test_envelope_matches_lazyc2_wire_format",
+     "reference_file": "tests/test_lazyc2_link.py",
+     "reference_start_line": 20,
+     "reference_end_line": 30
+    },
+    {
+     "qualified_name": "tests/test_lazyc2_link.py::test_key_loading",
+     "reference_file": "tests/test_lazyc2_link.py",
+     "reference_start_line": 31,
+     "reference_end_line": 42
+    },
+    {
+     "qualified_name": "tests/test_lazyc2_link.py::MockLazyC2ServerTests",
+     "reference_file": "tests/test_lazyc2_link.py",
+     "reference_start_line": 43,
+     "reference_end_line": 43
+    },
+    {
+     "qualified_name": "tests/test_lazyc2_link.py::test_report_reaches_lazyc2_wire_protocol",
+     "reference_file": "tests/test_lazyc2_link.py",
+     "reference_start_line": 44,
+     "reference_end_line": 51
+    },
+    {
+     "qualified_name": "tests/test_lazyc2_link.py::Handler",
+     "reference_file": "tests/test_lazyc2_link.py",
+     "reference_start_line": 52,
+     "reference_end_line": 52
+    },
+    {
+     "qualified_name": "tests/test_lazyc2_link.py::do_POST",
+     "reference_file": "tests/test_lazyc2_link.py",
+     "reference_start_line": 53,
+     "reference_end_line": 60
+    }
+   ],
+   "source_cluster_ids": [],
+   "file_methods": [
+    {
+     "file_path": "tests/test_lazyc2_link.py",
+     "methods": [
+      "tests/test_lazyc2_link.py::LazyC2LinkTests",
+      "tests/test_lazyc2_link.py::test_envelope_roundtrip",
+      "tests/test_lazyc2_link.py::test_envelope_matches_lazyc2_wire_format",
+      "tests/test_lazyc2_link.py::test_key_loading",
+      "tests/test_lazyc2_link.py::MockLazyC2ServerTests",
+      "tests/test_lazyc2_link.py::test_report_reaches_lazyc2_wire_protocol",
+      "tests/test_lazyc2_link.py::Handler",
+      "tests/test_lazyc2_link.py::do_POST",
+      "tests/test_lazyc2_link.py::log_message"
+     ]
+    },
+    {
+     "file_path": "tests/test_manifest.py",
+     "methods": [
+      "tests/test_manifest.py::ManifestTests",
+      "tests/test_manifest.py::test_minimal_manifest_valid",
+      "tests/test_manifest.py::test_rejects_bad_profile",
+      "tests/test_manifest.py::test_rejects_missing_fields",
+      "tests/test_manifest.py::test_sign_verify_when_available"
+     ]
+    },
+    {
+     "file_path": "tests/test_tasking.py",
+     "methods": [
+      "tests/test_tasking.py::TaskingTests",
+      "tests/test_tasking.py::test_lzss_roundtrip",
+      "tests/test_tasking.py::test_frame_roundtrip_all_modes",
+      "tests/test_tasking.py::test_aes_requires_key",
+      "tests/test_tasking.py::test_bad_magic",
+      "tests/test_tasking.py::test_truncated",
+      "tests/test_tasking.py::test_c_interop_when_built"
+     ]
+    },
+    {
+     "file_path": "ww/__init__.py",
+     "methods": []
+    }
+   ],
+   "component_id": "3",
+   "can_expand": false,
+   "components": [],
+   "components_relations": [],
+   "layer": "testing",
+   "symbol_count": 21,
+   "top_symbols": [
+    {
+     "n": "LazyC2LinkTests",
+     "k": "class"
+    },
+    {
+     "n": "test_envelope_roundtrip",
+     "k": "method"
+    },
+    {
+     "n": "test_envelope_matches_lazyc2_wire_format",
+     "k": "method"
+    }
+   ],
+   "top_symbols_more": 18,
+   "hub": false
+  },
+  {
+   "name": "core: ww_slot",
+   "description": "core: ww_slot groups 3 files (c, h) around WW_SLOT_H, WW_MAX_SLOTS, ww_slot, ww_slot_find, ww_slot_load.",
+   "key_entities": [
+    {
+     "qualified_name": "core/ww_slot.h::WW_SLOT_H",
+     "reference_file": "core/ww_slot.h",
+     "reference_start_line": 2,
+     "reference_end_line": 9
+    },
+    {
+     "qualified_name": "core/ww_slot.h::WW_MAX_SLOTS",
+     "reference_file": "core/ww_slot.h",
+     "reference_start_line": 10,
+     "reference_end_line": 11
+    },
+    {
+     "qualified_name": "core/ww_slot.h::ww_slot",
+     "reference_file": "core/ww_slot.h",
+     "reference_start_line": 12,
+     "reference_end_line": 17
+    },
+    {
+     "qualified_name": "core/ww_slot.h::ww_slot_find",
+     "reference_file": "core/ww_slot.h",
+     "reference_start_line": 18,
+     "reference_end_line": 18
+    },
+    {
+     "qualified_name": "core/ww_slot.h::ww_slot_load",
+     "reference_file": "core/ww_slot.h",
+     "reference_start_line": 19,
+     "reference_end_line": 20
+    },
+    {
+     "qualified_name": "core/ww_slot.h::ww_slot_call",
+     "reference_file": "core/ww_slot.h",
+     "reference_start_line": 21,
+     "reference_end_line": 22
+    },
+    {
+     "qualified_name": "core/ww_slot.h::ww_slot_drop",
+     "reference_file": "core/ww_slot.h",
+     "reference_start_line": 23,
+     "reference_end_line": 23
+    },
+    {
+     "qualified_name": "core/ww_slot.h::ww_slot_destroy_all",
+     "reference_file": "core/ww_slot.h",
+     "reference_start_line": 24,
+     "reference_end_line": 24
+    }
+   ],
+   "source_cluster_ids": [],
+   "file_methods": [
+    {
+     "file_path": "core/ww_host.c",
+     "methods": [
+      "core/ww_host.c::_GNU_SOURCE",
+      "core/ww_host.c::hexval",
+      "core/ww_host.c::hex_decode",
+      "core/ww_host.c::cmd_load",
+      "core/ww_host.c::cmd_call",
+      "core/ww_host.c::cmd_jit",
+      "core/ww_host.c::main"
+     ]
+    },
+    {
+     "file_path": "core/ww_slot.c",
+     "methods": [
+      "core/ww_slot.c::_GNU_SOURCE",
+      "core/ww_slot.c::func_name",
+      "core/ww_slot.c::resolve_func",
+      "core/ww_slot.c::data_r64",
+      "core/ww_slot.c::data_w64",
+      "core/ww_slot.c::ensure_guest_stack",
+      "core/ww_slot.c::reset_frames",
+      "core/ww_slot.c::call_func",
+      "core/ww_slot.c::ww_slot_find",
+      "core/ww_slot.c::free_slot",
+      "core/ww_slot.c::ww_slot_load",
+      "core/ww_slot.c::ww_slot_call",
+      "core/ww_slot.c::ww_slot_drop",
+      "core/ww_slot.c::ww_slot_destroy_all",
+      "core/ww_slot.c::ww_slot_list"
+     ]
+    },
+    {
+     "file_path": "core/ww_slot.h",
+     "methods": [
+      "core/ww_slot.h::WW_SLOT_H",
+      "core/ww_slot.h::WW_MAX_SLOTS",
+      "core/ww_slot.h::ww_slot",
+      "core/ww_slot.h::ww_slot_find",
+      "core/ww_slot.h::ww_slot_load",
+      "core/ww_slot.h::ww_slot_call",
+      "core/ww_slot.h::ww_slot_drop",
+      "core/ww_slot.h::ww_slot_destroy_all",
+      "core/ww_slot.h::ww_slot_list"
+     ]
+    }
+   ],
+   "component_id": "4",
+   "can_expand": false,
+   "components": [],
+   "components_relations": [],
+   "layer": "utility",
+   "symbol_count": 31,
+   "top_symbols": [
+    {
+     "n": "WW_SLOT_H",
+     "k": "macro"
+    },
+    {
+     "n": "WW_MAX_SLOTS",
+     "k": "macro"
+    },
+    {
+     "n": "ww_slot",
+     "k": "struct"
+    }
+   ],
+   "top_symbols_more": 21,
+   "hub": false
+  },
+  {
+   "name": "ww: cli",
+   "description": "ww: cli groups 3 files (py) around encrypt, decrypt, load_key, _is_sealed, _load_payload_rat_key. ww CLI: build, pack, run, validate, report, keygen, verify.",
+   "key_entities": [
+    {
+     "qualified_name": "ww/lazyc2_link.py::encrypt",
+     "reference_file": "ww/lazyc2_link.py",
+     "reference_start_line": 25,
+     "reference_end_line": 32
+    },
+    {
+     "qualified_name": "ww/lazyc2_link.py::decrypt",
+     "reference_file": "ww/lazyc2_link.py",
+     "reference_start_line": 33,
+     "reference_end_line": 41
+    },
+    {
+     "qualified_name": "ww/lazyc2_link.py::load_key",
+     "reference_file": "ww/lazyc2_link.py",
+     "reference_start_line": 42,
+     "reference_end_line": 55
+    },
+    {
+     "qualified_name": "ww/lazyc2_link.py::_is_sealed",
+     "reference_file": "ww/lazyc2_link.py",
+     "reference_start_line": 56,
+     "reference_end_line": 59
+    },
+    {
+     "qualified_name": "ww/lazyc2_link.py::_load_payload_rat_key",
+     "reference_file": "ww/lazyc2_link.py",
+     "reference_start_line": 60,
+     "reference_end_line": 90
+    },
+    {
+     "qualified_name": "ww/lazyc2_link.py::load_rat_key",
+     "reference_file": "ww/lazyc2_link.py",
+     "reference_start_line": 91,
+     "reference_end_line": 114
+    },
+    {
+     "qualified_name": "ww/lazyc2_link.py::_local_ips",
+     "reference_file": "ww/lazyc2_link.py",
+     "reference_start_line": 115,
+     "reference_end_line": 127
+    },
+    {
+     "qualified_name": "ww/lazyc2_link.py::LazyC2Link",
+     "reference_file": "ww/lazyc2_link.py",
+     "reference_start_line": 128,
+     "reference_end_line": 128
+    }
+   ],
+   "source_cluster_ids": [],
+   "file_methods": [
+    {
+     "file_path": "ww/cli.py",
+     "methods": [
+      "ww/cli.py::_key",
+      "ww/cli.py::_ensure_key",
+      "ww/cli.py::cmd_build",
+      "ww/cli.py::cmd_pack",
+      "ww/cli.py::cmd_keygen",
+      "ww/cli.py::cmd_run",
+      "ww/cli.py::cmd_validate",
+      "ww/cli.py::cmd_report",
+      "ww/cli.py::cmd_verify",
+      "ww/cli.py::cmd_collect",
+      "ww/cli.py::cmd_lazyc2",
+      "ww/cli.py::cmd_ratkey",
+      "ww/cli.py::cmd_cbeacon",
+      "ww/cli.py::build_parser",
+      "ww/cli.py::main"
+     ]
+    },
+    {
+     "file_path": "ww/lazyc2_link.py",
+     "methods": [
+      "ww/lazyc2_link.py::encrypt",
+      "ww/lazyc2_link.py::decrypt",
+      "ww/lazyc2_link.py::load_key",
+      "ww/lazyc2_link.py::_is_sealed",
+      "ww/lazyc2_link.py::_load_payload_rat_key",
+      "ww/lazyc2_link.py::load_rat_key",
+      "ww/lazyc2_link.py::_local_ips",
+      "ww/lazyc2_link.py::LazyC2Link",
+      "ww/lazyc2_link.py::__init__",
+      "ww/lazyc2_link.py::_request",
+      "ww/lazyc2_link.py::poll",
+      "ww/lazyc2_link.py::report",
+      "ww/lazyc2_link.py::report_manifest"
+     ]
+    },
+    {
+     "file_path": "ww/runner.py",
+     "methods": [
+      "ww/runner.py::Scenario",
+      "ww/runner.py::_simple_yaml",
+      "ww/runner.py::_scalar",
+      "ww/runner.py::load_scenario",
+      "ww/runner.py::profile_label",
+      "ww/runner.py::load_key",
+      "ww/runner.py::run_profile",
+      "ww/runner.py::run_host_scenario",
+      "ww/runner.py::run_scenario",
+      "ww/runner.py::latest_run",
+      "ww/runner.py::manifests_in"
+     ]
+    }
+   ],
+   "component_id": "5",
+   "can_expand": false,
+   "components": [],
+   "components_relations": [],
+   "layer": "utility",
+   "symbol_count": 39,
+   "top_symbols": [
+    {
+     "n": "encrypt",
+     "k": "function"
+    },
+    {
+     "n": "decrypt",
+     "k": "function"
+    },
+    {
+     "n": "load_key",
+     "k": "function"
+    }
+   ],
+   "top_symbols_more": 35,
+   "hub": false
+  },
+  {
+   "name": "ww: hostctl",
+   "description": "ww: hostctl groups 2 files (py) around CvmHostError, CvmHost, __init__, start, _read. Resident CVM host client.",
+   "key_entities": [
+    {
+     "qualified_name": "ww/hostctl.py::CvmHostError",
+     "reference_file": "ww/hostctl.py",
+     "reference_start_line": 22,
+     "reference_end_line": 25
+    },
+    {
+     "qualified_name": "ww/hostctl.py::CvmHost",
+     "reference_file": "ww/hostctl.py",
+     "reference_start_line": 26,
+     "reference_end_line": 28
+    },
+    {
+     "qualified_name": "ww/hostctl.py::__init__",
+     "reference_file": "ww/hostctl.py",
+     "reference_start_line": 29,
+     "reference_end_line": 32
+    },
+    {
+     "qualified_name": "ww/hostctl.py::start",
+     "reference_file": "ww/hostctl.py",
+     "reference_start_line": 33,
+     "reference_end_line": 46
+    },
+    {
+     "qualified_name": "ww/hostctl.py::_read",
+     "reference_file": "ww/hostctl.py",
+     "reference_start_line": 47,
+     "reference_end_line": 53
+    },
+    {
+     "qualified_name": "ww/hostctl.py::request",
+     "reference_file": "ww/hostctl.py",
+     "reference_start_line": 54,
+     "reference_end_line": 61
+    },
+    {
+     "qualified_name": "ww/hostctl.py::load",
+     "reference_file": "ww/hostctl.py",
+     "reference_start_line": 62,
+     "reference_end_line": 64
+    },
+    {
+     "qualified_name": "ww/hostctl.py::call",
+     "reference_file": "ww/hostctl.py",
+     "reference_start_line": 65,
+     "reference_end_line": 68
+    }
+   ],
+   "source_cluster_ids": [],
+   "file_methods": [
+    {
+     "file_path": "tests/test_host.py",
+     "methods": [
+      "tests/test_host.py::ResidentModuleTests",
+      "tests/test_host.py::test_compile_from_wwt1_and_resident_state"
+     ]
+    },
+    {
+     "file_path": "ww/hostctl.py",
+     "methods": [
+      "ww/hostctl.py::CvmHostError",
+      "ww/hostctl.py::CvmHost",
+      "ww/hostctl.py::__init__",
+      "ww/hostctl.py::start",
+      "ww/hostctl.py::_read",
+      "ww/hostctl.py::request",
+      "ww/hostctl.py::load",
+      "ww/hostctl.py::call",
+      "ww/hostctl.py::drop",
+      "ww/hostctl.py::jit",
+      "ww/hostctl.py::list",
+      "ww/hostctl.py::stop",
+      "ww/hostctl.py::compile_cvm"
+     ]
+    }
+   ],
+   "component_id": "6",
+   "can_expand": false,
+   "components": [],
+   "components_relations": [],
+   "layer": "testing",
+   "symbol_count": 15,
+   "top_symbols": [
+    {
+     "n": "CvmHostError",
+     "k": "class"
+    },
+    {
+     "n": "CvmHost",
+     "k": "class"
+    },
+    {
+     "n": "__init__",
+     "k": "method"
+    }
+   ],
+   "top_symbols_more": 12,
+   "hub": false
+  }
+ ],
+ "components_relations": [
+  {
+   "relation": "calls into",
+   "src_name": "core: ww_beacon",
+   "dst_name": "core: ww_launch",
+   "evidence": "1 imports, 5 calls across the boundary",
+   "import_count": 1,
+   "call_count": 5,
+   "key_edges": [
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::op_bof",
+     "target": "core/ww_loader.h|core/ww_loader.h::ww_bof_load_file",
+     "call_sites": [
+      {
+       "line": 343,
+       "column": 13
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::op_bof",
+     "target": "core/ww_loader.h|core/ww_loader.h::ww_bof_invoke",
+     "call_sites": [
+      {
+       "line": 348,
+       "column": 13
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::op_bof",
+     "target": "core/ww_loader.h|core/ww_loader.h::ww_bof_release",
+     "call_sites": [
+      {
+       "line": 349,
+       "column": 8
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::op_elf",
+     "target": "core/ww_loader.h|core/ww_loader.h::ww_elf_load",
+     "call_sites": [
+      {
+       "line": 381,
+       "column": 12
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::op_elf",
+     "target": "core/ww_loader.h|core/ww_loader.h::ww_elf_jump",
+     "call_sites": [
+      {
+       "line": 383,
+       "column": 8
+      }
+     ],
+     "description": ""
+    }
+   ],
+   "src_id": "1",
+   "dst_id": "2",
+   "is_static": true,
+   "all_edges": [
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::op_bof",
+     "target": "core/ww_loader.h|core/ww_loader.h::ww_bof_load_file",
+     "call_sites": [
+      {
+       "line": 343,
+       "column": 13
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::op_bof",
+     "target": "core/ww_loader.h|core/ww_loader.h::ww_bof_invoke",
+     "call_sites": [
+      {
+       "line": 348,
+       "column": 13
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::op_bof",
+     "target": "core/ww_loader.h|core/ww_loader.h::ww_bof_release",
+     "call_sites": [
+      {
+       "line": 349,
+       "column": 8
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::op_elf",
+     "target": "core/ww_loader.h|core/ww_loader.h::ww_elf_load",
+     "call_sites": [
+      {
+       "line": 381,
+       "column": 12
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::op_elf",
+     "target": "core/ww_loader.h|core/ww_loader.h::ww_elf_jump",
+     "call_sites": [
+      {
+       "line": 383,
+       "column": 8
+      }
+     ],
+     "description": ""
+    }
+   ]
+  },
+  {
+   "relation": "calls into",
+   "src_name": "core: ww_beacon",
+   "dst_name": "core: ww_slot",
+   "evidence": "1 imports, 9 calls across the boundary",
+   "import_count": 1,
+   "call_count": 9,
+   "key_edges": [
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::op_execute",
+     "target": "core/ww_slot.h|core/ww_slot.h::ww_slot_load",
+     "call_sites": [
+      {
+       "line": 286,
+       "column": 9
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::op_execute",
+     "target": "core/ww_slot.h|core/ww_slot.h::ww_slot_call",
+     "call_sites": [
+      {
+       "line": 293,
+       "column": 9
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::op_execute",
+     "target": "core/ww_slot.h|core/ww_slot.h::ww_slot_drop",
+     "call_sites": [
+      {
+       "line": 294,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::op_load",
+     "target": "core/ww_slot.h|core/ww_slot.h::ww_slot_load",
+     "call_sites": [
+      {
+       "line": 313,
+       "column": 9
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::dispatch",
+     "target": "core/ww_slot.h|core/ww_slot.h::ww_slot_call",
+     "call_sites": [
+      {
+       "line": 473,
+       "column": 19
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::dispatch",
+     "target": "core/ww_slot.h|core/ww_slot.h::ww_slot_list",
+     "call_sites": [
+      {
+       "line": 484,
+       "column": 12
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::dispatch",
+     "target": "core/ww_slot.h|core/ww_slot.h::ww_slot_drop",
+     "call_sites": [
+      {
+       "line": 493,
+       "column": 12
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::dispatch",
+     "target": "core/ww_slot.h|core/ww_slot.h::ww_slot_destroy_all",
+     "call_sites": [
+      {
+       "line": 533,
+       "column": 8
+      }
+     ],
+     "description": ""
+    }
+   ],
+   "src_id": "1",
+   "dst_id": "4",
+   "is_static": true,
+   "all_edges": [
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::op_execute",
+     "target": "core/ww_slot.h|core/ww_slot.h::ww_slot_load",
+     "call_sites": [
+      {
+       "line": 286,
+       "column": 9
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::op_execute",
+     "target": "core/ww_slot.h|core/ww_slot.h::ww_slot_call",
+     "call_sites": [
+      {
+       "line": 293,
+       "column": 9
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::op_execute",
+     "target": "core/ww_slot.h|core/ww_slot.h::ww_slot_drop",
+     "call_sites": [
+      {
+       "line": 294,
+       "column": 4
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::op_load",
+     "target": "core/ww_slot.h|core/ww_slot.h::ww_slot_load",
+     "call_sites": [
+      {
+       "line": 313,
+       "column": 9
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::dispatch",
+     "target": "core/ww_slot.h|core/ww_slot.h::ww_slot_call",
+     "call_sites": [
+      {
+       "line": 473,
+       "column": 19
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::dispatch",
+     "target": "core/ww_slot.h|core/ww_slot.h::ww_slot_list",
+     "call_sites": [
+      {
+       "line": 484,
+       "column": 12
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::dispatch",
+     "target": "core/ww_slot.h|core/ww_slot.h::ww_slot_drop",
+     "call_sites": [
+      {
+       "line": 493,
+       "column": 12
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::dispatch",
+     "target": "core/ww_slot.h|core/ww_slot.h::ww_slot_destroy_all",
+     "call_sites": [
+      {
+       "line": 533,
+       "column": 8
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "core/ww_beacon.c|core/ww_beacon.c::main",
+     "target": "core/ww_slot.h|core/ww_slot.h::ww_slot_destroy_all",
+     "call_sites": [
+      {
+       "line": 749,
+       "column": 4
+      }
+     ],
+     "description": ""
+    }
+   ]
+  },
+  {
+   "relation": "calls into",
+   "src_name": "ww: __init__",
+   "dst_name": "ww: cli",
+   "evidence": "0 imports, 5 calls across the boundary",
+   "import_count": 0,
+   "call_count": 5,
+   "key_edges": [
+    {
+     "source": "tests/test_lazyc2_link.py|tests/test_lazyc2_link.py::test_envelope_roundtrip",
+     "target": "ww/lazyc2_link.py|ww/lazyc2_link.py::encrypt",
+     "call_sites": [
+      {
+       "line": 17,
+       "column": 15
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "tests/test_lazyc2_link.py|tests/test_lazyc2_link.py::test_envelope_roundtrip",
+     "target": "ww/lazyc2_link.py|ww/lazyc2_link.py::decrypt",
+     "call_sites": [
+      {
+       "line": 18,
+       "column": 25
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "tests/test_lazyc2_link.py|tests/test_lazyc2_link.py::test_envelope_matches_lazyc2_wire_format",
+     "target": "ww/lazyc2_link.py|ww/lazyc2_link.py::encrypt",
+     "call_sites": [
+      {
+       "line": 25,
+       "column": 15
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "tests/test_lazyc2_link.py|tests/test_lazyc2_link.py::do_POST",
+     "target": "ww/lazyc2_link.py|ww/lazyc2_link.py::decrypt",
+     "call_sites": [
+      {
+       "line": 56,
+       "column": 47
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "tests/test_lazyc2_link.py|tests/test_lazyc2_link.py::test_report_reaches_lazyc2_wire_protocol",
+     "target": "ww/lazyc2_link.py|ww/lazyc2_link.py::LazyC2Link",
+     "call_sites": [
+      {
+       "line": 67,
+       "column": 15
+      }
+     ],
+     "description": ""
+    }
+   ],
+   "src_id": "3",
+   "dst_id": "5",
+   "is_static": true,
+   "all_edges": [
+    {
+     "source": "tests/test_lazyc2_link.py|tests/test_lazyc2_link.py::test_envelope_roundtrip",
+     "target": "ww/lazyc2_link.py|ww/lazyc2_link.py::encrypt",
+     "call_sites": [
+      {
+       "line": 17,
+       "column": 15
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "tests/test_lazyc2_link.py|tests/test_lazyc2_link.py::test_envelope_roundtrip",
+     "target": "ww/lazyc2_link.py|ww/lazyc2_link.py::decrypt",
+     "call_sites": [
+      {
+       "line": 18,
+       "column": 25
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "tests/test_lazyc2_link.py|tests/test_lazyc2_link.py::test_envelope_matches_lazyc2_wire_format",
+     "target": "ww/lazyc2_link.py|ww/lazyc2_link.py::encrypt",
+     "call_sites": [
+      {
+       "line": 25,
+       "column": 15
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "tests/test_lazyc2_link.py|tests/test_lazyc2_link.py::do_POST",
+     "target": "ww/lazyc2_link.py|ww/lazyc2_link.py::decrypt",
+     "call_sites": [
+      {
+       "line": 56,
+       "column": 47
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "tests/test_lazyc2_link.py|tests/test_lazyc2_link.py::test_report_reaches_lazyc2_wire_protocol",
+     "target": "ww/lazyc2_link.py|ww/lazyc2_link.py::LazyC2Link",
+     "call_sites": [
+      {
+       "line": 67,
+       "column": 15
+      }
+     ],
+     "description": ""
+    }
+   ]
+  },
+  {
+   "relation": "calls into",
+   "src_name": "ww: __init__",
+   "dst_name": "ww: hostctl",
+   "evidence": "0 imports, 1 calls across the boundary",
+   "import_count": 0,
+   "call_count": 1,
+   "key_edges": [
+    {
+     "source": "tests/test_lazyc2_link.py|tests/test_lazyc2_link.py::test_report_reaches_lazyc2_wire_protocol",
+     "target": "ww/hostctl.py|ww/hostctl.py::start",
+     "call_sites": [
+      {
+       "line": 66,
+       "column": 8
+      }
+     ],
+     "description": ""
+    }
+   ],
+   "src_id": "3",
+   "dst_id": "6",
+   "is_static": true,
+   "all_edges": [
+    {
+     "source": "tests/test_lazyc2_link.py|tests/test_lazyc2_link.py::test_report_reaches_lazyc2_wire_protocol",
+     "target": "ww/hostctl.py|ww/hostctl.py::start",
+     "call_sites": [
+      {
+       "line": 66,
+       "column": 8
+      }
+     ],
+     "description": ""
+    }
+   ]
+  },
+  {
+   "relation": "calls into",
+   "src_name": "ww: hostctl",
+   "dst_name": "ww: cli",
+   "evidence": "0 imports, 3 calls across the boundary",
+   "import_count": 0,
+   "call_count": 3,
+   "key_edges": [
+    {
+     "source": "ww/hostctl.py|ww/hostctl.py::request",
+     "target": "ww/lazyc2_link.py|ww/lazyc2_link.py::poll",
+     "call_sites": [
+      {
+       "line": 55,
+       "column": 28
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "ww/hostctl.py|ww/hostctl.py::list",
+     "target": "ww/lazyc2_link.py|ww/lazyc2_link.py::poll",
+     "call_sites": [
+      {
+       "line": 76,
+       "column": 28
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "ww/hostctl.py|ww/hostctl.py::stop",
+     "target": "ww/lazyc2_link.py|ww/lazyc2_link.py::poll",
+     "call_sites": [
+      {
+       "line": 91,
+       "column": 15
+      }
+     ],
+     "description": ""
+    }
+   ],
+   "src_id": "6",
+   "dst_id": "5",
+   "is_static": true,
+   "all_edges": [
+    {
+     "source": "ww/hostctl.py|ww/hostctl.py::request",
+     "target": "ww/lazyc2_link.py|ww/lazyc2_link.py::poll",
+     "call_sites": [
+      {
+       "line": 55,
+       "column": 28
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "ww/hostctl.py|ww/hostctl.py::list",
+     "target": "ww/lazyc2_link.py|ww/lazyc2_link.py::poll",
+     "call_sites": [
+      {
+       "line": 76,
+       "column": 28
+      }
+     ],
+     "description": ""
+    },
+    {
+     "source": "ww/hostctl.py|ww/hostctl.py::stop",
+     "target": "ww/lazyc2_link.py|ww/lazyc2_link.py::poll",
+     "call_sites": [
+      {
+       "line": 91,
+       "column": 15
+      }
+     ],
+     "description": ""
+    }
+   ]
+  }
+ ]
+}

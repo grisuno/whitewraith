@@ -1,5 +1,7 @@
 # Recipe: Change a File Safely
 
+Riskiest file: `core/ww_crypto.h` (4 dependents)
+
 1. Who depends on it: `grep -n -- '-> `<file>`' readmenator-agent/ARCHITECTURE*.md`
 2. Its public surface: `grep -n '`<file>:' readmenator-agent/API*.md`
 3. Known risks: `grep -n '<file>' readmenator-agent/GOTCHAS.md readmenator-agent/SECURITY.md`

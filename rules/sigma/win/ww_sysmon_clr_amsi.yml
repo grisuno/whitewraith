@@ -1,0 +1,28 @@
+title: CLR or AMSI image loaded into a non-managed process (WhiteWraith Windows profile)
+id: 8e0d3f1a-6b2c-4c7e-9a1f-ww0000000101
+status: experimental
+description: >-
+  clr.dll / amsi.dll image load inside a process that is not a managed runtime.
+  Compile-on-victim and reflective loaders drag the CLR/AMSI surface into
+  otherwise native processes (Sysmon EID 7).
+references:
+  - https://attack.mitre.org/techniques/T1620/
+author: WhiteWraith
+logsource:
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    EventID: 7
+    ImageLoaded|endswith:
+      - '\clr.dll'
+      - '\amsi.dll'
+  filter_managed:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\dotnet.exe'
+  condition: selection and not filter_managed
+falsepositives:
+  - Legitimate mixed-mode applications
+level: medium

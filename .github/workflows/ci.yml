@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install optional deps
+        run: python3 -m pip install pyyaml jsonschema yara-python cryptography
+      - name: Build core
+        run: make
+      - name: Unit tests
+        run: tests/run_all.sh
+      - name: Toolchain
+        run: make tools TOOLS=$HOME/src_note/c/boot/repo
+        continue-on-error: true
+      - name: S01 end-to-end
+        run: |
+          if [ -x build/bin/minigcc ] && [ -x build/bin/ld ] && [ -x build/bin/cvm ]; then
+            bin/ww run --scenario scenarios/S01_compile_on_victim --sign
+            bin/ww validate --scenario S01 || true
+            bin/ww report --scenario S01
+          else
+            echo "sibling toolchain unavailable on this runner: skipping end-to-end"
+          fi

@@ -1,0 +1,18 @@
+title: Compiler or linker executed from an anonymous or memfd path (compile-on-victim)
+id: 8e0d3f1a-6b2c-4c7e-9a1f-ww0000000002
+status: experimental
+description: A C compiler or linker runs from /proc/self/fd or a memfd, the signature of in-memory toolchain staging.
+references:
+  - https://attack.mitre.org/techniques/T1127/
+  - https://attack.mitre.org/techniques/T1027/
+author: WhiteWraith
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains: '/proc/self/fd/'
+  condition: selection
+falsepositives:
+  - Package builds that use memfd for intermediate binaries
+level: medium

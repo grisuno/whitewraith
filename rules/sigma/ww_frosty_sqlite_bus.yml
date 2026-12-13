@@ -1,0 +1,17 @@
+title: Local SQLite task bus opened by the FrostyStash-style trio
+id: 8e0d3f1a-6b2c-4c7e-9a1f-ww0000000202
+status: experimental
+description: The bridge and workers open the same local SQLite database as a task/state bus.
+references:
+  - https://attack.mitre.org/techniques/T1074/
+author: WhiteWraith
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection:
+    TargetFilename|endswith: '/bus.db'
+  condition: selection
+falsepositives:
+  - Applications that literally name their database bus.db
+level: medium

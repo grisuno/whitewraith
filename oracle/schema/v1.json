@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whitewraith.local/oracle/v1.json",
+  "title": "WhiteWraith oracle manifest v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "run_id",
+    "scenario",
+    "profile",
+    "profile_kind",
+    "tasking",
+    "artifacts",
+    "events",
+    "canaries",
+    "expected_detections"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "whitewraith.oracle/v1"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenario": {
+      "type": "string",
+      "pattern": "^S[0-9]{2,}$"
+    },
+    "profile": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "H"
+      ]
+    },
+    "profile_kind": {
+      "enum": [
+        "cvm-interp",
+        "cvm-jit",
+        "elf-exec",
+        "elf-reflect",
+        "host-multiproc"
+      ]
+    },
+    "started_at": {
+      "type": "string"
+    },
+    "duration_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "host": {
+      "type": "object",
+      "properties": {
+        "hostname": {
+          "type": "string"
+        },
+        "kernel": {
+          "type": "string"
+        },
+        "arch": {
+          "type": "string"
+        }
+      }
+    },
+    "tasking": {
+      "type": "object",
+      "required": [
+        "frame",
+        "mode"
+      ],
+      "properties": {
+        "frame": {
+          "const": "WWT1"
+        },
+        "mode": {
+          "enum": [
+            "lzss",
+            "aes",
+            "aes-lzss"
+          ]
+        },
+        "sha256": {
+          "type": "string"
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "properties": {
+        "payload.c": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "payload.s": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "payload.cvm": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "payload.elf": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "t_mono_ns",
+          "type"
+        ],
+        "properties": {
+          "t_mono_ns": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "type": {
+            "enum": [
+              "proc.exec",
+              "proc.clone",
+              "proc.exit",
+              "mem.mmap",
+              "mem.mprotect",
+              "mem.region",
+              "mem.magic",
+              "memfd.create",
+              "file.unlink",
+              "net.flow",
+              "canary.hit",
+              "profile",
+              "profile.exit",
+              "stage",
+              "artifact",
+              "tasking",
+              "canary",
+              "sample.degraded",
+              "sample.error",
+              "gate.lost",
+              "canary.rejected",
+              "reflect.error",
+              "file.open"
+            ]
+          },
+          "pid": {
+            "type": "integer"
+          },
+          "addr": {
+            "type": "string"
+          },
+          "len": {
+            "type": "integer"
+          },
+          "perms": {
+            "type": "string"
+          },
+          "prot": {
+            "type": "string"
+          },
+          "backed": {
+            "enum": [
+              "anon",
+              "memfd",
+              "file"
+            ]
+          },
+          "path": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "argv": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "five_tuple": {
+            "type": "string"
+          },
+          "bytes_in": {
+            "type": "integer"
+          },
+          "bytes_out": {
+            "type": "integer"
+          },
+          "ja4": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "exit": {
+            "type": "integer"
+          },
+          "signal": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "canaries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "hits"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^WW-CANARY-"
+          },
+          "hits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "where"
+              ],
+              "properties": {
+                "where": {
+                  "type": "string"
+                },
+                "addr": {
+                  "type": "string"
+                },
+                "perms": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "expected_detections": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(yara|sigma|suricata|falco|zeek|capa|volatility):"
+      }
+    }
+  }
+}

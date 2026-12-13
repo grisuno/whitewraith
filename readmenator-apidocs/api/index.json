@@ -1,0 +1,518 @@
+{
+ "schema_version": 1,
+ "format": "jsonl",
+ "meta": {
+  "modules": 42,
+  "entities": 330,
+  "languages": {
+   "c": 16,
+   "h": 8,
+   "py": 15,
+   "sh": 3
+  },
+  "kinds": {
+   "attribute": 27,
+   "class": 7,
+   "classmethod": 1,
+   "constant": 49,
+   "constructor": 2,
+   "exception": 1,
+   "function": 135,
+   "macro": 35,
+   "method": 18,
+   "module": 42,
+   "struct": 13
+  },
+  "truncated": false,
+  "skipped_files": 10,
+  "privacy_mode": false
+ },
+ "coverage": {
+  "overall": {
+   "documented": 31,
+   "total": 254,
+   "percent": 12.2
+  },
+  "by_kind": {
+   "class": {
+    "documented": 2,
+    "total": 7,
+    "percent": 28.6
+   },
+   "classmethod": {
+    "documented": 0,
+    "total": 1,
+    "percent": 0.0
+   },
+   "constructor": {
+    "documented": 0,
+    "total": 2,
+    "percent": 0.0
+   },
+   "exception": {
+    "documented": 0,
+    "total": 1,
+    "percent": 0.0
+   },
+   "function": {
+    "documented": 11,
+    "total": 135,
+    "percent": 8.1
+   },
+   "macro": {
+    "documented": 0,
+    "total": 35,
+    "percent": 0.0
+   },
+   "method": {
+    "documented": 2,
+    "total": 18,
+    "percent": 11.1
+   },
+   "module": {
+    "documented": 16,
+    "total": 42,
+    "percent": 38.1
+   },
+   "struct": {
+    "documented": 0,
+    "total": 13,
+    "percent": 0.0
+   }
+  },
+  "by_module": {
+   "app.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "core/ww_beacon.c": {
+    "documented": 0,
+    "total": 9,
+    "percent": 0.0
+   },
+   "core/ww_crypto.c": {
+    "documented": 0,
+    "total": 12,
+    "percent": 0.0
+   },
+   "core/ww_crypto.h": {
+    "documented": 0,
+    "total": 11,
+    "percent": 0.0
+   },
+   "core/ww_host.c": {
+    "documented": 0,
+    "total": 3,
+    "percent": 0.0
+   },
+   "core/ww_http.c": {
+    "documented": 0,
+    "total": 4,
+    "percent": 0.0
+   },
+   "core/ww_http.h": {
+    "documented": 0,
+    "total": 3,
+    "percent": 0.0
+   },
+   "core/ww_io.c": {
+    "documented": 0,
+    "total": 6,
+    "percent": 0.0
+   },
+   "core/ww_io.h": {
+    "documented": 0,
+    "total": 5,
+    "percent": 0.0
+   },
+   "core/ww_launch.c": {
+    "documented": 0,
+    "total": 16,
+    "percent": 0.0
+   },
+   "core/ww_loader.c": {
+    "documented": 0,
+    "total": 11,
+    "percent": 0.0
+   },
+   "core/ww_loader.h": {
+    "documented": 0,
+    "total": 9,
+    "percent": 0.0
+   },
+   "core/ww_lzss.c": {
+    "documented": 0,
+    "total": 11,
+    "percent": 0.0
+   },
+   "core/ww_lzss.h": {
+    "documented": 0,
+    "total": 4,
+    "percent": 0.0
+   },
+   "core/ww_pipeline.c": {
+    "documented": 0,
+    "total": 4,
+    "percent": 0.0
+   },
+   "core/ww_pipeline.h": {
+    "documented": 0,
+    "total": 4,
+    "percent": 0.0
+   },
+   "core/ww_slot.c": {
+    "documented": 0,
+    "total": 8,
+    "percent": 0.0
+   },
+   "core/ww_slot.h": {
+    "documented": 0,
+    "total": 9,
+    "percent": 0.0
+   },
+   "core/ww_tasking.c": {
+    "documented": 0,
+    "total": 3,
+    "percent": 0.0
+   },
+   "core/ww_tasking.h": {
+    "documented": 0,
+    "total": 6,
+    "percent": 0.0
+   },
+   "deploy.sh": {
+    "documented": 2,
+    "total": 2,
+    "percent": 100.0
+   },
+   "install.sh": {
+    "documented": 0,
+    "total": 1,
+    "percent": 0.0
+   },
+   "oracle/canary.py": {
+    "documented": 4,
+    "total": 4,
+    "percent": 100.0
+   },
+   "rules/volatility/ww_cvm_scan.py": {
+    "documented": 2,
+    "total": 4,
+    "percent": 50.0
+   },
+   "scenarios/S01_compile_on_victim/payload.c": {
+    "documented": 0,
+    "total": 2,
+    "percent": 0.0
+   },
+   "scenarios/S02_encrypted_tasking/payload.c": {
+    "documented": 0,
+    "total": 2,
+    "percent": 0.0
+   },
+   "scenarios/S09_frosty_bridge/component.py": {
+    "documented": 1,
+    "total": 4,
+    "percent": 25.0
+   },
+   "scenarios/S09_frosty_bridge/driver.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "scenarios/_template/payload.c": {
+    "documented": 0,
+    "total": 2,
+    "percent": 0.0
+   },
+   "scripts/release.sh": {
+    "documented": 0,
+    "total": 1,
+    "percent": 0.0
+   },
+   "tools/ww_mock_c2.c": {
+    "documented": 0,
+    "total": 4,
+    "percent": 0.0
+   },
+   "tools/ww_morph.c": {
+    "documented": 0,
+    "total": 2,
+    "percent": 0.0
+   },
+   "ww/__init__.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
+   "ww/cli.py": {
+    "documented": 1,
+    "total": 14,
+    "percent": 7.1
+   },
+   "ww/collector.py": {
+    "documented": 2,
+    "total": 5,
+    "percent": 40.0
+   },
+   "ww/hostctl.py": {
+    "documented": 3,
+    "total": 13,
+    "percent": 23.1
+   },
+   "ww/lazyc2_link.py": {
+    "documented": 4,
+    "total": 10,
+    "percent": 40.0
+   },
+   "ww/manifest.py": {
+    "documented": 5,
+    "total": 9,
+    "percent": 55.6
+   },
+   "ww/report.py": {
+    "documented": 1,
+    "total": 4,
+    "percent": 25.0
+   },
+   "ww/runner.py": {
+    "documented": 1,
+    "total": 10,
+    "percent": 10.0
+   },
+   "ww/tasking.py": {
+    "documented": 1,
+    "total": 5,
+    "percent": 20.0
+   },
+   "ww/validate.py": {
+    "documented": 1,
+    "total": 15,
+    "percent": 6.7
+   }
+  }
+ },
+ "modules": [
+  {
+   "uid": "app.py",
+   "path": "modules/app.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "core/ww_beacon.c",
+   "path": "modules/core.ww_beacon.c.jsonl",
+   "entities": 9
+  },
+  {
+   "uid": "core/ww_crypto.c",
+   "path": "modules/core.ww_crypto.c.jsonl",
+   "entities": 12
+  },
+  {
+   "uid": "core/ww_crypto.h",
+   "path": "modules/core.ww_crypto.h.jsonl",
+   "entities": 11
+  },
+  {
+   "uid": "core/ww_host.c",
+   "path": "modules/core.ww_host.c.jsonl",
+   "entities": 3
+  },
+  {
+   "uid": "core/ww_http.c",
+   "path": "modules/core.ww_http.c.jsonl",
+   "entities": 4
+  },
+  {
+   "uid": "core/ww_http.h",
+   "path": "modules/core.ww_http.h.jsonl",
+   "entities": 3
+  },
+  {
+   "uid": "core/ww_io.c",
+   "path": "modules/core.ww_io.c.jsonl",
+   "entities": 6
+  },
+  {
+   "uid": "core/ww_io.h",
+   "path": "modules/core.ww_io.h.jsonl",
+   "entities": 5
+  },
+  {
+   "uid": "core/ww_launch.c",
+   "path": "modules/core.ww_launch.c.jsonl",
+   "entities": 16
+  },
+  {
+   "uid": "core/ww_loader.c",
+   "path": "modules/core.ww_loader.c.jsonl",
+   "entities": 11
+  },
+  {
+   "uid": "core/ww_loader.h",
+   "path": "modules/core.ww_loader.h.jsonl",
+   "entities": 9
+  },
+  {
+   "uid": "core/ww_lzss.c",
+   "path": "modules/core.ww_lzss.c.jsonl",
+   "entities": 11
+  },
+  {
+   "uid": "core/ww_lzss.h",
+   "path": "modules/core.ww_lzss.h.jsonl",
+   "entities": 4
+  },
+  {
+   "uid": "core/ww_pipeline.c",
+   "path": "modules/core.ww_pipeline.c.jsonl",
+   "entities": 4
+  },
+  {
+   "uid": "core/ww_pipeline.h",
+   "path": "modules/core.ww_pipeline.h.jsonl",
+   "entities": 4
+  },
+  {
+   "uid": "core/ww_slot.c",
+   "path": "modules/core.ww_slot.c.jsonl",
+   "entities": 8
+  },
+  {
+   "uid": "core/ww_slot.h",
+   "path": "modules/core.ww_slot.h.jsonl",
+   "entities": 9
+  },
+  {
+   "uid": "core/ww_tasking.c",
+   "path": "modules/core.ww_tasking.c.jsonl",
+   "entities": 3
+  },
+  {
+   "uid": "core/ww_tasking.h",
+   "path": "modules/core.ww_tasking.h.jsonl",
+   "entities": 6
+  },
+  {
+   "uid": "deploy.sh",
+   "path": "modules/deploy.sh.jsonl",
+   "entities": 2
+  },
+  {
+   "uid": "install.sh",
+   "path": "modules/install.sh.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "oracle/canary.py",
+   "path": "modules/oracle.canary.py.jsonl",
+   "entities": 7
+  },
+  {
+   "uid": "rules/volatility/ww_cvm_scan.py",
+   "path": "modules/rules.volatility.ww_cvm_scan.py.jsonl",
+   "entities": 5
+  },
+  {
+   "uid": "scenarios/S01_compile_on_victim/payload.c",
+   "path": "modules/scenarios.S01_compile_on_victim.payload.c.jsonl",
+   "entities": 2
+  },
+  {
+   "uid": "scenarios/S02_encrypted_tasking/payload.c",
+   "path": "modules/scenarios.S02_encrypted_tasking.payload.c.jsonl",
+   "entities": 2
+  },
+  {
+   "uid": "scenarios/S09_frosty_bridge/component.py",
+   "path": "modules/scenarios.S09_frosty_bridge.component.py.jsonl",
+   "entities": 5
+  },
+  {
+   "uid": "scenarios/S09_frosty_bridge/driver.py",
+   "path": "modules/scenarios.S09_frosty_bridge.driver.py.jsonl",
+   "entities": 2
+  },
+  {
+   "uid": "scenarios/_template/payload.c",
+   "path": "modules/scenarios._template.payload.c.jsonl",
+   "entities": 2
+  },
+  {
+   "uid": "scripts/release.sh",
+   "path": "modules/scripts.release.sh.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "tools/ww_mock_c2.c",
+   "path": "modules/tools.ww_mock_c2.c.jsonl",
+   "entities": 4
+  },
+  {
+   "uid": "tools/ww_morph.c",
+   "path": "modules/tools.ww_morph.c.jsonl",
+   "entities": 2
+  },
+  {
+   "uid": "ww/__init__.py",
+   "path": "modules/ww.__init__.py.jsonl",
+   "entities": 1
+  },
+  {
+   "uid": "ww/cli.py",
+   "path": "modules/ww.cli.py.jsonl",
+   "entities": 17
+  },
+  {
+   "uid": "ww/collector.py",
+   "path": "modules/ww.collector.py.jsonl",
+   "entities": 22
+  },
+  {
+   "uid": "ww/hostctl.py",
+   "path": "modules/ww.hostctl.py.jsonl",
+   "entities": 17
+  },
+  {
+   "uid": "ww/lazyc2_link.py",
+   "path": "modules/ww.lazyc2_link.py.jsonl",
+   "entities": 12
+  },
+  {
+   "uid": "ww/manifest.py",
+   "path": "modules/ww.manifest.py.jsonl",
+   "entities": 13
+  },
+  {
+   "uid": "ww/report.py",
+   "path": "modules/ww.report.py.jsonl",
+   "entities": 5
+  },
+  {
+   "uid": "ww/runner.py",
+   "path": "modules/ww.runner.py.jsonl",
+   "entities": 26
+  },
+  {
+   "uid": "ww/tasking.py",
+   "path": "modules/ww.tasking.py.jsonl",
+   "entities": 18
+  },
+  {
+   "uid": "ww/validate.py",
+   "path": "modules/ww.validate.py.jsonl",
+   "entities": 25
+  }
+ ],
+ "warnings": {
+  "path": "warnings.jsonl",
+  "total": 222
+ },
+ "usage": [
+  "grep -h '\"name\":\"<Name>\"' readmenator-apidocs/api/modules/*.jsonl",
+  "grep -h '\"qualname\":\"<Owner.method>\"' readmenator-apidocs/api/modules/*.jsonl",
+  "cat readmenator-apidocs/api/modules/<module-slug>.jsonl",
+  "grep -h '\"code\":\"DOC001\"' readmenator-apidocs/api/warnings.jsonl"
+ ]
+}

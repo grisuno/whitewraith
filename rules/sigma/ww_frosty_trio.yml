@@ -1,0 +1,20 @@
+title: FrostyStash-style component trio (net/bridge/system)
+id: 8e0d3f1a-6b2c-4c7e-9a1f-ww0000000201
+status: experimental
+description: Three processes named after the ShadowWraith report's components.
+references:
+  - https://attack.mitre.org/techniques/T1036.005/
+author: WhiteWraith
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+      - '/SMNet'
+      - '/StockMarketView'
+      - '/SMEditor'
+  condition: selection
+falsepositives:
+  - None expected outside the lab
+level: high

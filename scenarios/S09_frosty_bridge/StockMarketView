@@ -1,0 +1,8 @@
+#!/usr/bin/env python3
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from component import main
+
+sys.exit(main("bridge", "StockMarketView", "{1A2B3C4D-5E6F-7081-92A3-B4C5D6E7F809}"))
