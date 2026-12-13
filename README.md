@@ -47,11 +47,11 @@ detections against it.
 | **C** `elf-exec` | native ELF via `execveat(memfd)` | `/memfd:` file-backed exec image |
 | **C** `elf-reflect` | native ELF via reflective loader | anonymous **RX** region, `mprotect` W->X |
 
-CVM: [grisuno/cvm](https://github.com/grisuno/cvm) · compiler: [grisuno/miniGCC](https://github.com/grisuno/miniGCC) · linker: [grisuno/ld](https://github.com/grisuno/ld) · OS: [grisuno/miniOS](https://github.com/grisuno/miniOS) · beacon: [grisuno/blacksandbeacon](https://github.com/grisuno/blacksandbeacon)
+CVM: [grisuno/cvm](https://github.com/grisuno/cvm) · compiler: [grisuno/miniGCC](https://github.com/grisuno/miniGCC) · linker: [grisuno/ld](https://github.com/grisuno/ld) · OS: [grisuno/miniOS](https://github.com/grisuno/miniOS) · beacon: [grisuno/blacksandbeacon](https://github.com/grisuno/blacksandbeacon) · Framework: [grisuno/LazyOwn](https://github.com/grisuno/LazyOwn) 
 
 ## Ecosystem
 
-- **Fully compatible with LazyOwn RedTeam.** The C beacon speaks
+- **Fully compatible with [LazyOwn RedTeam](https://github.com/grisuno/LazyOwn).** The C beacon speaks
   `lazyc2.py`'s wire protocol (AES-256-CFB envelope, HMAC-signed requests,
   multiple C2 entries with fallback) and oracle manifests can be shipped to it.
   The LazyOwn addon lives in `exports/lazyown/whitewraith.yaml`.
