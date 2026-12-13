@@ -40,7 +40,7 @@ trigger: []
 tool:
   name: whitewraith
   repo_url: https://github.com/grisuno/whitewraith.git
-  install_path: external/whitewraith
+  install_path: external/.exploit/whitewraith
   install_command: make tools ; make
   execute_command: >-
     python3 bin/ww run --scenario scenarios/{scenario} --profile {profile}
