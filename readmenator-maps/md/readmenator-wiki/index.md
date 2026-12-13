@@ -9,7 +9,7 @@
 
 The codebase centres on `ww_beacon.c`, `__init__.py`, `ww_launch.c`. Architecturally it is 5 layers, dominant utility (35 files) across 7 import-based communities. Recorded risk surface: 0 security findings and 0 dependency cycles.
 
-Surprising tissue lives between core: ww_beacon, core: ww_launch, ww: __init__: 3 extracted cross-community imports and 16 inferred bridges. Follow `connections.json` sorted by strength before refactoring.
+Surprising tissue lives between core: ww_beacon, core: ww_launch, ww: __init__: 3 extracted cross-community imports and 17 inferred bridges. Follow `connections.json` sorted by strength before refactoring.
 
 Open work clusters around documentation (37% file coverage), 0 security findings, 20 taint paths, and 5 suggested exploration questions in `queries.md`.
 
@@ -24,7 +24,7 @@ Open work clusters around documentation (37% file coverage), 0 security findings
 | Communities | 7 |
 | Doc coverage | 37% (21/57 files) |
 | Security findings | 0 |
-| Estimated read cost | ~3726 tokens (chars/4, offline so $0) |
+| Estimated read cost | ~3777 tokens (chars/4, offline so $0) |
 
 ## Reading Order
 
@@ -63,12 +63,12 @@ readmenator query "<question>" --target whitewraith
 - 0 -> 4: depends_on (strength 0.9, EXTRACTED)
 - 3 -> 2: depends_on (strength 0.9, EXTRACTED)
 - 0 -> 3: shares_context (strength 0.5, INFERRED)
+- 0 -> 5: shares_context (strength 0.5, INFERRED)
 - 0 -> 6: shares_context (strength 0.5, INFERRED)
 - 1 -> 3: shares_context (strength 0.5, INFERRED)
+- 1 -> 5: shares_context (strength 0.5, INFERRED)
 - 1 -> 6: shares_context (strength 0.5, INFERRED)
 - 2 -> 5: shares_context (strength 0.5, INFERRED)
-- 2 -> 6: shares_context (strength 0.5, INFERRED)
-- 3 -> 4: shares_context (strength 0.5, INFERRED)
 
 ## Navigation Tips
 

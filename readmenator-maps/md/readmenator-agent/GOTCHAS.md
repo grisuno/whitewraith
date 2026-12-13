@@ -46,8 +46,8 @@ Editing these files can break the listed number of dependents. Run their tests a
 ## Dataflow Issues (INFERRED, review each lead)
 
 - `core/ww_launch.c:641` `run_bof` [UNCHECKED_ALLOC] `tmp`: Result of allocator stored in `tmp` is never checked against NULL.
-- `core/ww_loader.c:472` `ww_elf_load` [DEAD_STORE] `w`: `w` assigned at line 472 but never read afterwards.
-- `core/ww_loader.c:385` `ww_elf_load` [UNCHECKED_ALLOC] `base`: Result of allocator stored in `base` is never checked against NULL.
+- `core/ww_loader.c:479` `ww_elf_load` [DEAD_STORE] `w`: `w` assigned at line 479 but never read afterwards.
+- `core/ww_loader.c:392` `ww_elf_load` [UNCHECKED_ALLOC] `base`: Result of allocator stored in `base` is never checked against NULL.
 - `core/ww_pipeline.c:60` `run_ld` [DEAD_STORE] `k`: `k` assigned at line 60 but never read afterwards.
 - `scenarios/S09_frosty_bridge/component.py:46` `main` [UNCHECKED_ALLOC] `log`: Result of allocator stored in `log` is never checked against NULL.
 - `scenarios/S09_frosty_bridge/component.py:65` `note` [UNCHECKED_ALLOC] `srv`: Result of allocator stored in `srv` is never checked against NULL.

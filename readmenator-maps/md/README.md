@@ -13,6 +13,31 @@ Thesis: ShadowWraith-style closed implants hide the compilation. WhiteWraith
 makes the compilation observable and measures which rules die on which
 execution profile.
 
+## History
+
+In December 2026, Microsoft Threat Intelligence published its analysis of
+**ShadowWraith**, a .NET backdoor attributed with moderate confidence to
+Storm-2453, a sub-cluster of Secret Blizzard (Turla). Its defining trait: it
+compiles operator-supplied C# **in memory** and either runs it once or keeps
+the compiled module resident for later reuse, alongside a multi-server C2
+configuration, layered per-message cryptography and a GUID-keyed obfuscator
+("FrostyMorph"). The same report covers **FrostyStash** (STOCKSTAY), a
+three-process framework - network, bridge, system - coordinating through
+Windows messages and a local SQLite bus. Read the primary sources:
+
+- Microsoft Security Blog: [ShadowWraith & FrostyMorph: reverse engineering
+  Secret Blizzard's .NET arsenal](https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/)
+- The Hacker News: [Microsoft Details ShadowWraith Windows Backdoor That
+  Compiles and Runs C# in Memory](https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html)
+
+WhiteWraith asks what that architecture looks like on Linux, written in C:
+miniGCC and ld replace Roslyn, CVM replaces the CLR, resident CVM modules
+replace resident C# modules, and the oracle replaces the vendor telemetry we
+cannot see into. To our knowledge it is the first open implementation of this
+class on Linux: compile-on-victim with module reuse, several execution
+substrates, and a signed ground-truth manifest that lets defenders validate
+detections against it.
+
 ## The three profiles
 
 | Profile | Mechanism | Signature surface |
@@ -22,13 +47,14 @@ execution profile.
 | **C** `elf-exec` | native ELF via `execveat(memfd)` | `/memfd:` file-backed exec image |
 | **C** `elf-reflect` | native ELF via reflective loader | anonymous **RX** region, `mprotect` W->X |
 
-CVM: [grisuno/cvm](https://github.com/grisuno/cvm) · compiler: [grisuno/miniGCC](https://github.com/grisuno/miniGCC) · linker: [grisuno/ld](https://github.com/grisuno/ld) · OS: [grisuno/miniOS](https://github.com/grisuno/miniOS) · beacon: [grisuno/blacksandbeacon](https://github.com/grisuno/blacksandbeacon)
+CVM: [grisuno/cvm](https://github.com/grisuno/cvm) · compiler: [grisuno/miniGCC](https://github.com/grisuno/miniGCC) · linker: [grisuno/ld](https://github.com/grisuno/ld) · OS: [grisuno/miniOS](https://github.com/grisuno/miniOS) · beacon: [grisuno/blacksandbeacon](https://github.com/grisuno/blacksandbeacon) · Framework: [grisuno/LazyOwn](https://github.com/grisuno/LazyOwn) 
 
 ## Ecosystem
 
-- **Fully compatible with LazyOwn RedTeam.** The C beacon speaks
+- **Fully compatible with [LazyOwn RedTeam](https://github.com/grisuno/LazyOwn).** The C beacon speaks
   `lazyc2.py`'s wire protocol (AES-256-CFB envelope, HMAC-signed requests,
-  multiple C2 entries with fallback) and oracle manifests can be shipped to it.
+  multiple C2 entries with fallback; see `SECURITY.md` for the limits of that
+  channel) and oracle manifests can be shipped to it.
   The LazyOwn addon lives in `exports/lazyown/whitewraith.yaml`.
 - **Successor to [blacksandbeacon](https://github.com/grisuno/blacksandbeacon).**
   Same fileless doctrine (nothing on disk, ELF BOF loading, W^X), extended
@@ -42,7 +68,8 @@ CVM: [grisuno/cvm](https://github.com/grisuno/cvm) · compiler: [grisuno/miniGCC
 
 ```sh
 make tools            # builds minigcc, ld, cvm from sibling repos
-make                  # builds the ww_launch C core
+make                  # builds the ww_launch C core (no toolchain needed)
+make beacon           # optional: C beacon (needs the toolchain)
 bin/ww run --scenario scenarios/S01_compile_on_victim --sign
 bin/ww run --scenario scenarios/S09_frosty_bridge --sign   # host decomposition
 bin/ww report --scenario S01
@@ -85,10 +112,10 @@ Rule consequences measured by `ww validate`:
 ## Layout
 
 ```
-core/        ww_launch (memfd pipeline, sampler, reflective loader), WWT1, LZSS
+core/        C implant + oracle core: ww_launch (memfd pipeline, sampler,
+             reflective loader), ww_beacon, ww_host, WWT1, LZSS, vendored AES
 oracle/      schema v1 + canary contract helpers
 ww/          oracle CLI: collector, runner, manifest signing, validation, matrix
-core/        C implant + oracle core: ww_beacon, ww_host, ww_launch, loaders
 scenarios/   S01 compile-on-victim, S02 encrypted tasking, S09 frosty-bridge, template
 rules/       yara sigma suricata falco zeek capa volatility
 tools/       ww_morph (GUID-keyed deobfuscator)

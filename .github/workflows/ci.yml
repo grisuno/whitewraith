@@ -19,14 +19,15 @@ jobs:
       - name: Unit tests
         run: tests/run_all.sh
       - name: Toolchain
-        run: make tools TOOLS=$HOME/src_note/c/boot/repo
-        continue-on-error: true
+        run: |
+          TOOLS="$RUNNER_TEMP/ww-toolchain"
+          mkdir -p "$TOOLS"
+          git clone --depth 1 https://github.com/grisuno/cvm "$TOOLS/cvm"
+          git clone --depth 1 https://github.com/grisuno/miniGCC "$TOOLS/miniGCC"
+          git clone --depth 1 https://github.com/grisuno/ld "$TOOLS/ld"
+          make tools TOOLS="$TOOLS"
       - name: S01 end-to-end
         run: |
-          if [ -x build/bin/minigcc ] && [ -x build/bin/ld ] && [ -x build/bin/cvm ]; then
-            bin/ww run --scenario scenarios/S01_compile_on_victim --sign
-            bin/ww validate --scenario S01 || true
-            bin/ww report --scenario S01
-          else
-            echo "sibling toolchain unavailable on this runner: skipping end-to-end"
-          fi
+          bin/ww run --scenario scenarios/S01_compile_on_victim --sign
+          bin/ww validate --scenario S01
+          bin/ww report --scenario S01

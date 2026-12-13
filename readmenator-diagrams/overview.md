@@ -71,13 +71,13 @@ ww: cli groups 4 files (py) around encrypt, decrypt, load_key, _is_sealed, _load
 
 **Related Classes/Methods**:
 
-- <a href="../ww/lazyc2_link.py#L25-L32">ww/lazyc2_link.py::encrypt</a>
-- <a href="../ww/lazyc2_link.py#L33-L41">ww/lazyc2_link.py::decrypt</a>
-- <a href="../ww/lazyc2_link.py#L42-L55">ww/lazyc2_link.py::load_key</a>
-- <a href="../ww/lazyc2_link.py#L56-L59">ww/lazyc2_link.py::_is_sealed</a>
-- <a href="../ww/lazyc2_link.py#L60-L90">ww/lazyc2_link.py::_load_payload_rat_key</a>
-- <a href="../ww/lazyc2_link.py#L91-L114">ww/lazyc2_link.py::load_rat_key</a>
-- <a href="../ww/lazyc2_link.py#L115-L127">ww/lazyc2_link.py::_local_ips</a>
+- <a href="../ww/lazyc2_link.py#L26-L33">ww/lazyc2_link.py::encrypt</a>
+- <a href="../ww/lazyc2_link.py#L34-L42">ww/lazyc2_link.py::decrypt</a>
+- <a href="../ww/lazyc2_link.py#L43-L56">ww/lazyc2_link.py::load_key</a>
+- <a href="../ww/lazyc2_link.py#L57-L60">ww/lazyc2_link.py::_is_sealed</a>
+- <a href="../ww/lazyc2_link.py#L61-L91">ww/lazyc2_link.py::_load_payload_rat_key</a>
+- <a href="../ww/lazyc2_link.py#L92-L115">ww/lazyc2_link.py::load_rat_key</a>
+- <a href="../ww/lazyc2_link.py#L116-L128">ww/lazyc2_link.py::_local_ips</a>
 - <a href="../ww/lazyc2_link.py">ww/lazyc2_link.py::LazyC2Link</a>
 
 ### core: ww_slot (5)

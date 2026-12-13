@@ -98,7 +98,7 @@ Languages: c (16), h (8), py (15), sh (3)
 | [`ww.cli`](modules/ww.cli.py.md) | ww CLI: build, pack, run, validate, report, keygen, verify. | 0 | 13 | 7.1% |
 | [`ww.collector`](modules/ww.collector.py.md) | Ground-truth collector: strace syscall trace + launcher memory events (+ optional pcap). | 1 | 3 | 40.0% |
 | [`ww.hostctl`](modules/ww.hostctl.py.md) | Resident CVM host client. | 2 | 10 | 23.1% |
-| [`ww.lazyc2_link`](modules/ww.lazyc2_link.py.md) | lazyc2 protocol client: AES-256-CFB envelope, /report/ POST, /command/ poll. | 1 | 8 | 40.0% |
+| [`ww.lazyc2_link`](modules/ww.lazyc2_link.py.md) | lazyc2 protocol client: AES-256-CFB envelope, /command/{id} GET poll and POST report. | 1 | 8 | 40.0% |
 | [`ww.manifest`](modules/ww.manifest.py.md) | Oracle manifest: build, validate, sign and verify with ssh-keygen (ed25519). | 0 | 8 | 55.6% |
 | [`ww.report`](modules/ww.report.py.md) | Differential coverage matrix across the three execution profiles. | 0 | 3 | 25.0% |
 | [`ww.runner`](modules/ww.runner.py.md) | Scenario runner: tasking -> launcher -> collector -> signed oracle manifest. | 1 | 8 | 10.0% |

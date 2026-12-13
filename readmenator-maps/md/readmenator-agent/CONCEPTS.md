@@ -5,7 +5,7 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `run` | files=14 | mentions=24 | `core/ww_launch.c`, `core/ww_pipeline.c`, `deploy.sh`, `rules/volatility/ww_cvm_scan.py`, `tests/bdd.py`, `tests/mutation.py`, `tests/run_all.sh`, `tests/t_ww.py`, `tests/test_c_beacon.py`, `tests/test_collector.py`
 - `load` | files=14 | mentions=23 | `core/ww_beacon.c`, `core/ww_crypto.c`, `core/ww_crypto.h`, `core/ww_host.c`, `core/ww_launch.c`, `core/ww_loader.c`, `core/ww_loader.h`, `core/ww_slot.c`, `core/ww_slot.h`, `ww/hostctl.py`
 - `source` | files=12 | mentions=14 | `core/ww_beacon.c`, `core/ww_crypto.c`, `core/ww_host.c`, `core/ww_http.c`, `core/ww_io.c`, `core/ww_launch.c`, `core/ww_loader.c`, `core/ww_pipeline.c`, `core/ww_slot.c`, `tests/mutation.py`
-- `key` | files=11 | mentions=21 | `core/ww_crypto.c`, `core/ww_crypto.h`, `core/ww_launch.c`, `tests/test_lazyc2_link.py`, `tests/test_native_beacon.py`, `tests/test_tasking.py`, `tools/ww_mock_c2.c`, `ww/cli.py`, `ww/lazyc2_link.py`, `ww/manifest.py`
+- `key` | files=11 | mentions=22 | `core/ww_crypto.c`, `core/ww_crypto.h`, `core/ww_launch.c`, `tests/test_lazyc2_link.py`, `tests/test_native_beacon.py`, `tests/test_tasking.py`, `tools/ww_mock_c2.c`, `ww/cli.py`, `ww/lazyc2_link.py`, `ww/manifest.py`
 - `gnu` | files=10 | mentions=10 | `core/ww_beacon.c`, `core/ww_crypto.c`, `core/ww_host.c`, `core/ww_http.c`, `core/ww_io.c`, `core/ww_launch.c`, `core/ww_loader.c`, `core/ww_pipeline.c`, `core/ww_slot.c`, `tools/ww_mock_c2.c`
 - `report` | files=9 | mentions=16 | `core/ww_beacon.c`, `scenarios/S09_frosty_bridge/component.py`, `tests/t_ww.py`, `tests/test_lazyc2_link.py`, `tests/test_report.py`, `ww/cli.py`, `ww/lazyc2_link.py`, `ww/report.py`, `ww/validate.py`
 - `all` | files=8 | mentions=12 | `core/ww_io.c`, `core/ww_io.h`, `core/ww_launch.c`, `core/ww_loader.c`, `core/ww_slot.c`, `core/ww_slot.h`, `tests/run_all.sh`, `tests/test_tasking.py`
@@ -35,7 +35,7 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `beacon` | files=4 | mentions=10 | `core/ww_beacon.c`, `tests/test_c_beacon.py`, `tests/test_native_beacon.py`, `ww/lazyc2_link.py`
 - `host` | files=4 | mentions=10 | `core/ww_host.c`, `tests/test_host.py`, `ww/hostctl.py`, `ww/runner.py`
 - `manifest` | files=4 | mentions=10 | `tests/test_manifest.py`, `ww/lazyc2_link.py`, `ww/manifest.py`, `ww/runner.py`
-- `rat` | files=4 | mentions=9 | `core/ww_crypto.c`, `core/ww_crypto.h`, `tests/test_native_beacon.py`, `ww/lazyc2_link.py`
+- `rat` | files=4 | mentions=10 | `core/ww_crypto.c`, `core/ww_crypto.h`, `tests/test_native_beacon.py`, `ww/lazyc2_link.py`
 - `max` | files=4 | mentions=8 | `core/ww_beacon.c`, `core/ww_launch.c`, `core/ww_slot.h`, `tools/ww_mock_c2.c`
 - `aes` | files=4 | mentions=7 | `core/ww_crypto.c`, `tests/test_tasking.py`, `ww/lazyc2_link.py`, `ww/tasking.py`
 - `envelope` | files=4 | mentions=7 | `core/ww_crypto.c`, `core/ww_crypto.h`, `tests/test_lazyc2_link.py`, `ww/lazyc2_link.py`

@@ -60,9 +60,16 @@ static uint8_t *read_fd_all(int fd, size_t *out_len)
 
 static void ww_print(const char *s, int len)
 {
+    size_t off = 0;
+
     if (len < 0)
         len = (int)strlen(s);
-    write(1, s, (size_t)len);
+    while (off < (size_t)len) {
+        ssize_t n = write(1, s + off, (size_t)len - off);
+        if (n <= 0)
+            break;
+        off += (size_t)n;
+    }
 }
 
 static int ww_read(char *buf, int len)

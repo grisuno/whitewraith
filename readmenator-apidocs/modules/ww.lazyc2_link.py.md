@@ -2,11 +2,12 @@
 
 > Source: [ww/lazyc2_link.py:1](../../ww/lazyc2_link.py#L1) | language `py` | coverage 40.0% | [API index](../index.md)
 
-lazyc2 protocol client: AES-256-CFB envelope, /report/ POST, /command/ poll.
+lazyc2 protocol client: AES-256-CFB envelope, /command/{id} GET poll and POST report.
 
 Wire format matches LazyOwn's lazyc2.py:
   body = base64( IV(16) || AES-256-CFB(key, IV, plaintext) )
   optional header X-Signature = HMAC-SHA256(rat_key, raw_body).hexdigest()
+  (GET polls sign the empty body, so that signature is static per rat key)
 
 ## Contents
 
@@ -41,7 +42,7 @@ flowchart LR
 
 ### `LazyC2Link`
 
-`class` | [ww/lazyc2_link.py:128](../../ww/lazyc2_link.py#L128)
+`class` | [ww/lazyc2_link.py:129](../../ww/lazyc2_link.py#L129)
 
 ```python
 class LazyC2Link
@@ -60,7 +61,7 @@ class LazyC2Link
 
 #### `LazyC2Link.__init__`
 
-`constructor` | [ww/lazyc2_link.py:129](../../ww/lazyc2_link.py#L129)
+`constructor` | [ww/lazyc2_link.py:130](../../ww/lazyc2_link.py#L130)
 
 ```python
 def __init__(self, url: str, client_id: str, key: bytes | None = None, key_path: Path | str | None = None, rat_key: str | None = None, verify_tls: bool = False, timeout: float = 10.0) -> None
@@ -86,7 +87,7 @@ def __init__(self, url: str, client_id: str, key: bytes | None = None, key_path:
 
 #### `LazyC2Link.poll`
 
-`method` | [ww/lazyc2_link.py:161](../../ww/lazyc2_link.py#L161)
+`method` | [ww/lazyc2_link.py:162](../../ww/lazyc2_link.py#L162)
 
 ```python
 def poll(self) -> bytes | None
@@ -104,7 +105,7 @@ Fetch and decrypt the next queued command, if any.
 
 #### `LazyC2Link.report`
 
-`method` | [ww/lazyc2_link.py:171](../../ww/lazyc2_link.py#L171)
+`method` | [ww/lazyc2_link.py:172](../../ww/lazyc2_link.py#L172)
 
 ```python
 def report(self, command: str, output: str, extra: dict[str, Any] | None = None) -> bytes
@@ -130,7 +131,7 @@ Send one report through the classic beacon channel.
 
 #### `LazyC2Link.report_manifest`
 
-`method` | [ww/lazyc2_link.py:190](../../ww/lazyc2_link.py#L190)
+`method` | [ww/lazyc2_link.py:191](../../ww/lazyc2_link.py#L191)
 
 ```python
 def report_manifest(self, manifest_path: Path, command: str = 'whitewraith:oracle') -> bytes
@@ -157,7 +158,7 @@ def report_manifest(self, manifest_path: Path, command: str = 'whitewraith:oracl
 
 ### `encrypt`
 
-`function` | [ww/lazyc2_link.py:25](../../ww/lazyc2_link.py#L25)
+`function` | [ww/lazyc2_link.py:26](../../ww/lazyc2_link.py#L26)
 
 ```python
 def encrypt(data: bytes, key: bytes) -> bytes
@@ -180,7 +181,7 @@ def encrypt(data: bytes, key: bytes) -> bytes
 
 ### `decrypt`
 
-`function` | [ww/lazyc2_link.py:33](../../ww/lazyc2_link.py#L33)
+`function` | [ww/lazyc2_link.py:34](../../ww/lazyc2_link.py#L34)
 
 ```python
 def decrypt(body: bytes, key: bytes) -> bytes
@@ -203,7 +204,7 @@ def decrypt(body: bytes, key: bytes) -> bytes
 
 ### `load_key`
 
-`function` | [ww/lazyc2_link.py:42](../../ww/lazyc2_link.py#L42)
+`function` | [ww/lazyc2_link.py:43](../../ww/lazyc2_link.py#L43)
 
 ```python
 def load_key(path: Path | str | None = None) -> bytes
@@ -229,7 +230,7 @@ def load_key(path: Path | str | None = None) -> bytes
 
 ### `load_rat_key`
 
-`function` | [ww/lazyc2_link.py:91](../../ww/lazyc2_link.py#L91)
+`function` | [ww/lazyc2_link.py:92](../../ww/lazyc2_link.py#L92)
 
 ```python
 def load_rat_key(spec: str | None) -> str | None
@@ -263,7 +264,7 @@ overrides resolve exactly as the C2 server sees them.
 
 ### `DEFAULT_KEY`
 
-`constant` | [ww/lazyc2_link.py:22](../../ww/lazyc2_link.py#L22)
+`constant` | [ww/lazyc2_link.py:23](../../ww/lazyc2_link.py#L23)
 
 ```python
 DEFAULT_KEY = Path.home() / 'LazyOwn' / 'sessions' / 'key.aes'
@@ -275,7 +276,7 @@ DEFAULT_KEY = Path.home() / 'LazyOwn' / 'sessions' / 'key.aes'
 
 ### `VAULT_MARKER`
 
-`constant` | [ww/lazyc2_link.py:53](../../ww/lazyc2_link.py#L53)
+`constant` | [ww/lazyc2_link.py:54](../../ww/lazyc2_link.py#L54)
 
 ```python
 VAULT_MARKER = 'TEFaWU9XTl9WQVVMVF9WMTo='

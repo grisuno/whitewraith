@@ -12,7 +12,7 @@ Query with `readmenator . ask "<question>"` (local: BM25 + Personalized PageRank
 - [core: ww_beacon] rating 4.3: `core/ww_crypto.h` ranks 1 by PageRank, 4 importers, 11 symbols.
 - [ww: __init__] rating 3.7: `ww/__init__.py` ranks 1 by PageRank, 7 importers, 0 symbols: WhiteWraith: differential-detection research harness.
 - [core: ww_launch] rating 3.1: `core/ww_lzss.h` ranks 1 by PageRank, 3 importers, 4 symbols.
-- [ww: cli] rating 1.9: `ww/lazyc2_link.py` ranks 1 by PageRank, 5 importers, 13 symbols: lazyc2 protocol client: AES-256-CFB envelope, /report/ POST, /command/ poll.
+- [ww: cli] rating 1.9: `ww/lazyc2_link.py` ranks 1 by PageRank, 5 importers, 13 symbols: lazyc2 protocol client: AES-256-CFB envelope, /command/{id} GET poll and POST report.
 - [core: ww_slot] rating 1.4: `core/ww_slot.h` ranks 1 by PageRank, 3 importers, 9 symbols.
 - [ww: hostctl] rating 0.8: `ww/hostctl.py` ranks 1 by PageRank, 1 importers, 13 symbols: Resident CVM host client.
 - Key entities: file:ww/validate.py, file:tests/t_ww.py, file:core/ww_beacon.c, file:core/ww_crypto.c, file:tests/bdd.py, file:tests/test_lazyc2_link.py
@@ -49,7 +49,7 @@ Theme of 2 communities and 11 files: ww: __init__ (7 files, rating 3.7); ww: cli
 
 - [ww: __init__] `ww/__init__.py` ranks 1 by PageRank, 7 importers, 0 symbols: WhiteWraith: differential-detection research harness.
 - [ww: __init__] `tests/bdd.py` ranks 2 by PageRank, 0 importers, 21 symbols: Minimal stdlib BDD runner: Gherkin features + regex step registry.
-- [ww: cli] `ww/lazyc2_link.py` ranks 1 by PageRank, 5 importers, 13 symbols: lazyc2 protocol client: AES-256-CFB envelope, /report/ POST, /command/ poll.
+- [ww: cli] `ww/lazyc2_link.py` ranks 1 by PageRank, 5 importers, 13 symbols: lazyc2 protocol client: AES-256-CFB envelope, /command/{id} GET poll and POST report.
 - [ww: cli] `ww/runner.py` ranks 2 by PageRank, 1 importers, 11 symbols: Scenario runner: tasking -> launcher -> collector -> signed oracle manifest.
 - Key entities: file:tests/bdd.py, file:tests/test_lazyc2_link.py, file:ww/lazyc2_link.py, file:ww/runner.py
 - Children: c2, c3
@@ -122,15 +122,15 @@ Theme of 1 communities and 2 files: ww: hostctl (2 files, rating 0.8).
 
 ## ww: cli (`c3`, community, rating 1.9)
 
-4 files under ww (py 4), mostly utility. Core file ww/lazyc2_link.py (PageRank 0.0402, imported by 5 files): lazyc2 protocol client: AES-256-CFB envelope, /report/ POST, /command/ poll. Key abstractions: LazyC2Link, encrypt, decrypt, load_key, load_rat_key, poll. Depends on ww: __init__ (1).
+4 files under ww (py 4), mostly utility. Core file ww/lazyc2_link.py (PageRank 0.0402, imported by 5 files): lazyc2 protocol client: AES-256-CFB envelope, /command/{id} GET poll and POST report. Key abstractions: LazyC2Link, encrypt, decrypt, load_key, load_rat_key, poll. Depends on ww: __init__ (1).
 
-- `ww/lazyc2_link.py` ranks 1 by PageRank, 5 importers, 13 symbols: lazyc2 protocol client: AES-256-CFB envelope, /report/ POST, /command/ poll.
+- `ww/lazyc2_link.py` ranks 1 by PageRank, 5 importers, 13 symbols: lazyc2 protocol client: AES-256-CFB envelope, /command/{id} GET poll and POST report.
 - `ww/runner.py` ranks 2 by PageRank, 1 importers, 11 symbols: Scenario runner: tasking -> launcher -> collector -> signed oracle manifest.
 - `tests/spec_check.py` ranks 3 by PageRank, 0 importers, 2 symbols: SDD checks: the specs in docs/ and the schema must match the implementation.
 - Hotspot `ww/lazyc2_link.py`: 13 symbols, 21 connections (score 0.56).
 - Hotspot `ww/runner.py`: 11 symbols, 18 connections (score 0.48).
 - Taint: 6 paths reach this group via subprocess, urllib.request.
-- Key entities: file:ww/lazyc2_link.py, file:ww/runner.py, file:ww/cli.py, sym:ww/runner.py::run_profile@122, file:tests/spec_check.py, sym:ww/runner.py::run_host_scenario@225, sym:ww/cli.py::cmd_run@63, sym:ww/lazyc2_link.py::load_rat_key@91
+- Key entities: file:ww/lazyc2_link.py, file:ww/runner.py, file:ww/cli.py, sym:ww/runner.py::run_profile@122, file:tests/spec_check.py, sym:ww/runner.py::run_host_scenario@225, sym:ww/cli.py::cmd_run@63, sym:ww/lazyc2_link.py::load_rat_key@92
 - Rating 1.9/10 = 7 x PageRank share 0.27 + 3 x risk 0.00. Internal imports: 6.
 
 ## core: ww_slot (`c4`, community, rating 1.4)

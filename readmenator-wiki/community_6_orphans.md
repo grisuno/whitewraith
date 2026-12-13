@@ -131,7 +131,7 @@ This community groups 24 file(s) rooted at `tests` with dominant language py (co
 - [INFERRED] shares_context community 2 <-> 6 (strength 0.5): Inferred shared context (language py) with no import path between community 2 (ww: __init__) and community 6 (orphans).
 - [INFERRED] shares_context community 3 <-> 6 (strength 0.5): Inferred shared context (language py and layer utility) with no import path between community 3 (ww: cli) and community 6 (orphans).
 - [INFERRED] shares_context community 4 <-> 6 (strength 0.5): Inferred shared context (layer utility) with no import path between community 4 (core: ww_slot) and community 6 (orphans).
-- [INFERRED] shares_context community 5 <-> 6 (strength 0.5): Inferred shared context (language py) with no import path between community 5 (ww: hostctl) and community 6 (orphans).
+- [INFERRED] shares_context community 5 <-> 6 (strength 0.5): Inferred shared context (language py and layer utility) with no import path between community 5 (ww: hostctl) and community 6 (orphans).
 
 ## Risks
 

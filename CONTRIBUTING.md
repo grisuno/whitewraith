@@ -126,6 +126,18 @@ Enhancement suggestions are tracked as [GitHub issues](/issues).
 
 
 ## Styleguides
+
+### Commit and release signing
+
+Oracle manifests are signed with ssh-keygen ed25519 keys, so the history that
+produces them should be signed too where possible:
+
+- Sign your commits (`git commit -S`) and any release tag (`git tag -s`).
+- Not all existing history is signed; verify what you consume with
+  `git log --show-signature` and `git tag -v` instead of assuming.
+- Manifests are verified separately:
+  `bin/ww verify --manifest <path> --signers <allowed_signers>`.
+
 ### Commit Messages
 
 

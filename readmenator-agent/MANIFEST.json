@@ -1,12 +1,12 @@
 {
   "tool": "readmenator",
   "schema_version": 2,
-  "generated_at": "2026-12-13T06:24:16Z",
+  "generated_at": "2026-12-13T07:03:55Z",
   "project_root": ".",
   "project_name": "whitewraith",
-  "git_commit": "61ea3676d636a376321adabeaa5407645904d280",
+  "git_commit": "be421b06d9fdafe7608ccfaee0abb98a25759895",
   "git_branch": "main",
-  "source_fingerprint": "a17bed4469ab94281a6490277185b0c1c89270ba7bb6f22e0091e30b02cb815b",
+  "source_fingerprint": "4d3fc44f7ac43081b4aa8a8201939f10ad4b39e59fbecd608776066e7608e7c5",
   "freshness_check": "readmenator . fresh  # exit 0 = docs match sources, exit 1 = run: readmenator . --rebuild",
   "files": 57,
   "symbols": 441,
@@ -73,7 +73,7 @@
     {
       "path": "INDEX.md",
       "lines": 61,
-      "approx_tokens": 1026
+      "approx_tokens": 1028
     },
     {
       "path": "KB_S09_frosty_bridge.md",
@@ -108,12 +108,12 @@
     {
       "path": "KB_ww.md",
       "lines": 168,
-      "approx_tokens": 2139
+      "approx_tokens": 2142
     },
     {
       "path": "MEMORY.md",
-      "lines": 90,
-      "approx_tokens": 1423
+      "lines": 96,
+      "approx_tokens": 1469
     },
     {
       "path": "SECURITY.md",

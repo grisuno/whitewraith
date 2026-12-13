@@ -190,24 +190,24 @@
 - Layer: utility
 - Language: c
 - Symbols:
-  - `ww_bof_sym` (struct, line 83)
+  - `ww_bof_sym` (struct, line 90)
   - `ww_now_ns` (function, line 20) `static unsigned long ww_now_ns(void)`
   - `read_fd_all` (function, line 27) `static uint8_t *read_fd_all(int fd, size_t *out_len)`
   - `ww_print` (function, line 61) `static void ww_print(const char *s, int len)`
-  - `ww_read` (function, line 68) `static int ww_read(char *buf, int len)`
-  - `ww_exit` (function, line 73) `static void ww_exit(int code)`
-  - `ww_now_ns_export` (function, line 78) `static unsigned long ww_now_ns_export(void)`
-  - `ww_bof_sym_lookup` (function, line 96) `static uintptr_t ww_bof_sym_lookup(const char *name)`
-  - `ww_bof_release` (function, line 104) `void ww_bof_release(struct ww_bof_ctx *ctx)`
-  - `ww_bof_load` (function, line 116) `int ww_bof_load(uint8_t *img, size_t len, struct ww_bof_ctx *ctx)`
-  - `ww_bof_load_file` (function, line 317) `int ww_bof_load_file(const char *path, struct ww_bof_ctx *ctx)`
-  - `ww_bof_invoke` (function, line 333) `int ww_bof_invoke(struct ww_bof_ctx *ctx, int argc, char **argv)`
-  - `ww_elf_set_error` (function, line 342) `static void ww_elf_set_error(const char *why)`
-  - `ww_elf_last_error` (function, line 347) `const char *ww_elf_last_error(void)`
-  - `ww_elf_load` (function, line 354) `int ww_elf_load(int fd, uintptr_t *entry_out, uintptr_t *sp_out)`
-  - `ww_elf_jump` (function, line 507) `void ww_elf_jump(uintptr_t entry, uintptr_t sp)`
+  - `ww_read` (function, line 75) `static int ww_read(char *buf, int len)`
+  - `ww_exit` (function, line 80) `static void ww_exit(int code)`
+  - `ww_now_ns_export` (function, line 85) `static unsigned long ww_now_ns_export(void)`
+  - `ww_bof_sym_lookup` (function, line 103) `static uintptr_t ww_bof_sym_lookup(const char *name)`
+  - `ww_bof_release` (function, line 111) `void ww_bof_release(struct ww_bof_ctx *ctx)`
+  - `ww_bof_load` (function, line 123) `int ww_bof_load(uint8_t *img, size_t len, struct ww_bof_ctx *ctx)`
+  - `ww_bof_load_file` (function, line 324) `int ww_bof_load_file(const char *path, struct ww_bof_ctx *ctx)`
+  - `ww_bof_invoke` (function, line 340) `int ww_bof_invoke(struct ww_bof_ctx *ctx, int argc, char **argv)`
+  - `ww_elf_set_error` (function, line 349) `static void ww_elf_set_error(const char *why)`
+  - `ww_elf_last_error` (function, line 354) `const char *ww_elf_last_error(void)`
+  - `ww_elf_load` (function, line 361) `int ww_elf_load(int fd, uintptr_t *entry_out, uintptr_t *sp_out)`
+  - `ww_elf_jump` (function, line 514) `void ww_elf_jump(uintptr_t entry, uintptr_t sp)`
   - `_GNU_SOURCE` (macro, line 2) `#define _GNU_SOURCE`
-  - `ELF_FAIL` (macro, line 352) `#define ELF_FAIL(why)`
+  - `ELF_FAIL` (macro, line 359) `#define ELF_FAIL(why)`
 - Depends on: `core/ww_loader.h`
 
 ## core/ww_loader.h

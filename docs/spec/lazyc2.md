@@ -35,7 +35,9 @@ bin/ww run --scenario S01 --lazyc2-url https://127.0.0.1:443
 `report_manifest()` sends a summary of a signed manifest.
 
 TLS verification is off by default (LazyOwn lab C2 uses self-signed certs);
-pass a verifying context in code when a real certificate exists.
+pass a verifying context in code when a real certificate exists. This
+channel is not authenticated or replay-protected: see the "Known limitations"
+section of `SECURITY.md` before exposing it beyond a lab.
 
 ## Lazyaddon
 

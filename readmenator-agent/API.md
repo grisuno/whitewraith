@@ -133,18 +133,18 @@ Depends on: `core/ww_loader.h`
 - `ww_now_ns` (function) `core/ww_loader.c:20` `static unsigned long ww_now_ns(void)`
 - `read_fd_all` (function) `core/ww_loader.c:27` `static uint8_t *read_fd_all(int fd, size_t *out_len)`
 - `ww_print` (function) `core/ww_loader.c:61` `static void ww_print(const char *s, int len)`
-- `ww_read` (function) `core/ww_loader.c:68` `static int ww_read(char *buf, int len)`
-- `ww_exit` (function) `core/ww_loader.c:73` `static void ww_exit(int code)`
-- `ww_now_ns_export` (function) `core/ww_loader.c:78` `static unsigned long ww_now_ns_export(void)`
-- `ww_bof_sym_lookup` (function) `core/ww_loader.c:96` `static uintptr_t ww_bof_sym_lookup(const char *name)`
-- `ww_bof_release` (function) `core/ww_loader.c:104` `void ww_bof_release(struct ww_bof_ctx *ctx)`
-- `ww_bof_load` (function) `core/ww_loader.c:116` `int ww_bof_load(uint8_t *img, size_t len, struct ww_bof_ctx *ctx)`
-- `ww_bof_load_file` (function) `core/ww_loader.c:317` `int ww_bof_load_file(const char *path, struct ww_bof_ctx *ctx)`
-- `ww_bof_invoke` (function) `core/ww_loader.c:333` `int ww_bof_invoke(struct ww_bof_ctx *ctx, int argc, char **argv)`
-- `ww_elf_set_error` (function) `core/ww_loader.c:342` `static void ww_elf_set_error(const char *why)`
-- `ww_elf_last_error` (function) `core/ww_loader.c:347` `const char *ww_elf_last_error(void)`
-- `ww_elf_load` (function) `core/ww_loader.c:354` `int ww_elf_load(int fd, uintptr_t *entry_out, uintptr_t *sp_out)`
-- `ww_elf_jump` (function) `core/ww_loader.c:507` `void ww_elf_jump(uintptr_t entry, uintptr_t sp)`
+- `ww_read` (function) `core/ww_loader.c:75` `static int ww_read(char *buf, int len)`
+- `ww_exit` (function) `core/ww_loader.c:80` `static void ww_exit(int code)`
+- `ww_now_ns_export` (function) `core/ww_loader.c:85` `static unsigned long ww_now_ns_export(void)`
+- `ww_bof_sym_lookup` (function) `core/ww_loader.c:103` `static uintptr_t ww_bof_sym_lookup(const char *name)`
+- `ww_bof_release` (function) `core/ww_loader.c:111` `void ww_bof_release(struct ww_bof_ctx *ctx)`
+- `ww_bof_load` (function) `core/ww_loader.c:123` `int ww_bof_load(uint8_t *img, size_t len, struct ww_bof_ctx *ctx)`
+- `ww_bof_load_file` (function) `core/ww_loader.c:324` `int ww_bof_load_file(const char *path, struct ww_bof_ctx *ctx)`
+- `ww_bof_invoke` (function) `core/ww_loader.c:340` `int ww_bof_invoke(struct ww_bof_ctx *ctx, int argc, char **argv)`
+- `ww_elf_set_error` (function) `core/ww_loader.c:349` `static void ww_elf_set_error(const char *why)`
+- `ww_elf_last_error` (function) `core/ww_loader.c:354` `const char *ww_elf_last_error(void)`
+- `ww_elf_load` (function) `core/ww_loader.c:361` `int ww_elf_load(int fd, uintptr_t *entry_out, uintptr_t *sp_out)`
+- `ww_elf_jump` (function) `core/ww_loader.c:514` `void ww_elf_jump(uintptr_t entry, uintptr_t sp)`
 
 ## core/ww_loader.h
 Imported by: `core/ww_beacon.c`, `core/ww_launch.c`, `core/ww_loader.c`
@@ -294,14 +294,14 @@ Imported by: `tests/test_host.py`
 
 ## ww/lazyc2_link.py
 Imported by: `ww/cli.py`, `ww/runner.py`
-- `encrypt` (function) `ww/lazyc2_link.py:25` `def encrypt(data, key)`
-- `decrypt` (function) `ww/lazyc2_link.py:33` `def decrypt(body, key)`
-- `load_key` (function) `ww/lazyc2_link.py:42` `def load_key(path)`
-- `load_rat_key` (function) `ww/lazyc2_link.py:91` `def load_rat_key(spec)` -- Resolve a rat key: literal, @payload.json, or WW_LAZYC2_RAT_KEY.
-- `LazyC2Link.__init__` (method) `ww/lazyc2_link.py:129` `def __init__(self, url, client_id, key, key_path, rat_key, verify_tls, timeout)`
-- `LazyC2Link.poll` (method) `ww/lazyc2_link.py:161` `def poll(self)` -- Fetch and decrypt the next queued command, if any.
-- `LazyC2Link.report` (method) `ww/lazyc2_link.py:171` `def report(self, command, output, extra)` -- Send one report through the classic beacon channel.
-- `LazyC2Link.report_manifest` (method) `ww/lazyc2_link.py:190` `def report_manifest(self, manifest_path, command)`
+- `encrypt` (function) `ww/lazyc2_link.py:26` `def encrypt(data, key)`
+- `decrypt` (function) `ww/lazyc2_link.py:34` `def decrypt(body, key)`
+- `load_key` (function) `ww/lazyc2_link.py:43` `def load_key(path)`
+- `load_rat_key` (function) `ww/lazyc2_link.py:92` `def load_rat_key(spec)` -- Resolve a rat key: literal, @payload.json, or WW_LAZYC2_RAT_KEY.
+- `LazyC2Link.__init__` (method) `ww/lazyc2_link.py:130` `def __init__(self, url, client_id, key, key_path, rat_key, verify_tls, timeout)`
+- `LazyC2Link.poll` (method) `ww/lazyc2_link.py:162` `def poll(self)` -- Fetch and decrypt the next queued command, if any.
+- `LazyC2Link.report` (method) `ww/lazyc2_link.py:172` `def report(self, command, output, extra)` -- Send one report through the classic beacon channel.
+- `LazyC2Link.report_manifest` (method) `ww/lazyc2_link.py:191` `def report_manifest(self, manifest_path, command)`
 
 ## ww/manifest.py
 - `load_schema` (function) `ww/manifest.py:17` `def load_schema()`

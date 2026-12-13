@@ -33,6 +33,14 @@
   },
   {
     "community_a": 0,
+    "community_b": 5,
+    "connection_type": "shares_context",
+    "explanation": "Inferred shared context (layer utility) with no import path between community 0 (core: ww_beacon) and community 5 (ww: hostctl).",
+    "strength": 0.5,
+    "confidence": "INFERRED"
+  },
+  {
+    "community_a": 0,
     "community_b": 6,
     "connection_type": "shares_context",
     "explanation": "Inferred shared context (layer utility) with no import path between community 0 (core: ww_beacon) and community 6 (orphans).",
@@ -49,6 +57,14 @@
   },
   {
     "community_a": 1,
+    "community_b": 5,
+    "connection_type": "shares_context",
+    "explanation": "Inferred shared context (layer utility) with no import path between community 1 (core: ww_launch) and community 5 (ww: hostctl).",
+    "strength": 0.5,
+    "confidence": "INFERRED"
+  },
+  {
+    "community_a": 1,
     "community_b": 6,
     "connection_type": "shares_context",
     "explanation": "Inferred shared context (layer utility) with no import path between community 1 (core: ww_launch) and community 6 (orphans).",
@@ -59,7 +75,7 @@
     "community_a": 2,
     "community_b": 5,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (language py and layer testing) with no import path between community 2 (ww: __init__) and community 5 (ww: hostctl).",
+    "explanation": "Inferred shared context (language py) with no import path between community 2 (ww: __init__) and community 5 (ww: hostctl).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
@@ -83,7 +99,7 @@
     "community_a": 3,
     "community_b": 5,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (language py) with no import path between community 3 (ww: cli) and community 5 (ww: hostctl).",
+    "explanation": "Inferred shared context (language py and layer utility) with no import path between community 3 (ww: cli) and community 5 (ww: hostctl).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
@@ -92,6 +108,14 @@
     "community_b": 6,
     "connection_type": "shares_context",
     "explanation": "Inferred shared context (language py and layer utility) with no import path between community 3 (ww: cli) and community 6 (orphans).",
+    "strength": 0.5,
+    "confidence": "INFERRED"
+  },
+  {
+    "community_a": 4,
+    "community_b": 5,
+    "connection_type": "shares_context",
+    "explanation": "Inferred shared context (layer utility) with no import path between community 4 (core: ww_slot) and community 5 (ww: hostctl).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
@@ -107,7 +131,7 @@
     "community_a": 5,
     "community_b": 6,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (language py) with no import path between community 5 (ww: hostctl) and community 6 (orphans).",
+    "explanation": "Inferred shared context (language py and layer utility) with no import path between community 5 (ww: hostctl) and community 6 (orphans).",
     "strength": 0.5,
     "confidence": "INFERRED"
   },
@@ -132,22 +156,6 @@
     "community_b": 1,
     "connection_type": "bridges",
     "explanation": "Inferred cross-community bridge: core/ww_host.c reaches core/ww_lzss.c in 6 hops.",
-    "strength": 0.4,
-    "confidence": "INFERRED"
-  },
-  {
-    "community_a": 4,
-    "community_b": 1,
-    "connection_type": "bridges",
-    "explanation": "Inferred cross-community bridge: core/ww_host.c reaches core/ww_tasking.c in 6 hops.",
-    "strength": 0.4,
-    "confidence": "INFERRED"
-  },
-  {
-    "community_a": 0,
-    "community_b": 1,
-    "connection_type": "bridges",
-    "explanation": "Inferred cross-community bridge: core/ww_http.c reaches core/ww_lzss.c in 6 hops.",
     "strength": 0.4,
     "confidence": "INFERRED"
   }

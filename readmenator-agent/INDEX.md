@@ -53,7 +53,7 @@
 | `ww/cli.py` | ww CLI: build, pack, run, validate, report, keygen, verify. | ww | 15 | 0 |
 | `ww/collector.py` | Ground-truth collector: strace syscall trace + launcher memory events (+ optional pcap). | ww | 6 | 0 |
 | `ww/hostctl.py` | Resident CVM host client. | ww | 13 | 1 |
-| `ww/lazyc2_link.py` | lazyc2 protocol client: AES-256-CFB envelope, /report/ POST, /command/ poll. | ww | 13 | 2 |
+| `ww/lazyc2_link.py` | lazyc2 protocol client: AES-256-CFB envelope, /command/{id} GET poll and POST report. | ww | 13 | 2 |
 | `ww/manifest.py` | Oracle manifest: build, validate, sign and verify with ssh-keygen (ed25519). | ww | 8 | 0 |
 | `ww/report.py` | Differential coverage matrix across the three execution profiles. | ww | 4 | 0 |
 | `ww/runner.py` | Scenario runner: tasking -> launcher -> collector -> signed oracle manifest. | ww | 11 | 1 |

@@ -59,7 +59,7 @@ This community groups 7 file(s) rooted at `tests` with dominant language py (coh
 ## Connections
 
 - [EXTRACTED] depends_on community 3 <-> 2 (strength 0.9): Extracted import edge crosses communities: tests/spec_check.py imports ww/__init__.py.
-- [INFERRED] shares_context community 2 <-> 5 (strength 0.5): Inferred shared context (language py and layer testing) with no import path between community 2 (ww: __init__) and community 5 (ww: hostctl).
+- [INFERRED] shares_context community 2 <-> 5 (strength 0.5): Inferred shared context (language py) with no import path between community 2 (ww: __init__) and community 5 (ww: hostctl).
 - [INFERRED] shares_context community 2 <-> 6 (strength 0.5): Inferred shared context (language py) with no import path between community 2 (ww: __init__) and community 6 (orphans).
 
 ## Risks

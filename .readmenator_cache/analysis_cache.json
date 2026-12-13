@@ -47,16 +47,16 @@
         "id": 0,
         "label": "core: ww_beacon",
         "file_ids": [
-          "core/ww_http.h",
-          "core/ww_http.c",
-          "core/ww_pipeline.h",
-          "core/ww_pipeline.c",
-          "tools/ww_mock_c2.c",
-          "core/ww_io.c",
-          "core/ww_beacon.c",
           "core/ww_crypto.c",
+          "core/ww_http.c",
+          "core/ww_io.c",
+          "tools/ww_mock_c2.c",
+          "core/ww_io.h",
+          "core/ww_pipeline.h",
           "core/ww_crypto.h",
-          "core/ww_io.h"
+          "core/ww_beacon.c",
+          "core/ww_http.h",
+          "core/ww_pipeline.c"
         ],
         "cohesion": 0.8571428571428571,
         "size": 10
@@ -65,13 +65,13 @@
         "id": 1,
         "label": "core: ww_launch",
         "file_ids": [
-          "core/ww_tasking.c",
           "core/ww_lzss.h",
-          "core/ww_loader.c",
           "core/ww_loader.h",
           "core/ww_launch.c",
+          "core/ww_lzss.c",
           "core/ww_tasking.h",
-          "core/ww_lzss.c"
+          "core/ww_loader.c",
+          "core/ww_tasking.c"
         ],
         "cohesion": 0.875,
         "size": 7
@@ -80,13 +80,13 @@
         "id": 2,
         "label": "ww: __init__",
         "file_ids": [
-          "ww/__init__.py",
-          "tests/test_report.py",
-          "tests/test_manifest.py",
-          "tests/test_tasking.py",
           "tests/bdd.py",
+          "tests/test_manifest.py",
           "tests/test_lazyc2_link.py",
-          "tests/test_collector.py"
+          "tests/test_report.py",
+          "tests/test_collector.py",
+          "ww/__init__.py",
+          "tests/test_tasking.py"
         ],
         "cohesion": 0.8571428571428571,
         "size": 7
@@ -95,10 +95,10 @@
         "id": 3,
         "label": "ww: cli",
         "file_ids": [
-          "ww/runner.py",
-          "tests/spec_check.py",
           "ww/lazyc2_link.py",
-          "ww/cli.py"
+          "ww/cli.py",
+          "tests/spec_check.py",
+          "ww/runner.py"
         ],
         "cohesion": 0.75,
         "size": 4
@@ -107,9 +107,9 @@
         "id": 4,
         "label": "core: ww_slot",
         "file_ids": [
-          "core/ww_host.c",
+          "core/ww_slot.c",
           "core/ww_slot.h",
-          "core/ww_slot.c"
+          "core/ww_host.c"
         ],
         "cohesion": 0.6666666666666666,
         "size": 3
@@ -118,8 +118,8 @@
         "id": 5,
         "label": "ww: hostctl",
         "file_ids": [
-          "tests/test_host.py",
-          "ww/hostctl.py"
+          "ww/hostctl.py",
+          "tests/test_host.py"
         ],
         "cohesion": 1.0,
         "size": 2

@@ -76,7 +76,7 @@
         "ww/manifest.py",
         "ww/runner.py"
       ],
-      "mentions": 21,
+      "mentions": 22,
       "confidence": "EXTRACTED"
     },
     {
@@ -456,7 +456,7 @@
         "tests/test_native_beacon.py",
         "ww/lazyc2_link.py"
       ],
-      "mentions": 9,
+      "mentions": 10,
       "confidence": "EXTRACTED"
     },
     {

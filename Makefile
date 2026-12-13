@@ -16,7 +16,13 @@ BEACON_SRC := $(CORE)/ww_beacon.c $(CORE)/ww_crypto.c $(CORE)/ww_http.c \
 CVM_SRC := $(CVM2)/cvm.c $(CVM2)/cvm_jit.c $(CVM2)/cvm_jit_x86.c $(CVM2)/cvm_jit_help.c
 CVM_FLAGS := -DCVM_STANDALONE -DCVM_NO_MAIN -DCVM_JIT -I$(CVM2)
 
-all: $(BIN)/ww_launch $(BIN)/ww_beacon
+all: $(BIN)/ww_launch
+
+beacon: $(BIN)/ww_beacon
+
+host: $(BIN)/ww_host
+
+mock-c2: $(BIN)/ww_mock_c2
 
 $(BIN)/ww_launch: $(CORE_SRC) $(CORE)/ww_loader.h $(CORE)/ww_tasking.h $(CORE)/ww_lzss.h
 	mkdir -p $(BIN)
@@ -90,4 +96,4 @@ test-mutation: $(BIN)/ww_launch
 clean:
 	rm -rf $(BIN)
 
-.PHONY: all tools clean test test-spec test-unit test-bdd test-integration test-mutation
+.PHONY: all beacon host mock-c2 tools clean test test-spec test-unit test-bdd test-integration test-mutation

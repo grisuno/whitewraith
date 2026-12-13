@@ -2,7 +2,7 @@
 
 > Cross-session context for agents. Sections 1-6 are regenerated from the source tree with zero LLM tokens: declared rules are quoted verbatim with `file:line`, measured baselines come from the scan. Section 7 is written by agents and humans and is preserved across rebuilds.
 
-Generated from 57 files at commit `61ea3676d636`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
+Generated from 57 files at commit `be421b06d9fd`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
 
 ## 1. Purpose and domain
 
@@ -21,6 +21,9 @@ Generated from 57 files at commit `61ea3676d636`. Read this first, then `readmen
 Detected commands:
 - `python -m pytest -q` (tests/ layout)
 - `make all` (Makefile)
+- `make beacon` (Makefile)
+- `make host` (Makefile)
+- `make mock-c2` (Makefile)
 - `make tools` (Makefile)
 - `make test` (Makefile)
 - `make test-spec` (Makefile)
@@ -28,9 +31,6 @@ Detected commands:
 - `make test-bdd` (Makefile)
 - `make test-integration` (Makefile)
 - `make test-mutation` (Makefile)
-- `make clean` (Makefile)
-- `CI workflow ci.yml` (.github/workflows/ci.yml)
-- `CI workflow github-actions-demo.yml` (workflows/github-actions-demo.yml)
 
 Session protocol:
 1. Start: read this file, then `readmenator . fresh` (exit 1 means run `readmenator . --rebuild`).
@@ -72,7 +72,9 @@ Measured baseline:
 ## 5. Minimum deliverables
 
 Declared:
-- none declared in instruction files (add them to AGENTS.md or record them in section 7)
+- Sign your commits (`git commit -S`) and any release tag (`git tag -s`). (`CONTRIBUTING.md:135`)
+- Not all existing history is signed; verify what you consume with (`CONTRIBUTING.md:136`)
+- Manifests are verified separately: (`CONTRIBUTING.md:138`)
 
 Measured baseline:
 - Tests pass: `python -m pytest -q`.

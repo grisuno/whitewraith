@@ -56,9 +56,9 @@ This community groups 3 file(s) rooted at `core` with dominant language c (cohes
 
 - [EXTRACTED] depends_on community 0 <-> 4 (strength 0.9): Extracted import edge crosses communities: core/ww_beacon.c imports core/ww_slot.h.
 - [INFERRED] shares_context community 3 <-> 4 (strength 0.5): Inferred shared context (layer utility) with no import path between community 3 (ww: cli) and community 4 (core: ww_slot).
+- [INFERRED] shares_context community 4 <-> 5 (strength 0.5): Inferred shared context (layer utility) with no import path between community 4 (core: ww_slot) and community 5 (ww: hostctl).
 - [INFERRED] shares_context community 4 <-> 6 (strength 0.5): Inferred shared context (layer utility) with no import path between community 4 (core: ww_slot) and community 6 (orphans).
 - [INFERRED] bridges community 4 <-> 1 (strength 0.4): Inferred cross-community bridge: core/ww_host.c reaches core/ww_lzss.c in 6 hops.
-- [INFERRED] bridges community 4 <-> 1 (strength 0.4): Inferred cross-community bridge: core/ww_host.c reaches core/ww_tasking.c in 6 hops.
 
 ## Risks
 

@@ -36,7 +36,7 @@ Generated offline by readmenator (zero LLM tokens). Start with the wiki index fo
 - [readmenator-agent/KB_tests.md](md/readmenator-agent/KB_tests.md): Doc: Minimal stdlib BDD runner: Gherkin features + regex step registry.
 - [readmenator-agent/KB_tools.md](md/readmenator-agent/KB_tools.md): keyfromspec (function, line 24) static int keyfromspec(const char spec, uint8t key[32])
 - [readmenator-agent/KB_ww.md](md/readmenator-agent/KB_ww.md): Doc: WhiteWraith: differential-detection research harness.
-- [readmenator-agent/MEMORY.md](md/readmenator-agent/MEMORY.md): Generated from 57 files at commit 61ea3676d636. Read this first, then readmenator-wiki/index.md, then readmenator . ask "<question>" for anything specific.
+- [readmenator-agent/MEMORY.md](md/readmenator-agent/MEMORY.md): Generated from 57 files at commit be421b06d9fd. Read this first, then readmenator-wiki/index.md, then readmenator . ask "<question>" for anything specific.
 - [readmenator-agent/SECURITY.md](md/readmenator-agent/SECURITY.md)
 - [readmenator-agent/SYMBOLS.md](md/readmenator-agent/SYMBOLS.md)
 - [readmenator-agent/recipes/add-function.md](md/readmenator-agent/recipes/add-function.md): Find the target file by purpose: grep -in '<topic>' readmenator-agent/INDEX.md

@@ -126,24 +126,24 @@
 | `write_all` | function | `core/ww_launch.c:153` | `static void write_all(int fd, const void *buf, size_t len)` |
 | `ww_execveat` | function | `core/ww_launch.c:39` | `static int ww_execveat(int dirfd, const char *path, char *const argv[], char *const envp[],      ...` |
 | `ww_execveat` | macro | `core/ww_launch.c:45` | `#define ww_execveat` |
-| `ELF_FAIL` | macro | `core/ww_loader.c:352` | `#define ELF_FAIL(why)` |
+| `ELF_FAIL` | macro | `core/ww_loader.c:359` | `#define ELF_FAIL(why)` |
 | `_GNU_SOURCE` | macro | `core/ww_loader.c:2` | `#define _GNU_SOURCE` |
 | `read_fd_all` | function | `core/ww_loader.c:27` | `static uint8_t *read_fd_all(int fd, size_t *out_len)` |
-| `ww_bof_invoke` | function | `core/ww_loader.c:333` | `int ww_bof_invoke(struct ww_bof_ctx *ctx, int argc, char **argv)` |
-| `ww_bof_load` | function | `core/ww_loader.c:116` | `int ww_bof_load(uint8_t *img, size_t len, struct ww_bof_ctx *ctx)` |
-| `ww_bof_load_file` | function | `core/ww_loader.c:317` | `int ww_bof_load_file(const char *path, struct ww_bof_ctx *ctx)` |
-| `ww_bof_release` | function | `core/ww_loader.c:104` | `void ww_bof_release(struct ww_bof_ctx *ctx)` |
-| `ww_bof_sym` | struct | `core/ww_loader.c:83` | `` |
-| `ww_bof_sym_lookup` | function | `core/ww_loader.c:96` | `static uintptr_t ww_bof_sym_lookup(const char *name)` |
-| `ww_elf_jump` | function | `core/ww_loader.c:507` | `void ww_elf_jump(uintptr_t entry, uintptr_t sp)` |
-| `ww_elf_last_error` | function | `core/ww_loader.c:347` | `const char *ww_elf_last_error(void)` |
-| `ww_elf_load` | function | `core/ww_loader.c:354` | `int ww_elf_load(int fd, uintptr_t *entry_out, uintptr_t *sp_out)` |
-| `ww_elf_set_error` | function | `core/ww_loader.c:342` | `static void ww_elf_set_error(const char *why)` |
-| `ww_exit` | function | `core/ww_loader.c:73` | `static void ww_exit(int code)` |
+| `ww_bof_invoke` | function | `core/ww_loader.c:340` | `int ww_bof_invoke(struct ww_bof_ctx *ctx, int argc, char **argv)` |
+| `ww_bof_load` | function | `core/ww_loader.c:123` | `int ww_bof_load(uint8_t *img, size_t len, struct ww_bof_ctx *ctx)` |
+| `ww_bof_load_file` | function | `core/ww_loader.c:324` | `int ww_bof_load_file(const char *path, struct ww_bof_ctx *ctx)` |
+| `ww_bof_release` | function | `core/ww_loader.c:111` | `void ww_bof_release(struct ww_bof_ctx *ctx)` |
+| `ww_bof_sym` | struct | `core/ww_loader.c:90` | `` |
+| `ww_bof_sym_lookup` | function | `core/ww_loader.c:103` | `static uintptr_t ww_bof_sym_lookup(const char *name)` |
+| `ww_elf_jump` | function | `core/ww_loader.c:514` | `void ww_elf_jump(uintptr_t entry, uintptr_t sp)` |
+| `ww_elf_last_error` | function | `core/ww_loader.c:354` | `const char *ww_elf_last_error(void)` |
+| `ww_elf_load` | function | `core/ww_loader.c:361` | `int ww_elf_load(int fd, uintptr_t *entry_out, uintptr_t *sp_out)` |
+| `ww_elf_set_error` | function | `core/ww_loader.c:349` | `static void ww_elf_set_error(const char *why)` |
+| `ww_exit` | function | `core/ww_loader.c:80` | `static void ww_exit(int code)` |
 | `ww_now_ns` | function | `core/ww_loader.c:20` | `static unsigned long ww_now_ns(void)` |
-| `ww_now_ns_export` | function | `core/ww_loader.c:78` | `static unsigned long ww_now_ns_export(void)` |
+| `ww_now_ns_export` | function | `core/ww_loader.c:85` | `static unsigned long ww_now_ns_export(void)` |
 | `ww_print` | function | `core/ww_loader.c:61` | `static void ww_print(const char *s, int len)` |
-| `ww_read` | function | `core/ww_loader.c:68` | `static int ww_read(char *buf, int len)` |
+| `ww_read` | function | `core/ww_loader.c:75` | `static int ww_read(char *buf, int len)` |
 | `WW_LOADER_H` | macro | `core/ww_loader.h:2` | `#define WW_LOADER_H` |
 | `ww_bof_ctx` | struct | `core/ww_loader.h:7` | `` |
 | `ww_bof_invoke` | function | `core/ww_loader.h:19` | `int ww_bof_invoke(struct ww_bof_ctx *ctx, int argc, char **argv);` |
@@ -375,19 +375,19 @@
 | `request` | method | `ww/hostctl.py:54` | `def request(self, line)` |
 | `start` | method | `ww/hostctl.py:33` | `def start(self)` |
 | `stop` | method | `ww/hostctl.py:89` | `def stop(self)` |
-| `LazyC2Link` | class | `ww/lazyc2_link.py:128` | `class LazyC2Link` |
-| `__init__` | method | `ww/lazyc2_link.py:129` | `def __init__(self, url, client_id, key, key_path, rat_key, verify_tls, timeout)` |
-| `_is_sealed` | function | `ww/lazyc2_link.py:56` | `def _is_sealed(value)` |
-| `_load_payload_rat_key` | function | `ww/lazyc2_link.py:60` | `def _load_payload_rat_key(path)` |
-| `_local_ips` | function | `ww/lazyc2_link.py:115` | `def _local_ips()` |
-| `_request` | method | `ww/lazyc2_link.py:149` | `def _request(self, path, body, method)` |
-| `decrypt` | function | `ww/lazyc2_link.py:33` | `def decrypt(body, key)` |
-| `encrypt` | function | `ww/lazyc2_link.py:25` | `def encrypt(data, key)` |
-| `load_key` | function | `ww/lazyc2_link.py:42` | `def load_key(path)` |
-| `load_rat_key` | function | `ww/lazyc2_link.py:91` | `def load_rat_key(spec)` |
-| `poll` | method | `ww/lazyc2_link.py:161` | `def poll(self)` |
-| `report` | method | `ww/lazyc2_link.py:171` | `def report(self, command, output, extra)` |
-| `report_manifest` | method | `ww/lazyc2_link.py:190` | `def report_manifest(self, manifest_path, command)` |
+| `LazyC2Link` | class | `ww/lazyc2_link.py:129` | `class LazyC2Link` |
+| `__init__` | method | `ww/lazyc2_link.py:130` | `def __init__(self, url, client_id, key, key_path, rat_key, verify_tls, timeout)` |
+| `_is_sealed` | function | `ww/lazyc2_link.py:57` | `def _is_sealed(value)` |
+| `_load_payload_rat_key` | function | `ww/lazyc2_link.py:61` | `def _load_payload_rat_key(path)` |
+| `_local_ips` | function | `ww/lazyc2_link.py:116` | `def _local_ips()` |
+| `_request` | method | `ww/lazyc2_link.py:150` | `def _request(self, path, body, method)` |
+| `decrypt` | function | `ww/lazyc2_link.py:34` | `def decrypt(body, key)` |
+| `encrypt` | function | `ww/lazyc2_link.py:26` | `def encrypt(data, key)` |
+| `load_key` | function | `ww/lazyc2_link.py:43` | `def load_key(path)` |
+| `load_rat_key` | function | `ww/lazyc2_link.py:92` | `def load_rat_key(spec)` |
+| `poll` | method | `ww/lazyc2_link.py:162` | `def poll(self)` |
+| `report` | method | `ww/lazyc2_link.py:172` | `def report(self, command, output, extra)` |
+| `report_manifest` | method | `ww/lazyc2_link.py:191` | `def report_manifest(self, manifest_path, command)` |
 | `have_ssh_keygen` | function | `ww/manifest.py:109` | `def have_ssh_keygen()` |
 | `keygen` | function | `ww/manifest.py:40` | `def keygen(key_path)` |
 | `load_schema` | function | `ww/manifest.py:17` | `def load_schema()` |

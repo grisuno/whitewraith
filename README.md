@@ -53,7 +53,8 @@ CVM: [grisuno/cvm](https://github.com/grisuno/cvm) · compiler: [grisuno/miniGCC
 
 - **Fully compatible with [LazyOwn RedTeam](https://github.com/grisuno/LazyOwn).** The C beacon speaks
   `lazyc2.py`'s wire protocol (AES-256-CFB envelope, HMAC-signed requests,
-  multiple C2 entries with fallback) and oracle manifests can be shipped to it.
+  multiple C2 entries with fallback; see `SECURITY.md` for the limits of that
+  channel) and oracle manifests can be shipped to it.
   The LazyOwn addon lives in `exports/lazyown/whitewraith.yaml`.
 - **Successor to [blacksandbeacon](https://github.com/grisuno/blacksandbeacon).**
   Same fileless doctrine (nothing on disk, ELF BOF loading, W^X), extended
@@ -67,7 +68,8 @@ CVM: [grisuno/cvm](https://github.com/grisuno/cvm) · compiler: [grisuno/miniGCC
 
 ```sh
 make tools            # builds minigcc, ld, cvm from sibling repos
-make                  # builds the ww_launch C core
+make                  # builds the ww_launch C core (no toolchain needed)
+make beacon           # optional: C beacon (needs the toolchain)
 bin/ww run --scenario scenarios/S01_compile_on_victim --sign
 bin/ww run --scenario scenarios/S09_frosty_bridge --sign   # host decomposition
 bin/ww report --scenario S01
@@ -110,10 +112,10 @@ Rule consequences measured by `ww validate`:
 ## Layout
 
 ```
-core/        ww_launch (memfd pipeline, sampler, reflective loader), WWT1, LZSS
+core/        C implant + oracle core: ww_launch (memfd pipeline, sampler,
+             reflective loader), ww_beacon, ww_host, WWT1, LZSS, vendored AES
 oracle/      schema v1 + canary contract helpers
 ww/          oracle CLI: collector, runner, manifest signing, validation, matrix
-core/        C implant + oracle core: ww_beacon, ww_host, ww_launch, loaders
 scenarios/   S01 compile-on-victim, S02 encrypted tasking, S09 frosty-bridge, template
 rules/       yara sigma suricata falco zeek capa volatility
 tools/       ww_morph (GUID-keyed deobfuscator)

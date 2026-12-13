@@ -1,8 +1,9 @@
-"""lazyc2 protocol client: AES-256-CFB envelope, /report/ POST, /command/ poll.
+"""lazyc2 protocol client: AES-256-CFB envelope, /command/{id} GET poll and POST report.
 
 Wire format matches LazyOwn's lazyc2.py:
   body = base64( IV(16) || AES-256-CFB(key, IV, plaintext) )
   optional header X-Signature = HMAC-SHA256(rat_key, raw_body).hexdigest()
+  (GET polls sign the empty body, so that signature is static per rat key)
 """
 
 from __future__ import annotations

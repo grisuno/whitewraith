@@ -12,5 +12,5 @@ platforms:
     repo: "workspace/whitewraith"
     enabled: false
 version:
-  file: version.json
+  file: VERSION.json
   file_type: json

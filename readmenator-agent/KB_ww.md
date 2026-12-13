@@ -61,23 +61,23 @@
 - Imported by: `tests/test_host.py`
 
 ## ww/lazyc2_link.py
-- Doc: lazyc2 protocol client: AES-256-CFB envelope, /report/ POST, /command/ poll.
+- Doc: lazyc2 protocol client: AES-256-CFB envelope, /command/{id} GET poll and POST report.
 - Layer: utility
 - Language: py
 - Symbols:
-  - `encrypt` (function, line 25) `def encrypt(data, key)`
-  - `decrypt` (function, line 33) `def decrypt(body, key)`
-  - `load_key` (function, line 42) `def load_key(path)`
-  - `_is_sealed` (function, line 56) `def _is_sealed(value)`
-  - `_load_payload_rat_key` (function, line 60) `def _load_payload_rat_key(path)`
-  - `load_rat_key` (function, line 91) `def load_rat_key(spec)`
-  - `_local_ips` (function, line 115) `def _local_ips()`
-  - `LazyC2Link` (class, line 128) `class LazyC2Link`
-  - `__init__` (method, line 129) `def __init__(self, url, client_id, key, key_path, rat_key, verify_tls, timeout)`
-  - `_request` (method, line 149) `def _request(self, path, body, method)`
-  - `poll` (method, line 161) `def poll(self)`
-  - `report` (method, line 171) `def report(self, command, output, extra)`
-  - `report_manifest` (method, line 190) `def report_manifest(self, manifest_path, command)`
+  - `encrypt` (function, line 26) `def encrypt(data, key)`
+  - `decrypt` (function, line 34) `def decrypt(body, key)`
+  - `load_key` (function, line 43) `def load_key(path)`
+  - `_is_sealed` (function, line 57) `def _is_sealed(value)`
+  - `_load_payload_rat_key` (function, line 61) `def _load_payload_rat_key(path)`
+  - `load_rat_key` (function, line 92) `def load_rat_key(spec)`
+  - `_local_ips` (function, line 116) `def _local_ips()`
+  - `LazyC2Link` (class, line 129) `class LazyC2Link`
+  - `__init__` (method, line 130) `def __init__(self, url, client_id, key, key_path, rat_key, verify_tls, timeout)`
+  - `_request` (method, line 150) `def _request(self, path, body, method)`
+  - `poll` (method, line 162) `def poll(self)`
+  - `report` (method, line 172) `def report(self, command, output, extra)`
+  - `report_manifest` (method, line 191) `def report_manifest(self, manifest_path, command)`
 - Imported by: `ww/cli.py`, `ww/runner.py`
 
 ## ww/manifest.py
