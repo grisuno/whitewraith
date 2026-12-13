@@ -1,19 +1,19 @@
 {
  "metadata": {
-  "generated_at": "2026-12-13T05:44:40.605611+00:00",
-  "source_tree_hash": "43065946985d2cd955ddc0d3788a3306f90128efda217a53b9071eb8861516d8",
+  "generated_at": "2026-12-13T06:25:19.230583+00:00",
+  "source_tree_hash": "a17bed4469ab94281a6490277185b0c1c89270ba7bb6f22e0091e30b02cb815b",
   "repo_name": "whitewraith",
   "depth_level": 2,
   "depth_cap": 3,
   "file_coverage_summary": {
-   "total_files": 52,
-   "analyzed": 52,
+   "total_files": 57,
+   "analyzed": 57,
    "not_analyzed": 0,
    "not_analyzed_by_reason": {}
   },
   "tree_spec": {}
  },
- "description": "Static architecture map of 52 files (c, h, py, sh) in 6 components: core: ww_beacon, core: ww_launch, ww: __init__, core: ww_slot, ww: cli, ww: hostctl. Structure is extracted statically without LLM calls; component prose may be enriched locally.",
+ "description": "Static architecture map of 57 files (c, h, py, sh) in 6 components: core: ww_beacon, core: ww_launch, ww: __init__, ww: cli, core: ww_slot, ww: hostctl. Structure is extracted statically without LLM calls; component prose may be enriched locally.",
  "files": {
   "app.py": {
    "language": "py",
@@ -135,9 +135,21 @@
    "language": "sh",
    "symbols": 0
   },
+  "tests/bdd.py": {
+   "language": "py",
+   "symbols": 21
+  },
+  "tests/mutation.py": {
+   "language": "py",
+   "symbols": 3
+  },
   "tests/run_all.sh": {
    "language": "sh",
    "symbols": 0
+  },
+  "tests/spec_check.py": {
+   "language": "py",
+   "symbols": 2
   },
   "tests/t_ww.py": {
    "language": "py",
@@ -150,6 +162,10 @@
   "tests/test_canary.py": {
    "language": "py",
    "symbols": 5
+  },
+  "tests/test_collector.py": {
+   "language": "py",
+   "symbols": 4
   },
   "tests/test_host.py": {
    "language": "py",
@@ -166,6 +182,10 @@
   "tests/test_native_beacon.py": {
    "language": "py",
    "symbols": 10
+  },
+  "tests/test_report.py": {
+   "language": "py",
+   "symbols": 3
   },
   "tests/test_rules.py": {
    "language": "py",
@@ -2049,6 +2069,214 @@
    "type": "FUNCTION",
    "content_hash": "bb19f8c4585c85fb"
   },
+  "tests/bdd.py|tests/bdd.py::step": {
+   "file_path": "tests/bdd.py",
+   "qualified_name": "tests/bdd.py::step",
+   "start_line": 26,
+   "end_line": 26,
+   "type": "FUNCTION",
+   "content_hash": "fc3b2cbe8cebb222"
+  },
+  "tests/bdd.py|tests/bdd.py::deco": {
+   "file_path": "tests/bdd.py",
+   "qualified_name": "tests/bdd.py::deco",
+   "start_line": 27,
+   "end_line": 33,
+   "type": "FUNCTION",
+   "content_hash": "37227413f12fc8e3"
+  },
+  "tests/bdd.py|tests/bdd.py::find_step": {
+   "file_path": "tests/bdd.py",
+   "qualified_name": "tests/bdd.py::find_step",
+   "start_line": 34,
+   "end_line": 44,
+   "type": "FUNCTION",
+   "content_hash": "1ff265c93cd4d84f"
+  },
+  "tests/bdd.py|tests/bdd.py::_payload": {
+   "file_path": "tests/bdd.py",
+   "qualified_name": "tests/bdd.py::_payload",
+   "start_line": 45,
+   "end_line": 50,
+   "type": "FUNCTION",
+   "content_hash": "5821c7cb671d71b2"
+  },
+  "tests/bdd.py|tests/bdd.py::_pack": {
+   "file_path": "tests/bdd.py",
+   "qualified_name": "tests/bdd.py::_pack",
+   "start_line": 51,
+   "end_line": 55,
+   "type": "FUNCTION",
+   "content_hash": "70ebee03388c685d"
+  },
+  "tests/bdd.py|tests/bdd.py::_pack_nokey": {
+   "file_path": "tests/bdd.py",
+   "qualified_name": "tests/bdd.py::_pack_nokey",
+   "start_line": 56,
+   "end_line": 64,
+   "type": "FUNCTION",
+   "content_hash": "bbe94432a5b72f30"
+  },
+  "tests/bdd.py|tests/bdd.py::_unpack_same": {
+   "file_path": "tests/bdd.py",
+   "qualified_name": "tests/bdd.py::_unpack_same",
+   "start_line": 65,
+   "end_line": 69,
+   "type": "FUNCTION",
+   "content_hash": "2f12ab722fd805ef"
+  },
+  "tests/bdd.py|tests/bdd.py::_pack_failed": {
+   "file_path": "tests/bdd.py",
+   "qualified_name": "tests/bdd.py::_pack_failed",
+   "start_line": 70,
+   "end_line": 75,
+   "type": "FUNCTION",
+   "content_hash": "29508a66ea7a7e9f"
+  },
+  "tests/bdd.py|tests/bdd.py::_valid_frame": {
+   "file_path": "tests/bdd.py",
+   "qualified_name": "tests/bdd.py::_valid_frame",
+   "start_line": 76,
+   "end_line": 80,
+   "type": "FUNCTION",
+   "content_hash": "9b814b0bd9b09dd6"
+  },
+  "tests/bdd.py|tests/bdd.py::_truncate": {
+   "file_path": "tests/bdd.py",
+   "qualified_name": "tests/bdd.py::_truncate",
+   "start_line": 81,
+   "end_line": 85,
+   "type": "FUNCTION",
+   "content_hash": "d0db2c934c9a7874"
+  },
+  "tests/bdd.py|tests/bdd.py::_unpack_fails": {
+   "file_path": "tests/bdd.py",
+   "qualified_name": "tests/bdd.py::_unpack_fails",
+   "start_line": 86,
+   "end_line": 94,
+   "type": "FUNCTION",
+   "content_hash": "eef68b159d785c3f"
+  },
+  "tests/bdd.py|tests/bdd.py::_gen_canary": {
+   "file_path": "tests/bdd.py",
+   "qualified_name": "tests/bdd.py::_gen_canary",
+   "start_line": 95,
+   "end_line": 99,
+   "type": "FUNCTION",
+   "content_hash": "8b2303ea4e5cb05c"
+  },
+  "tests/bdd.py|tests/bdd.py::_canary_ok": {
+   "file_path": "tests/bdd.py",
+   "qualified_name": "tests/bdd.py::_canary_ok",
+   "start_line": 100,
+   "end_line": 104,
+   "type": "FUNCTION",
+   "content_hash": "0552595dfd5f1cc5"
+  },
+  "tests/bdd.py|tests/bdd.py::_candidate": {
+   "file_path": "tests/bdd.py",
+   "qualified_name": "tests/bdd.py::_candidate",
+   "start_line": 105,
+   "end_line": 109,
+   "type": "FUNCTION",
+   "content_hash": "0d1ae35a9dc709ca"
+  },
+  "tests/bdd.py|tests/bdd.py::_canary_rejected": {
+   "file_path": "tests/bdd.py",
+   "qualified_name": "tests/bdd.py::_canary_rejected",
+   "start_line": 110,
+   "end_line": 114,
+   "type": "FUNCTION",
+   "content_hash": "ba114455437e7b61"
+  },
+  "tests/bdd.py|tests/bdd.py::_toolchain": {
+   "file_path": "tests/bdd.py",
+   "qualified_name": "tests/bdd.py::_toolchain",
+   "start_line": 115,
+   "end_line": 120,
+   "type": "FUNCTION",
+   "content_hash": "cb3fce84ea7a7c9d"
+  },
+  "tests/bdd.py|tests/bdd.py::_core": {
+   "file_path": "tests/bdd.py",
+   "qualified_name": "tests/bdd.py::_core",
+   "start_line": 121,
+   "end_line": 126,
+   "type": "FUNCTION",
+   "content_hash": "dbc2f5264604ff33"
+  },
+  "tests/bdd.py|tests/bdd.py::_unknown_opt": {
+   "file_path": "tests/bdd.py",
+   "qualified_name": "tests/bdd.py::_unknown_opt",
+   "start_line": 127,
+   "end_line": 138,
+   "type": "FUNCTION",
+   "content_hash": "f9e9f995316e2a3f"
+  },
+  "tests/bdd.py|tests/bdd.py::run_feature": {
+   "file_path": "tests/bdd.py",
+   "qualified_name": "tests/bdd.py::run_feature",
+   "start_line": 139,
+   "end_line": 144,
+   "type": "FUNCTION",
+   "content_hash": "00a2274020d8c414"
+  },
+  "tests/bdd.py|tests/bdd.py::flush": {
+   "file_path": "tests/bdd.py",
+   "qualified_name": "tests/bdd.py::flush",
+   "start_line": 145,
+   "end_line": 186,
+   "type": "FUNCTION",
+   "content_hash": "3618810e461294f2"
+  },
+  "tests/bdd.py|tests/bdd.py::main": {
+   "file_path": "tests/bdd.py",
+   "qualified_name": "tests/bdd.py::main",
+   "start_line": 187,
+   "end_line": 203,
+   "type": "FUNCTION",
+   "content_hash": "c278e2a79d8b6926"
+  },
+  "tests/mutation.py|tests/mutation.py::clear_pycache": {
+   "file_path": "tests/mutation.py",
+   "qualified_name": "tests/mutation.py::clear_pycache",
+   "start_line": 70,
+   "end_line": 77,
+   "type": "FUNCTION",
+   "content_hash": "faf4078ddf996f8e"
+  },
+  "tests/mutation.py|tests/mutation.py::run": {
+   "file_path": "tests/mutation.py",
+   "qualified_name": "tests/mutation.py::run",
+   "start_line": 78,
+   "end_line": 83,
+   "type": "FUNCTION",
+   "content_hash": "fb30b2c49323bfa3"
+  },
+  "tests/mutation.py|tests/mutation.py::main": {
+   "file_path": "tests/mutation.py",
+   "qualified_name": "tests/mutation.py::main",
+   "start_line": 84,
+   "end_line": 114,
+   "type": "FUNCTION",
+   "content_hash": "ec3d8ac3595a360f"
+  },
+  "tests/spec_check.py|tests/spec_check.py::check": {
+   "file_path": "tests/spec_check.py",
+   "qualified_name": "tests/spec_check.py::check",
+   "start_line": 20,
+   "end_line": 25,
+   "type": "FUNCTION",
+   "content_hash": "cab721b438da5b5d"
+  },
+  "tests/spec_check.py|tests/spec_check.py::main": {
+   "file_path": "tests/spec_check.py",
+   "qualified_name": "tests/spec_check.py::main",
+   "start_line": 26,
+   "end_line": 73,
+   "type": "FUNCTION",
+   "content_hash": "aa8080dc31f0f843"
+  },
   "tests/t_ww.py|tests/t_ww.py::write_exe": {
    "file_path": "tests/t_ww.py",
    "qualified_name": "tests/t_ww.py::write_exe",
@@ -2281,6 +2509,38 @@
    "type": "FUNCTION",
    "content_hash": "97db13740cd0a87b"
   },
+  "tests/test_collector.py|tests/test_collector.py::CollectorTests": {
+   "file_path": "tests/test_collector.py",
+   "qualified_name": "tests/test_collector.py::CollectorTests",
+   "start_line": 20,
+   "end_line": 20,
+   "type": "CLASS",
+   "content_hash": "8d82ea45500fdafa"
+  },
+  "tests/test_collector.py|tests/test_collector.py::test_parse_strace_events": {
+   "file_path": "tests/test_collector.py",
+   "qualified_name": "tests/test_collector.py::test_parse_strace_events",
+   "start_line": 21,
+   "end_line": 34,
+   "type": "FUNCTION",
+   "content_hash": "f41e927eda6fbe1b"
+  },
+  "tests/test_collector.py|tests/test_collector.py::test_openat_outside_run_dir_is_ignored": {
+   "file_path": "tests/test_collector.py",
+   "qualified_name": "tests/test_collector.py::test_openat_outside_run_dir_is_ignored",
+   "start_line": 35,
+   "end_line": 39,
+   "type": "FUNCTION",
+   "content_hash": "dbc3410a5736958b"
+  },
+  "tests/test_collector.py|tests/test_collector.py::test_backed_from_fd": {
+   "file_path": "tests/test_collector.py",
+   "qualified_name": "tests/test_collector.py::test_backed_from_fd",
+   "start_line": 40,
+   "end_line": 47,
+   "type": "FUNCTION",
+   "content_hash": "f5856f92aa00c3cd"
+  },
   "tests/test_host.py|tests/test_host.py::ResidentModuleTests": {
    "file_path": "tests/test_host.py",
    "qualified_name": "tests/test_host.py::ResidentModuleTests",
@@ -2488,6 +2748,30 @@
    "end_line": 127,
    "type": "FUNCTION",
    "content_hash": "4cfe6dafab98e7a4"
+  },
+  "tests/test_report.py|tests/test_report.py::ReportTests": {
+   "file_path": "tests/test_report.py",
+   "qualified_name": "tests/test_report.py::ReportTests",
+   "start_line": 26,
+   "end_line": 26,
+   "type": "CLASS",
+   "content_hash": "6a214422a86759a9"
+  },
+  "tests/test_report.py|tests/test_report.py::test_signals": {
+   "file_path": "tests/test_report.py",
+   "qualified_name": "tests/test_report.py::test_signals",
+   "start_line": 27,
+   "end_line": 36,
+   "type": "FUNCTION",
+   "content_hash": "efc7b3a5db53a66d"
+  },
+  "tests/test_report.py|tests/test_report.py::test_matrix_markdown": {
+   "file_path": "tests/test_report.py",
+   "qualified_name": "tests/test_report.py::test_matrix_markdown",
+   "start_line": 37,
+   "end_line": 43,
+   "type": "FUNCTION",
+   "content_hash": "3b5fe7c98cb58691"
   },
   "tests/test_rules.py|tests/test_rules.py::RulePackTests": {
    "file_path": "tests/test_rules.py",
@@ -3477,38 +3761,8 @@
  "components": [
   {
    "name": "core: ww_beacon",
-   "description": "core: ww_beacon groups 10 files (c, h) around WW_IO_H, ww_memfd_new, ww_write_all, ww_read_fd_all, ww_read_file.",
+   "description": "core: ww_beacon groups 10 files (c, h) around WW_CRYPTO_H, ww_hex_decode, ww_b64_encode, ww_b64_decode, ww_xor_apply.",
    "key_entities": [
-    {
-     "qualified_name": "core/ww_io.h::WW_IO_H",
-     "reference_file": "core/ww_io.h",
-     "reference_start_line": 2,
-     "reference_end_line": 6
-    },
-    {
-     "qualified_name": "core/ww_io.h::ww_memfd_new",
-     "reference_file": "core/ww_io.h",
-     "reference_start_line": 7,
-     "reference_end_line": 7
-    },
-    {
-     "qualified_name": "core/ww_io.h::ww_write_all",
-     "reference_file": "core/ww_io.h",
-     "reference_start_line": 8,
-     "reference_end_line": 8
-    },
-    {
-     "qualified_name": "core/ww_io.h::ww_read_fd_all",
-     "reference_file": "core/ww_io.h",
-     "reference_start_line": 9,
-     "reference_end_line": 9
-    },
-    {
-     "qualified_name": "core/ww_io.h::ww_read_file",
-     "reference_file": "core/ww_io.h",
-     "reference_start_line": 10,
-     "reference_end_line": 12
-    },
     {
      "qualified_name": "core/ww_crypto.h::WW_CRYPTO_H",
      "reference_file": "core/ww_crypto.h",
@@ -3526,6 +3780,36 @@
      "reference_file": "core/ww_crypto.h",
      "reference_start_line": 8,
      "reference_end_line": 8
+    },
+    {
+     "qualified_name": "core/ww_crypto.h::ww_b64_decode",
+     "reference_file": "core/ww_crypto.h",
+     "reference_start_line": 9,
+     "reference_end_line": 9
+    },
+    {
+     "qualified_name": "core/ww_crypto.h::ww_xor_apply",
+     "reference_file": "core/ww_crypto.h",
+     "reference_start_line": 10,
+     "reference_end_line": 10
+    },
+    {
+     "qualified_name": "core/ww_crypto.h::ww_key_load",
+     "reference_file": "core/ww_crypto.h",
+     "reference_start_line": 11,
+     "reference_end_line": 11
+    },
+    {
+     "qualified_name": "core/ww_crypto.h::ww_envelope_encrypt",
+     "reference_file": "core/ww_crypto.h",
+     "reference_start_line": 12,
+     "reference_end_line": 12
+    },
+    {
+     "qualified_name": "core/ww_crypto.h::ww_envelope_decrypt",
+     "reference_file": "core/ww_crypto.h",
+     "reference_start_line": 13,
+     "reference_end_line": 13
     }
    ],
    "source_cluster_ids": [],
@@ -3673,38 +3957,8 @@
    "components": [
     {
      "name": "core",
-     "description": "core groups 9 files (c, h) around WW_IO_H, ww_memfd_new, ww_write_all, ww_read_fd_all, ww_read_file.",
+     "description": "core groups 9 files (c, h) around WW_CRYPTO_H, ww_hex_decode, ww_b64_encode, ww_b64_decode, ww_xor_apply.",
      "key_entities": [
-      {
-       "qualified_name": "core/ww_io.h::WW_IO_H",
-       "reference_file": "core/ww_io.h",
-       "reference_start_line": 2,
-       "reference_end_line": 6
-      },
-      {
-       "qualified_name": "core/ww_io.h::ww_memfd_new",
-       "reference_file": "core/ww_io.h",
-       "reference_start_line": 7,
-       "reference_end_line": 7
-      },
-      {
-       "qualified_name": "core/ww_io.h::ww_write_all",
-       "reference_file": "core/ww_io.h",
-       "reference_start_line": 8,
-       "reference_end_line": 8
-      },
-      {
-       "qualified_name": "core/ww_io.h::ww_read_fd_all",
-       "reference_file": "core/ww_io.h",
-       "reference_start_line": 9,
-       "reference_end_line": 9
-      },
-      {
-       "qualified_name": "core/ww_io.h::ww_read_file",
-       "reference_file": "core/ww_io.h",
-       "reference_start_line": 10,
-       "reference_end_line": 12
-      },
       {
        "qualified_name": "core/ww_crypto.h::WW_CRYPTO_H",
        "reference_file": "core/ww_crypto.h",
@@ -3722,6 +3976,36 @@
        "reference_file": "core/ww_crypto.h",
        "reference_start_line": 8,
        "reference_end_line": 8
+      },
+      {
+       "qualified_name": "core/ww_crypto.h::ww_b64_decode",
+       "reference_file": "core/ww_crypto.h",
+       "reference_start_line": 9,
+       "reference_end_line": 9
+      },
+      {
+       "qualified_name": "core/ww_crypto.h::ww_xor_apply",
+       "reference_file": "core/ww_crypto.h",
+       "reference_start_line": 10,
+       "reference_end_line": 10
+      },
+      {
+       "qualified_name": "core/ww_crypto.h::ww_key_load",
+       "reference_file": "core/ww_crypto.h",
+       "reference_start_line": 11,
+       "reference_end_line": 11
+      },
+      {
+       "qualified_name": "core/ww_crypto.h::ww_envelope_encrypt",
+       "reference_file": "core/ww_crypto.h",
+       "reference_start_line": 12,
+       "reference_end_line": 12
+      },
+      {
+       "qualified_name": "core/ww_crypto.h::ww_envelope_decrypt",
+       "reference_file": "core/ww_crypto.h",
+       "reference_start_line": 13,
+       "reference_end_line": 13
       }
      ],
      "source_cluster_ids": [],
@@ -3861,15 +4145,15 @@
      "symbol_count": 81,
      "top_symbols": [
       {
-       "n": "WW_IO_H",
+       "n": "WW_CRYPTO_H",
        "k": "macro"
       },
       {
-       "n": "ww_memfd_new",
+       "n": "ww_hex_decode",
        "k": "function"
       },
       {
-       "n": "ww_write_all",
+       "n": "ww_b64_encode",
        "k": "function"
       }
      ],
@@ -4062,15 +4346,15 @@
    "symbol_count": 87,
    "top_symbols": [
     {
-     "n": "WW_IO_H",
+     "n": "WW_CRYPTO_H",
      "k": "macro"
     },
     {
-     "n": "ww_memfd_new",
+     "n": "ww_hex_decode",
      "k": "function"
     },
     {
-     "n": "ww_write_all",
+     "n": "ww_b64_encode",
      "k": "function"
     }
    ],
@@ -4293,59 +4577,94 @@
   },
   {
    "name": "ww: __init__",
-   "description": "ww: __init__ groups 4 files (py) around LazyC2LinkTests, test_envelope_roundtrip, test_envelope_matches_lazyc2_wire_format, test_key_loading, MockLazyC2ServerTests.",
+   "description": "ww: __init__ groups 7 files (py) around step, deco, find_step, _payload, _pack. Minimal stdlib BDD runner: Gherkin features + regex step registry.",
    "key_entities": [
     {
-     "qualified_name": "tests/test_lazyc2_link.py::LazyC2LinkTests",
-     "reference_file": "tests/test_lazyc2_link.py",
-     "reference_start_line": 13,
-     "reference_end_line": 13
+     "qualified_name": "tests/bdd.py::step",
+     "reference_file": "tests/bdd.py",
+     "reference_start_line": 26,
+     "reference_end_line": 26
     },
     {
-     "qualified_name": "tests/test_lazyc2_link.py::test_envelope_roundtrip",
-     "reference_file": "tests/test_lazyc2_link.py",
-     "reference_start_line": 14,
-     "reference_end_line": 19
+     "qualified_name": "tests/bdd.py::deco",
+     "reference_file": "tests/bdd.py",
+     "reference_start_line": 27,
+     "reference_end_line": 33
     },
     {
-     "qualified_name": "tests/test_lazyc2_link.py::test_envelope_matches_lazyc2_wire_format",
-     "reference_file": "tests/test_lazyc2_link.py",
-     "reference_start_line": 20,
-     "reference_end_line": 30
+     "qualified_name": "tests/bdd.py::find_step",
+     "reference_file": "tests/bdd.py",
+     "reference_start_line": 34,
+     "reference_end_line": 44
     },
     {
-     "qualified_name": "tests/test_lazyc2_link.py::test_key_loading",
-     "reference_file": "tests/test_lazyc2_link.py",
-     "reference_start_line": 31,
-     "reference_end_line": 42
+     "qualified_name": "tests/bdd.py::_payload",
+     "reference_file": "tests/bdd.py",
+     "reference_start_line": 45,
+     "reference_end_line": 50
     },
     {
-     "qualified_name": "tests/test_lazyc2_link.py::MockLazyC2ServerTests",
-     "reference_file": "tests/test_lazyc2_link.py",
-     "reference_start_line": 43,
-     "reference_end_line": 43
+     "qualified_name": "tests/bdd.py::_pack",
+     "reference_file": "tests/bdd.py",
+     "reference_start_line": 51,
+     "reference_end_line": 55
     },
     {
-     "qualified_name": "tests/test_lazyc2_link.py::test_report_reaches_lazyc2_wire_protocol",
-     "reference_file": "tests/test_lazyc2_link.py",
-     "reference_start_line": 44,
-     "reference_end_line": 51
+     "qualified_name": "tests/bdd.py::_pack_nokey",
+     "reference_file": "tests/bdd.py",
+     "reference_start_line": 56,
+     "reference_end_line": 64
     },
     {
-     "qualified_name": "tests/test_lazyc2_link.py::Handler",
-     "reference_file": "tests/test_lazyc2_link.py",
-     "reference_start_line": 52,
-     "reference_end_line": 52
+     "qualified_name": "tests/bdd.py::_unpack_same",
+     "reference_file": "tests/bdd.py",
+     "reference_start_line": 65,
+     "reference_end_line": 69
     },
     {
-     "qualified_name": "tests/test_lazyc2_link.py::do_POST",
-     "reference_file": "tests/test_lazyc2_link.py",
-     "reference_start_line": 53,
-     "reference_end_line": 60
+     "qualified_name": "tests/bdd.py::_pack_failed",
+     "reference_file": "tests/bdd.py",
+     "reference_start_line": 70,
+     "reference_end_line": 75
     }
    ],
    "source_cluster_ids": [],
    "file_methods": [
+    {
+     "file_path": "tests/bdd.py",
+     "methods": [
+      "tests/bdd.py::step",
+      "tests/bdd.py::deco",
+      "tests/bdd.py::find_step",
+      "tests/bdd.py::_payload",
+      "tests/bdd.py::_pack",
+      "tests/bdd.py::_pack_nokey",
+      "tests/bdd.py::_unpack_same",
+      "tests/bdd.py::_pack_failed",
+      "tests/bdd.py::_valid_frame",
+      "tests/bdd.py::_truncate",
+      "tests/bdd.py::_unpack_fails",
+      "tests/bdd.py::_gen_canary",
+      "tests/bdd.py::_canary_ok",
+      "tests/bdd.py::_candidate",
+      "tests/bdd.py::_canary_rejected",
+      "tests/bdd.py::_toolchain",
+      "tests/bdd.py::_core",
+      "tests/bdd.py::_unknown_opt",
+      "tests/bdd.py::run_feature",
+      "tests/bdd.py::flush",
+      "tests/bdd.py::main"
+     ]
+    },
+    {
+     "file_path": "tests/test_collector.py",
+     "methods": [
+      "tests/test_collector.py::CollectorTests",
+      "tests/test_collector.py::test_parse_strace_events",
+      "tests/test_collector.py::test_openat_outside_run_dir_is_ignored",
+      "tests/test_collector.py::test_backed_from_fd"
+     ]
+    },
     {
      "file_path": "tests/test_lazyc2_link.py",
      "methods": [
@@ -4371,6 +4690,14 @@
      ]
     },
     {
+     "file_path": "tests/test_report.py",
+     "methods": [
+      "tests/test_report.py::ReportTests",
+      "tests/test_report.py::test_signals",
+      "tests/test_report.py::test_matrix_markdown"
+     ]
+    },
+    {
      "file_path": "tests/test_tasking.py",
      "methods": [
       "tests/test_tasking.py::TaskingTests",
@@ -4388,26 +4715,358 @@
     }
    ],
    "component_id": "3",
+   "can_expand": true,
+   "components": [
+    {
+     "name": "tests",
+     "description": "tests groups 6 files (py) around step, deco, find_step, _payload, _pack. Minimal stdlib BDD runner: Gherkin features + regex step registry.",
+     "key_entities": [
+      {
+       "qualified_name": "tests/bdd.py::step",
+       "reference_file": "tests/bdd.py",
+       "reference_start_line": 26,
+       "reference_end_line": 26
+      },
+      {
+       "qualified_name": "tests/bdd.py::deco",
+       "reference_file": "tests/bdd.py",
+       "reference_start_line": 27,
+       "reference_end_line": 33
+      },
+      {
+       "qualified_name": "tests/bdd.py::find_step",
+       "reference_file": "tests/bdd.py",
+       "reference_start_line": 34,
+       "reference_end_line": 44
+      },
+      {
+       "qualified_name": "tests/bdd.py::_payload",
+       "reference_file": "tests/bdd.py",
+       "reference_start_line": 45,
+       "reference_end_line": 50
+      },
+      {
+       "qualified_name": "tests/bdd.py::_pack",
+       "reference_file": "tests/bdd.py",
+       "reference_start_line": 51,
+       "reference_end_line": 55
+      },
+      {
+       "qualified_name": "tests/bdd.py::_pack_nokey",
+       "reference_file": "tests/bdd.py",
+       "reference_start_line": 56,
+       "reference_end_line": 64
+      },
+      {
+       "qualified_name": "tests/bdd.py::_unpack_same",
+       "reference_file": "tests/bdd.py",
+       "reference_start_line": 65,
+       "reference_end_line": 69
+      },
+      {
+       "qualified_name": "tests/bdd.py::_pack_failed",
+       "reference_file": "tests/bdd.py",
+       "reference_start_line": 70,
+       "reference_end_line": 75
+      }
+     ],
+     "source_cluster_ids": [],
+     "file_methods": [
+      {
+       "file_path": "tests/bdd.py",
+       "methods": [
+        "tests/bdd.py::step",
+        "tests/bdd.py::deco",
+        "tests/bdd.py::find_step",
+        "tests/bdd.py::_payload",
+        "tests/bdd.py::_pack",
+        "tests/bdd.py::_pack_nokey",
+        "tests/bdd.py::_unpack_same",
+        "tests/bdd.py::_pack_failed",
+        "tests/bdd.py::_valid_frame",
+        "tests/bdd.py::_truncate",
+        "tests/bdd.py::_unpack_fails",
+        "tests/bdd.py::_gen_canary",
+        "tests/bdd.py::_canary_ok",
+        "tests/bdd.py::_candidate",
+        "tests/bdd.py::_canary_rejected",
+        "tests/bdd.py::_toolchain",
+        "tests/bdd.py::_core",
+        "tests/bdd.py::_unknown_opt",
+        "tests/bdd.py::run_feature",
+        "tests/bdd.py::flush",
+        "tests/bdd.py::main"
+       ]
+      },
+      {
+       "file_path": "tests/test_collector.py",
+       "methods": [
+        "tests/test_collector.py::CollectorTests",
+        "tests/test_collector.py::test_parse_strace_events",
+        "tests/test_collector.py::test_openat_outside_run_dir_is_ignored",
+        "tests/test_collector.py::test_backed_from_fd"
+       ]
+      },
+      {
+       "file_path": "tests/test_lazyc2_link.py",
+       "methods": [
+        "tests/test_lazyc2_link.py::LazyC2LinkTests",
+        "tests/test_lazyc2_link.py::test_envelope_roundtrip",
+        "tests/test_lazyc2_link.py::test_envelope_matches_lazyc2_wire_format",
+        "tests/test_lazyc2_link.py::test_key_loading",
+        "tests/test_lazyc2_link.py::MockLazyC2ServerTests",
+        "tests/test_lazyc2_link.py::test_report_reaches_lazyc2_wire_protocol",
+        "tests/test_lazyc2_link.py::Handler",
+        "tests/test_lazyc2_link.py::do_POST",
+        "tests/test_lazyc2_link.py::log_message"
+       ]
+      },
+      {
+       "file_path": "tests/test_manifest.py",
+       "methods": [
+        "tests/test_manifest.py::ManifestTests",
+        "tests/test_manifest.py::test_minimal_manifest_valid",
+        "tests/test_manifest.py::test_rejects_bad_profile",
+        "tests/test_manifest.py::test_rejects_missing_fields",
+        "tests/test_manifest.py::test_sign_verify_when_available"
+       ]
+      },
+      {
+       "file_path": "tests/test_report.py",
+       "methods": [
+        "tests/test_report.py::ReportTests",
+        "tests/test_report.py::test_signals",
+        "tests/test_report.py::test_matrix_markdown"
+       ]
+      },
+      {
+       "file_path": "tests/test_tasking.py",
+       "methods": [
+        "tests/test_tasking.py::TaskingTests",
+        "tests/test_tasking.py::test_lzss_roundtrip",
+        "tests/test_tasking.py::test_frame_roundtrip_all_modes",
+        "tests/test_tasking.py::test_aes_requires_key",
+        "tests/test_tasking.py::test_bad_magic",
+        "tests/test_tasking.py::test_truncated",
+        "tests/test_tasking.py::test_c_interop_when_built"
+       ]
+      }
+     ],
+     "component_id": "3.1",
+     "can_expand": false,
+     "components": [],
+     "components_relations": [],
+     "layer": "testing",
+     "symbol_count": 49,
+     "top_symbols": [
+      {
+       "n": "step",
+       "k": "function"
+      },
+      {
+       "n": "deco",
+       "k": "function"
+      },
+      {
+       "n": "find_step",
+       "k": "function"
+      }
+     ],
+     "top_symbols_more": 46
+    },
+    {
+     "name": "ww",
+     "description": "ww groups 1 files (py). WhiteWraith: differential-detection research harness.",
+     "key_entities": [],
+     "source_cluster_ids": [],
+     "file_methods": [
+      {
+       "file_path": "ww/__init__.py",
+       "methods": []
+      }
+     ],
+     "component_id": "3.2",
+     "can_expand": false,
+     "components": [],
+     "components_relations": [],
+     "layer": "utility",
+     "symbol_count": 0,
+     "top_symbols": [],
+     "top_symbols_more": 0
+    }
+   ],
+   "components_relations": [
+    {
+     "relation": "depends on",
+     "src_name": "tests",
+     "dst_name": "ww",
+     "evidence": "6 imports, 0 calls across the boundary",
+     "import_count": 6,
+     "call_count": 0,
+     "key_edges": [],
+     "src_id": "3.1",
+     "dst_id": "3.2",
+     "is_static": true,
+     "all_edges": []
+    }
+   ],
+   "layer": "testing",
+   "symbol_count": 49,
+   "top_symbols": [
+    {
+     "n": "step",
+     "k": "function"
+    },
+    {
+     "n": "deco",
+     "k": "function"
+    },
+    {
+     "n": "find_step",
+     "k": "function"
+    }
+   ],
+   "top_symbols_more": 46,
+   "hub": false
+  },
+  {
+   "name": "ww: cli",
+   "description": "ww: cli groups 4 files (py) around encrypt, decrypt, load_key, _is_sealed, _load_payload_rat_key. SDD checks: the specs in docs/ and the schema must match the implementation.",
+   "key_entities": [
+    {
+     "qualified_name": "ww/lazyc2_link.py::encrypt",
+     "reference_file": "ww/lazyc2_link.py",
+     "reference_start_line": 25,
+     "reference_end_line": 32
+    },
+    {
+     "qualified_name": "ww/lazyc2_link.py::decrypt",
+     "reference_file": "ww/lazyc2_link.py",
+     "reference_start_line": 33,
+     "reference_end_line": 41
+    },
+    {
+     "qualified_name": "ww/lazyc2_link.py::load_key",
+     "reference_file": "ww/lazyc2_link.py",
+     "reference_start_line": 42,
+     "reference_end_line": 55
+    },
+    {
+     "qualified_name": "ww/lazyc2_link.py::_is_sealed",
+     "reference_file": "ww/lazyc2_link.py",
+     "reference_start_line": 56,
+     "reference_end_line": 59
+    },
+    {
+     "qualified_name": "ww/lazyc2_link.py::_load_payload_rat_key",
+     "reference_file": "ww/lazyc2_link.py",
+     "reference_start_line": 60,
+     "reference_end_line": 90
+    },
+    {
+     "qualified_name": "ww/lazyc2_link.py::load_rat_key",
+     "reference_file": "ww/lazyc2_link.py",
+     "reference_start_line": 91,
+     "reference_end_line": 114
+    },
+    {
+     "qualified_name": "ww/lazyc2_link.py::_local_ips",
+     "reference_file": "ww/lazyc2_link.py",
+     "reference_start_line": 115,
+     "reference_end_line": 127
+    },
+    {
+     "qualified_name": "ww/lazyc2_link.py::LazyC2Link",
+     "reference_file": "ww/lazyc2_link.py",
+     "reference_start_line": 128,
+     "reference_end_line": 128
+    }
+   ],
+   "source_cluster_ids": [],
+   "file_methods": [
+    {
+     "file_path": "tests/spec_check.py",
+     "methods": [
+      "tests/spec_check.py::check",
+      "tests/spec_check.py::main"
+     ]
+    },
+    {
+     "file_path": "ww/cli.py",
+     "methods": [
+      "ww/cli.py::_key",
+      "ww/cli.py::_ensure_key",
+      "ww/cli.py::cmd_build",
+      "ww/cli.py::cmd_pack",
+      "ww/cli.py::cmd_keygen",
+      "ww/cli.py::cmd_run",
+      "ww/cli.py::cmd_validate",
+      "ww/cli.py::cmd_report",
+      "ww/cli.py::cmd_verify",
+      "ww/cli.py::cmd_collect",
+      "ww/cli.py::cmd_lazyc2",
+      "ww/cli.py::cmd_ratkey",
+      "ww/cli.py::cmd_cbeacon",
+      "ww/cli.py::build_parser",
+      "ww/cli.py::main"
+     ]
+    },
+    {
+     "file_path": "ww/lazyc2_link.py",
+     "methods": [
+      "ww/lazyc2_link.py::encrypt",
+      "ww/lazyc2_link.py::decrypt",
+      "ww/lazyc2_link.py::load_key",
+      "ww/lazyc2_link.py::_is_sealed",
+      "ww/lazyc2_link.py::_load_payload_rat_key",
+      "ww/lazyc2_link.py::load_rat_key",
+      "ww/lazyc2_link.py::_local_ips",
+      "ww/lazyc2_link.py::LazyC2Link",
+      "ww/lazyc2_link.py::__init__",
+      "ww/lazyc2_link.py::_request",
+      "ww/lazyc2_link.py::poll",
+      "ww/lazyc2_link.py::report",
+      "ww/lazyc2_link.py::report_manifest"
+     ]
+    },
+    {
+     "file_path": "ww/runner.py",
+     "methods": [
+      "ww/runner.py::Scenario",
+      "ww/runner.py::_simple_yaml",
+      "ww/runner.py::_scalar",
+      "ww/runner.py::load_scenario",
+      "ww/runner.py::profile_label",
+      "ww/runner.py::load_key",
+      "ww/runner.py::run_profile",
+      "ww/runner.py::run_host_scenario",
+      "ww/runner.py::run_scenario",
+      "ww/runner.py::latest_run",
+      "ww/runner.py::manifests_in"
+     ]
+    }
+   ],
+   "component_id": "4",
    "can_expand": false,
    "components": [],
    "components_relations": [],
-   "layer": "testing",
-   "symbol_count": 21,
+   "layer": "utility",
+   "symbol_count": 41,
    "top_symbols": [
     {
-     "n": "LazyC2LinkTests",
-     "k": "class"
+     "n": "encrypt",
+     "k": "function"
     },
     {
-     "n": "test_envelope_roundtrip",
-     "k": "method"
+     "n": "decrypt",
+     "k": "function"
     },
     {
-     "n": "test_envelope_matches_lazyc2_wire_format",
-     "k": "method"
+     "n": "load_key",
+     "k": "function"
     }
    ],
-   "top_symbols_more": 18,
+   "top_symbols_more": 36,
    "hub": false
   },
   {
@@ -4512,7 +5171,7 @@
      ]
     }
    ],
-   "component_id": "4",
+   "component_id": "5",
    "can_expand": false,
    "components": [],
    "components_relations": [],
@@ -4533,139 +5192,6 @@
     }
    ],
    "top_symbols_more": 21,
-   "hub": false
-  },
-  {
-   "name": "ww: cli",
-   "description": "ww: cli groups 3 files (py) around encrypt, decrypt, load_key, _is_sealed, _load_payload_rat_key. ww CLI: build, pack, run, validate, report, keygen, verify.",
-   "key_entities": [
-    {
-     "qualified_name": "ww/lazyc2_link.py::encrypt",
-     "reference_file": "ww/lazyc2_link.py",
-     "reference_start_line": 25,
-     "reference_end_line": 32
-    },
-    {
-     "qualified_name": "ww/lazyc2_link.py::decrypt",
-     "reference_file": "ww/lazyc2_link.py",
-     "reference_start_line": 33,
-     "reference_end_line": 41
-    },
-    {
-     "qualified_name": "ww/lazyc2_link.py::load_key",
-     "reference_file": "ww/lazyc2_link.py",
-     "reference_start_line": 42,
-     "reference_end_line": 55
-    },
-    {
-     "qualified_name": "ww/lazyc2_link.py::_is_sealed",
-     "reference_file": "ww/lazyc2_link.py",
-     "reference_start_line": 56,
-     "reference_end_line": 59
-    },
-    {
-     "qualified_name": "ww/lazyc2_link.py::_load_payload_rat_key",
-     "reference_file": "ww/lazyc2_link.py",
-     "reference_start_line": 60,
-     "reference_end_line": 90
-    },
-    {
-     "qualified_name": "ww/lazyc2_link.py::load_rat_key",
-     "reference_file": "ww/lazyc2_link.py",
-     "reference_start_line": 91,
-     "reference_end_line": 114
-    },
-    {
-     "qualified_name": "ww/lazyc2_link.py::_local_ips",
-     "reference_file": "ww/lazyc2_link.py",
-     "reference_start_line": 115,
-     "reference_end_line": 127
-    },
-    {
-     "qualified_name": "ww/lazyc2_link.py::LazyC2Link",
-     "reference_file": "ww/lazyc2_link.py",
-     "reference_start_line": 128,
-     "reference_end_line": 128
-    }
-   ],
-   "source_cluster_ids": [],
-   "file_methods": [
-    {
-     "file_path": "ww/cli.py",
-     "methods": [
-      "ww/cli.py::_key",
-      "ww/cli.py::_ensure_key",
-      "ww/cli.py::cmd_build",
-      "ww/cli.py::cmd_pack",
-      "ww/cli.py::cmd_keygen",
-      "ww/cli.py::cmd_run",
-      "ww/cli.py::cmd_validate",
-      "ww/cli.py::cmd_report",
-      "ww/cli.py::cmd_verify",
-      "ww/cli.py::cmd_collect",
-      "ww/cli.py::cmd_lazyc2",
-      "ww/cli.py::cmd_ratkey",
-      "ww/cli.py::cmd_cbeacon",
-      "ww/cli.py::build_parser",
-      "ww/cli.py::main"
-     ]
-    },
-    {
-     "file_path": "ww/lazyc2_link.py",
-     "methods": [
-      "ww/lazyc2_link.py::encrypt",
-      "ww/lazyc2_link.py::decrypt",
-      "ww/lazyc2_link.py::load_key",
-      "ww/lazyc2_link.py::_is_sealed",
-      "ww/lazyc2_link.py::_load_payload_rat_key",
-      "ww/lazyc2_link.py::load_rat_key",
-      "ww/lazyc2_link.py::_local_ips",
-      "ww/lazyc2_link.py::LazyC2Link",
-      "ww/lazyc2_link.py::__init__",
-      "ww/lazyc2_link.py::_request",
-      "ww/lazyc2_link.py::poll",
-      "ww/lazyc2_link.py::report",
-      "ww/lazyc2_link.py::report_manifest"
-     ]
-    },
-    {
-     "file_path": "ww/runner.py",
-     "methods": [
-      "ww/runner.py::Scenario",
-      "ww/runner.py::_simple_yaml",
-      "ww/runner.py::_scalar",
-      "ww/runner.py::load_scenario",
-      "ww/runner.py::profile_label",
-      "ww/runner.py::load_key",
-      "ww/runner.py::run_profile",
-      "ww/runner.py::run_host_scenario",
-      "ww/runner.py::run_scenario",
-      "ww/runner.py::latest_run",
-      "ww/runner.py::manifests_in"
-     ]
-    }
-   ],
-   "component_id": "5",
-   "can_expand": false,
-   "components": [],
-   "components_relations": [],
-   "layer": "utility",
-   "symbol_count": 39,
-   "top_symbols": [
-    {
-     "n": "encrypt",
-     "k": "function"
-    },
-    {
-     "n": "decrypt",
-     "k": "function"
-    },
-    {
-     "n": "load_key",
-     "k": "function"
-    }
-   ],
-   "top_symbols_more": 35,
    "hub": false
   },
   {
@@ -4997,7 +5523,7 @@
     }
    ],
    "src_id": "1",
-   "dst_id": "4",
+   "dst_id": "5",
    "is_static": true,
    "all_edges": [
     {
@@ -5166,7 +5692,7 @@
     }
    ],
    "src_id": "3",
-   "dst_id": "5",
+   "dst_id": "4",
    "is_static": true,
    "all_edges": [
     {
@@ -5264,6 +5790,19 @@
    ]
   },
   {
+   "relation": "depends on",
+   "src_name": "ww: cli",
+   "dst_name": "ww: __init__",
+   "evidence": "1 imports, 0 calls across the boundary",
+   "import_count": 1,
+   "call_count": 0,
+   "key_edges": [],
+   "src_id": "4",
+   "dst_id": "3",
+   "is_static": true,
+   "all_edges": []
+  },
+  {
    "relation": "calls into",
    "src_name": "ww: hostctl",
    "dst_name": "ww: cli",
@@ -5306,7 +5845,7 @@
     }
    ],
    "src_id": "6",
-   "dst_id": "5",
+   "dst_id": "4",
    "is_static": true,
    "all_edges": [
     {

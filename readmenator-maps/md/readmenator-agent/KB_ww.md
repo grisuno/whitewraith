@@ -4,7 +4,7 @@
 - Doc: WhiteWraith: differential-detection research harness.
 - Layer: utility
 - Language: py
-- Imported by: `tests/test_lazyc2_link.py`, `tests/test_manifest.py`, `tests/test_tasking.py`
+- Imported by: `tests/bdd.py`, `tests/spec_check.py`, `tests/test_collector.py`, `tests/test_lazyc2_link.py`, `tests/test_manifest.py`, `tests/test_report.py`, `tests/test_tasking.py`
 
 ## ww/cli.py
 - Doc: ww CLI: build, pack, run, validate, report, keygen, verify.
@@ -121,6 +121,7 @@
   - `latest_run` (function, line 331) `def latest_run(scenario_id, artifacts_root)`
   - `manifests_in` (function, line 339) `def manifests_in(run_dir)`
 - Depends on: `ww/lazyc2_link.py`
+- Imported by: `tests/spec_check.py`
 
 ## ww/tasking.py
 - Doc: WWT1 tasking frame: LZSS (Okumura EI=11/EJ=4), AES-256-CFB, or both.

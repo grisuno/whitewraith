@@ -21,17 +21,17 @@ flowchart TB
         n_d_oracle["oracle<br/>1 files, 3 symbols<br/>Core / utility"]:::default
         n_d__root_["(root)<br/>3 files, 1 symbols<br/>Core / utility"]:::entry
         n_c5["ww: hostctl<br/>1 files, 13 symbols<br/>Core / utility"]:::default
-        n_c4["ww: cli<br/>3 files, 39 symbols<br/>Core / utility"]:::entry
+        n_c3["ww: cli<br/>3 files, 39 symbols<br/>Core / utility"]:::entry
         n_c2["ww: __init__<br/>1 files, 0 symbols<br/>Core / utility"]:::default
     end
     subgraph lane_1["Tier 2 - foundation"]
         direction LR
-        n_c3["core: ww_slot<br/>3 files, 31 symbols<br/>Core / utility"]:::default
+        n_c4["core: ww_slot<br/>3 files, 31 symbols<br/>Core / utility"]:::default
         n_c1["core: ww_launch<br/>7 files, 100 symbols<br/>Core / utility"]:::default
     end
     n_c0 -->|"1"| n_c1
-    n_c0 -->|"1"| n_c3
-    n_c0 ~~~ n_c3
+    n_c0 -->|"1"| n_c4
+    n_c0 ~~~ n_c4
 ```
 
 ---

@@ -70,7 +70,24 @@ $(BIN)/cvm-validate: $(CVM2)/cvm_val_main.c
 	$(CC) -O2 -std=c99 -I$(CVM2) -o $@ $(CVM2)/cvm_val_main.c $(CVM2)/cvm_view.c \
 	    $(CVM2)/cvm_ops.c
 
+test: test-spec test-unit test-bdd test-integration test-mutation
+
+test-spec:
+	python3 tests/spec_check.py
+
+test-unit:
+	python3 -m pytest tests/ -q
+
+test-bdd:
+	python3 tests/bdd.py
+
+test-integration: $(BIN)/ww_launch
+	python3 tests/t_ww.py
+
+test-mutation: $(BIN)/ww_launch
+	python3 tests/mutation.py
+
 clean:
 	rm -rf $(BIN)
 
-.PHONY: all tools clean
+.PHONY: all tools clean test test-spec test-unit test-bdd test-integration test-mutation

@@ -1,21 +1,21 @@
 # orphans
 
-*Community 6 | 23 files | cohesion 0.00*
+*Community 6 | 24 files | cohesion 0.00*
 
 ## Definition
 
-This community groups 23 file(s) rooted at `tests` with dominant language py (cohesion 0.00). Central symbols: `CBeaconTests`, `CanaryTests`, `CollectResult`, `Harness`, `NativeBeaconTests`, `Report`, `RulePackTests`, `RuleResult`. Core file: `ww/validate.py` (19 symbols). Documented purpose: Autor: Gris Iscomeback Correo electrónico: grisiscomeback[at]gmail[dot]com Fecha de creación: xx/xx/xxxx Licencia: GPL v3  Descripción:.
+This community groups 24 file(s) rooted at `tests` with dominant language py (cohesion 0.00). Central symbols: `CBeaconTests`, `CanaryTests`, `CollectResult`, `Harness`, `NativeBeaconTests`, `Report`, `RulePackTests`, `RuleResult`. Core file: `ww/validate.py` (19 symbols). Documented purpose: Autor: Gris Iscomeback Correo electrónico: grisiscomeback[at]gmail[dot]com Fecha de creación: xx/xx/xxxx Licencia: GPL v3  Descripción:.
 
 ## Files
 
-### `tests` (6 files)
+### `tests` (7 files)
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
+| `tests/mutation.py` | py | testing | 3 | yes |
 | `tests/run_all.sh` | sh | testing | 0 | no |
 | `tests/t_ww.py` | py | testing | 18 | yes |
 | `tests/test_c_beacon.py` | py | testing | 6 | no |
-| `tests/test_canary.py` | py | testing | 5 | no |
 
 ### `ww` (5 files)
 
@@ -83,7 +83,7 @@ This community groups 23 file(s) rooted at `tests` with dominant language py (co
 |------|----------|-------|---------|-----|
 | `tools/ww_morph.c` | c | utility | 2 | no |
 
-*... and 3 more files in this community.*
+*... and 4 more files in this community.*
 
 
 ## Key Symbols
@@ -105,6 +105,9 @@ This community groups 23 file(s) rooted at `tests` with dominant language py (co
 - `main` (function, `scenarios/S09_frosty_bridge/component.py:41`) `def main(role, name, guid)`
 - `note` (function, `scenarios/S09_frosty_bridge/component.py:48`) `def note(kind, payload)`
 - `main` (function, `scenarios/_template/payload.c:4`) `int main(void)`
+- `clear_pycache` (function, `tests/mutation.py:70`) `def clear_pycache()`
+- `run` (function, `tests/mutation.py:78`) `def run(cmd)`
+- `main` (function, `tests/mutation.py:84`) `def main()`
 - `write_exe` (function, `tests/t_ww.py:75`) `def write_exe(path, text)`
 - `build_fixtures` (function, `tests/t_ww.py:80`) `def build_fixtures(work)`
 - `Harness` (class, `tests/t_ww.py:117`) `class Harness`
@@ -115,9 +118,6 @@ This community groups 23 file(s) rooted at `tests` with dominant language py (co
 - `t1_gate_lost` (method, `tests/t_ww.py:176`) `def t1_gate_lost(self)`
 - `t2_regions` (method, `tests/t_ww.py:185`) `def t2_regions(self)`
 - `t3_json_escape` (method, `tests/t_ww.py:190`) `def t3_json_escape(self)`
-- `t4_et_exec_reflect` (method, `tests/t_ww.py:203`) `def t4_et_exec_reflect(self)`
-- `t5_rw_to_rx` (method, `tests/t_ww.py:214`) `def t5_rw_to_rx(self)`
-- `t6_canary_scan` (method, `tests/t_ww.py:223`) `def t6_canary_scan(self)`
 
 ## Internal vs External Edges
 
@@ -129,13 +129,14 @@ This community groups 23 file(s) rooted at `tests` with dominant language py (co
 - [INFERRED] shares_context community 0 <-> 6 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (core: ww_beacon) and community 6 (orphans).
 - [INFERRED] shares_context community 1 <-> 6 (strength 0.5): Inferred shared context (layer utility) with no import path between community 1 (core: ww_launch) and community 6 (orphans).
 - [INFERRED] shares_context community 2 <-> 6 (strength 0.5): Inferred shared context (language py) with no import path between community 2 (ww: __init__) and community 6 (orphans).
-- [INFERRED] shares_context community 3 <-> 6 (strength 0.5): Inferred shared context (layer utility) with no import path between community 3 (core: ww_slot) and community 6 (orphans).
-- [INFERRED] shares_context community 4 <-> 6 (strength 0.5): Inferred shared context (language py and layer utility) with no import path between community 4 (ww: cli) and community 6 (orphans).
-- [INFERRED] shares_context community 5 <-> 6 (strength 0.5): Inferred shared context (language py and layer utility) with no import path between community 5 (ww: hostctl) and community 6 (orphans).
+- [INFERRED] shares_context community 3 <-> 6 (strength 0.5): Inferred shared context (language py and layer utility) with no import path between community 3 (ww: cli) and community 6 (orphans).
+- [INFERRED] shares_context community 4 <-> 6 (strength 0.5): Inferred shared context (layer utility) with no import path between community 4 (core: ww_slot) and community 6 (orphans).
+- [INFERRED] shares_context community 5 <-> 6 (strength 0.5): Inferred shared context (language py) with no import path between community 5 (ww: hostctl) and community 6 (orphans).
 
 ## Risks
 
 - [taint high] `scenarios/S09_frosty_bridge/driver.py` -> `scenarios/S09_frosty_bridge/driver.py` via `subprocess` (0 hops)
+- [taint high] `tests/mutation.py` -> `tests/mutation.py` via `subprocess` (0 hops)
 - [taint high] `tests/t_ww.py` -> `tests/t_ww.py` via `subprocess` (0 hops)
 - [taint high] `tests/test_c_beacon.py` -> `tests/test_c_beacon.py` via `subprocess` (0 hops)
 - [taint high] `tests/test_native_beacon.py` -> `tests/test_native_beacon.py` via `subprocess` (0 hops)
@@ -168,6 +169,7 @@ This community groups 23 file(s) rooted at `tests` with dominant language py (co
 - `scenarios/S09_frosty_bridge/driver.py`
 - `scenarios/_template/payload.c`
 - `scripts/release.sh`
+- `tests/mutation.py`
 - `tests/run_all.sh`
 - `tests/t_ww.py`
 - `tests/test_c_beacon.py`
@@ -176,5 +178,4 @@ This community groups 23 file(s) rooted at `tests` with dominant language py (co
 - `tests/test_rules.py`
 - `tools/ww_morph.c`
 - `ww/collector.py`
-- `ww/manifest.py`
-- *... and 3 more*
+- *... and 4 more*

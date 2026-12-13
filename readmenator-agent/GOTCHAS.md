@@ -5,13 +5,13 @@
 These files have the most connections. Changes here have high blast radius.
 
 - `core/ww_beacon.c` (score: 14.60)
+- `ww/__init__.py` (score: 14.00, imported by 7 files)
 - `core/ww_launch.c` (score: 10.60)
 - `core/ww_crypto.h` (score: 9.10, imported by 4 files)
 - `core/ww_io.h` (score: 8.50, imported by 4 files)
 - `core/ww_loader.h` (score: 6.90, imported by 3 files)
 - `core/ww_slot.h` (score: 6.90, imported by 3 files)
 - `core/ww_lzss.h` (score: 6.40, imported by 3 files)
-- `ww/__init__.py` (score: 6.00, imported by 3 files)
 - `core/ww_crypto.c` (score: 5.40)
 - `ww/lazyc2_link.py` (score: 5.30, imported by 2 files)
 
@@ -19,16 +19,16 @@ These files have the most connections. Changes here have high blast radius.
 
 Editing these files can break the listed number of dependents. Run their tests after any change.
 
+- `ww/__init__.py` -- 7 direct, 7 total dependents
 - `core/ww_crypto.h` -- 4 direct, 4 total dependents
 - `core/ww_io.h` -- 4 direct, 4 total dependents
 - `core/ww_loader.h` -- 3 direct, 3 total dependents
 - `core/ww_lzss.h` -- 3 direct, 3 total dependents
 - `core/ww_slot.h` -- 3 direct, 3 total dependents
-- `ww/__init__.py` -- 3 direct, 3 total dependents
+- `ww/lazyc2_link.py` -- 2 direct, 3 total dependents
 - `core/ww_http.h` -- 2 direct, 2 total dependents
 - `core/ww_pipeline.h` -- 2 direct, 2 total dependents
 - `core/ww_tasking.h` -- 2 direct, 2 total dependents
-- `ww/lazyc2_link.py` -- 2 direct, 2 total dependents
 
 ## Hotspots (complexity + centrality)
 

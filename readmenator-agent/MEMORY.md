@@ -2,17 +2,17 @@
 
 > Cross-session context for agents. Sections 1-6 are regenerated from the source tree with zero LLM tokens: declared rules are quoted verbatim with `file:line`, measured baselines come from the scan. Section 7 is written by agents and humans and is preserved across rebuilds.
 
-Generated from 52 files at commit `99bf1c5bd89f`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
+Generated from 57 files at commit `61ea3676d636`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
 
 ## 1. Purpose and domain
 
 - What it is: WhiteWraith is an open research harness for the *compile-on-victim* class of (`README.md:5`)
-- Domain vocabulary (term, files): `load` (14), `key` (11), `run` (11), `source` (11), `gnu` (10), `report` (8), `all` (8), `read` (8), `tasking` (6), `payload` (6), `compile` (6), `decode` (6), `file` (6), `pack` (6), `write` (6)
+- Domain vocabulary (term, files): `run` (14), `load` (14), `source` (12), `key` (11), `gnu` (10), `report` (9), `all` (8), `read` (8), `payload` (7), `pack` (7), `file` (7), `canary` (6), `tasking` (6), `compile` (6), `decode` (6)
 - Subsystem `core: ww_beacon`: 10 files, core `core/ww_beacon.c`
 - Subsystem `core: ww_launch`: 7 files, core `core/ww_launch.c`: ww_execveat: if defined(__GLIBC__) && (__GLIBC__ < 2 || (__GLIBC__ == 2 && __GLIBC_MINOR__ < 34))
-- Subsystem `ww: __init__`: 4 files, core `ww/__init__.py`: WhiteWraith: differential-detection research harness.
+- Subsystem `ww: __init__`: 7 files, core `ww/__init__.py`: WhiteWraith: differential-detection research harness.
+- Subsystem `ww: cli`: 4 files, core `ww/cli.py`: ww CLI: build, pack, run, validate, report, keygen, verify.
 - Subsystem `core: ww_slot`: 3 files, core `core/ww_slot.c`
-- Subsystem `ww: cli`: 3 files, core `ww/cli.py`: ww CLI: build, pack, run, validate, report, keygen, verify.
 - Subsystem `ww: hostctl`: 2 files, core `ww/hostctl.py`: Resident CVM host client.
 - Business rules that the code cannot show live in section 7: record them there.
 
@@ -22,6 +22,12 @@ Detected commands:
 - `python -m pytest -q` (tests/ layout)
 - `make all` (Makefile)
 - `make tools` (Makefile)
+- `make test` (Makefile)
+- `make test-spec` (Makefile)
+- `make test-unit` (Makefile)
+- `make test-bdd` (Makefile)
+- `make test-integration` (Makefile)
+- `make test-mutation` (Makefile)
 - `make clean` (Makefile)
 - `CI workflow ci.yml` (.github/workflows/ci.yml)
 - `CI workflow github-actions-demo.yml` (workflows/github-actions-demo.yml)
@@ -57,11 +63,11 @@ Declared:
 - events use `t_mono_ns`: launcher events are CLOCK_MONOTONIC, strace-derived (`CLAUDE.md:45`)
 
 Measured baseline:
-- py: 24 files, 184 symbols; docstrings on 9% of symbols; functions snake_case (98%); types PascalCase (100%); median file 109 lines, max 412.
+- py: 29 files, 217 symbols; docstrings on 7% of symbols; functions snake_case (98%); types PascalCase (100%); median file 99 lines, max 412.
 - c: 16 files, 172 symbols; docstrings on 1% of symbols; functions snake_case (100%); types PascalCase (0%); median file 188 lines, max 1092.
 - h: 8 files, 51 symbols; docstrings on 0% of symbols; functions snake_case (100%); types PascalCase (0%); median file 22 lines, max 27.
 - sh: 4 files, 1 symbols; docstrings on 100% of symbols; functions snake_case (100%); median file 31 lines, max 44.
-- Tests: 10 files under tests; follow the existing naming (e.g. `test_c_beacon.py`).
+- Tests: 15 files under tests; follow the existing naming (e.g. `test_c_beacon.py`).
 
 ## 5. Minimum deliverables
 
@@ -78,7 +84,7 @@ Measured baseline:
 
 ## 6. Risks to respect
 
-- God nodes (changes ripple widely): `core/ww_beacon.c`, `core/ww_launch.c`, `core/ww_crypto.h`, `core/ww_io.h`, `core/ww_loader.h`
+- God nodes (changes ripple widely): `core/ww_beacon.c`, `ww/__init__.py`, `core/ww_launch.c`, `core/ww_crypto.h`, `core/ww_io.h`
 - Hotspots (complex and central): `core/ww_launch.c`, `core/ww_beacon.c`, `ww/lazyc2_link.py`, `ww/runner.py`, `core/ww_loader.c`
 - Full blast radius: `readmenator-agent/GOTCHAS.md`; findings: `readmenator-agent/SECURITY.md`.
 

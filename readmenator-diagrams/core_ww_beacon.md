@@ -1,6 +1,6 @@
 # core: ww_beacon
 
-core: ww_beacon groups 10 files (c, h) around WW_IO_H, ww_memfd_new, ww_write_all, ww_read_fd_all, ww_read_file.
+core: ww_beacon groups 10 files (c, h) around WW_CRYPTO_H, ww_hex_decode, ww_b64_encode, ww_b64_decode, ww_xor_apply.
 
 ```mermaid
 graph LR
@@ -11,7 +11,7 @@ graph LR
 
 ## core (1.1)
 
-core groups 9 files (c, h) around WW_IO_H, ww_memfd_new, ww_write_all, ww_read_fd_all, ww_read_file.
+core groups 9 files (c, h) around WW_CRYPTO_H, ww_hex_decode, ww_b64_encode, ww_b64_decode, ww_xor_apply.
 
 ## tools (1.2)
 

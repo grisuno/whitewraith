@@ -38,12 +38,9 @@ This community groups 2 file(s) rooted at `tests` with dominant language py (coh
 
 ## Connections
 
-- [INFERRED] shares_context community 0 <-> 5 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (core: ww_beacon) and community 5 (ww: hostctl).
-- [INFERRED] shares_context community 1 <-> 5 (strength 0.5): Inferred shared context (layer utility) with no import path between community 1 (core: ww_launch) and community 5 (ww: hostctl).
-- [INFERRED] shares_context community 2 <-> 5 (strength 0.5): Inferred shared context (language py) with no import path between community 2 (ww: __init__) and community 5 (ww: hostctl).
-- [INFERRED] shares_context community 3 <-> 5 (strength 0.5): Inferred shared context (layer utility) with no import path between community 3 (core: ww_slot) and community 5 (ww: hostctl).
-- [INFERRED] shares_context community 4 <-> 5 (strength 0.5): Inferred shared context (language py and layer utility) with no import path between community 4 (ww: cli) and community 5 (ww: hostctl).
-- [INFERRED] shares_context community 5 <-> 6 (strength 0.5): Inferred shared context (language py and layer utility) with no import path between community 5 (ww: hostctl) and community 6 (orphans).
+- [INFERRED] shares_context community 2 <-> 5 (strength 0.5): Inferred shared context (language py and layer testing) with no import path between community 2 (ww: __init__) and community 5 (ww: hostctl).
+- [INFERRED] shares_context community 3 <-> 5 (strength 0.5): Inferred shared context (language py) with no import path between community 3 (ww: cli) and community 5 (ww: hostctl).
+- [INFERRED] shares_context community 5 <-> 6 (strength 0.5): Inferred shared context (language py) with no import path between community 5 (ww: hostctl) and community 6 (orphans).
 
 ## Risks
 

@@ -15,11 +15,13 @@
 {"confidence": "INFERRED", "description": "concept all appears in run_all.sh", "relation": "documents", "source": "concept:all", "target": "file:tests/run_all.sh", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept all appears in test_tasking.py", "relation": "documents", "source": "concept:all", "target": "file:tests/test_tasking.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "beacon depends_on all", "relation": "depends_on", "source": "concept:beacon", "target": "concept:all", "weight": 0.6}
+{"confidence": "INFERRED", "description": "beacon depends_on file", "relation": "depends_on", "source": "concept:beacon", "target": "concept:file", "weight": 0.6}
 {"confidence": "INFERRED", "description": "beacon depends_on load", "relation": "depends_on", "source": "concept:beacon", "target": "concept:load", "weight": 0.6}
 {"confidence": "INFERRED", "description": "concept beacon appears in ww_beacon.c", "relation": "documents", "source": "concept:beacon", "target": "file:core/ww_beacon.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept beacon appears in test_c_beacon.py", "relation": "documents", "source": "concept:beacon", "target": "file:tests/test_c_beacon.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept beacon appears in test_native_beacon.py", "relation": "documents", "source": "concept:beacon", "target": "file:tests/test_native_beacon.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept beacon appears in lazyc2_link.py", "relation": "documents", "source": "concept:beacon", "target": "file:ww/lazyc2_link.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "bof depends_on all", "relation": "depends_on", "source": "concept:bof", "target": "concept:all", "weight": 0.6}
 {"confidence": "INFERRED", "description": "bof depends_on file", "relation": "depends_on", "source": "concept:bof", "target": "concept:file", "weight": 0.6}
 {"confidence": "INFERRED", "description": "bof depends_on load", "relation": "depends_on", "source": "concept:bof", "target": "concept:load", "weight": 0.6}
 {"confidence": "INFERRED", "description": "bof depends_on release", "relation": "depends_on", "source": "concept:bof", "target": "concept:release", "weight": 0.6}
@@ -39,6 +41,7 @@
 {"confidence": "INFERRED", "description": "concept call appears in hostctl.py", "relation": "documents", "source": "concept:call", "target": "file:ww/hostctl.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept canary appears in ww_launch.c", "relation": "documents", "source": "concept:canary", "target": "file:core/ww_launch.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept canary appears in canary.py", "relation": "documents", "source": "concept:canary", "target": "file:oracle/canary.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept canary appears in bdd.py", "relation": "documents", "source": "concept:canary", "target": "file:tests/bdd.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept canary appears in t_ww.py", "relation": "documents", "source": "concept:canary", "target": "file:tests/t_ww.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept canary appears in test_canary.py", "relation": "documents", "source": "concept:canary", "target": "file:tests/test_canary.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept canary appears in validate.py", "relation": "documents", "source": "concept:canary", "target": "file:ww/validate.py", "weight": 0.45}
@@ -86,7 +89,12 @@
 {"confidence": "INFERRED", "description": "concept file appears in ww_launch.c", "relation": "documents", "source": "concept:file", "target": "file:core/ww_launch.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept file appears in ww_loader.c", "relation": "documents", "source": "concept:file", "target": "file:core/ww_loader.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept file appears in ww_loader.h", "relation": "documents", "source": "concept:file", "target": "file:core/ww_loader.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept file appears in mutation.py", "relation": "documents", "source": "concept:file", "target": "file:tests/mutation.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept file appears in manifest.py", "relation": "documents", "source": "concept:file", "target": "file:ww/manifest.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept find appears in ww_launch.c", "relation": "documents", "source": "concept:find", "target": "file:core/ww_launch.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept find appears in ww_slot.c", "relation": "documents", "source": "concept:find", "target": "file:core/ww_slot.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept find appears in ww_slot.h", "relation": "documents", "source": "concept:find", "target": "file:core/ww_slot.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept find appears in bdd.py", "relation": "documents", "source": "concept:find", "target": "file:tests/bdd.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept free appears in ww_pipeline.c", "relation": "documents", "source": "concept:free", "target": "file:core/ww_pipeline.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept free appears in ww_pipeline.h", "relation": "documents", "source": "concept:free", "target": "file:core/ww_pipeline.h", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept free appears in ww_slot.c", "relation": "documents", "source": "concept:free", "target": "file:core/ww_slot.c", "weight": 0.45}
@@ -100,15 +108,14 @@
 {"confidence": "INFERRED", "description": "gnu depends_on encrypt", "relation": "depends_on", "source": "concept:gnu", "target": "concept:encrypt", "weight": 0.6}
 {"confidence": "INFERRED", "description": "gnu depends_on envelope", "relation": "depends_on", "source": "concept:gnu", "target": "concept:envelope", "weight": 0.6}
 {"confidence": "INFERRED", "description": "gnu depends_on file", "relation": "depends_on", "source": "concept:gnu", "target": "concept:file", "weight": 0.6}
+{"confidence": "INFERRED", "description": "gnu depends_on find", "relation": "depends_on", "source": "concept:gnu", "target": "concept:find", "weight": 0.6}
 {"confidence": "INFERRED", "description": "gnu depends_on hex", "relation": "depends_on", "source": "concept:gnu", "target": "concept:hex", "weight": 0.6}
 {"confidence": "INFERRED", "description": "gnu depends_on hmac", "relation": "depends_on", "source": "concept:gnu", "target": "concept:hmac", "weight": 0.6}
 {"confidence": "INFERRED", "description": "gnu depends_on json", "relation": "depends_on", "source": "concept:gnu", "target": "concept:json", "weight": 0.6}
 {"confidence": "INFERRED", "description": "gnu depends_on key", "relation": "depends_on", "source": "concept:gnu", "target": "concept:key", "weight": 0.6}
-{"confidence": "INFERRED", "description": "gnu depends_on list", "relation": "depends_on", "source": "concept:gnu", "target": "concept:list", "weight": 0.6}
 {"confidence": "INFERRED", "description": "gnu depends_on load", "relation": "depends_on", "source": "concept:gnu", "target": "concept:load", "weight": 0.6}
 {"confidence": "INFERRED", "description": "gnu depends_on max", "relation": "depends_on", "source": "concept:gnu", "target": "concept:max", "weight": 0.6}
 {"confidence": "INFERRED", "description": "gnu depends_on memfd", "relation": "depends_on", "source": "concept:gnu", "target": "concept:memfd", "weight": 0.6}
-{"confidence": "INFERRED", "description": "gnu depends_on new", "relation": "depends_on", "source": "concept:gnu", "target": "concept:new", "weight": 0.6}
 {"confidence": "INFERRED", "description": "gnu depends_on rat", "relation": "depends_on", "source": "concept:gnu", "target": "concept:rat", "weight": 0.6}
 {"confidence": "INFERRED", "description": "gnu depends_on read", "relation": "depends_on", "source": "concept:gnu", "target": "concept:read", "weight": 0.6}
 {"confidence": "INFERRED", "description": "gnu depends_on release", "relation": "depends_on", "source": "concept:gnu", "target": "concept:release", "weight": 0.6}
@@ -167,10 +174,6 @@
 {"confidence": "INFERRED", "description": "concept lazyc2 appears in test_native_beacon.py", "relation": "documents", "source": "concept:lazyc2", "target": "file:tests/test_native_beacon.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept lazyc2 appears in cli.py", "relation": "documents", "source": "concept:lazyc2", "target": "file:ww/cli.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept lazyc2 appears in lazyc2_link.py", "relation": "documents", "source": "concept:lazyc2", "target": "file:ww/lazyc2_link.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept list appears in ww_slot.c", "relation": "documents", "source": "concept:list", "target": "file:core/ww_slot.c", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept list appears in ww_slot.h", "relation": "documents", "source": "concept:list", "target": "file:core/ww_slot.h", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept list appears in hostctl.py", "relation": "documents", "source": "concept:list", "target": "file:ww/hostctl.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept list appears in manifest.py", "relation": "documents", "source": "concept:list", "target": "file:ww/manifest.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "load depends_on all", "relation": "depends_on", "source": "concept:load", "target": "concept:all", "weight": 0.6}
 {"confidence": "INFERRED", "description": "load depends_on bof", "relation": "depends_on", "source": "concept:load", "target": "concept:bof", "weight": 0.6}
 {"confidence": "INFERRED", "description": "load depends_on call", "relation": "depends_on", "source": "concept:load", "target": "concept:call", "weight": 0.6}
@@ -180,10 +183,10 @@
 {"confidence": "INFERRED", "description": "load depends_on encrypt", "relation": "depends_on", "source": "concept:load", "target": "concept:encrypt", "weight": 0.6}
 {"confidence": "INFERRED", "description": "load depends_on envelope", "relation": "depends_on", "source": "concept:load", "target": "concept:envelope", "weight": 0.6}
 {"confidence": "INFERRED", "description": "load depends_on file", "relation": "depends_on", "source": "concept:load", "target": "concept:file", "weight": 0.6}
+{"confidence": "INFERRED", "description": "load depends_on find", "relation": "depends_on", "source": "concept:load", "target": "concept:find", "weight": 0.6}
 {"confidence": "INFERRED", "description": "load depends_on hmac", "relation": "depends_on", "source": "concept:load", "target": "concept:hmac", "weight": 0.6}
 {"confidence": "INFERRED", "description": "load depends_on json", "relation": "depends_on", "source": "concept:load", "target": "concept:json", "weight": 0.6}
 {"confidence": "INFERRED", "description": "load depends_on key", "relation": "depends_on", "source": "concept:load", "target": "concept:key", "weight": 0.6}
-{"confidence": "INFERRED", "description": "load depends_on list", "relation": "depends_on", "source": "concept:load", "target": "concept:list", "weight": 0.6}
 {"confidence": "INFERRED", "description": "load depends_on max", "relation": "depends_on", "source": "concept:load", "target": "concept:max", "weight": 0.6}
 {"confidence": "INFERRED", "description": "load depends_on rat", "relation": "depends_on", "source": "concept:load", "target": "concept:rat", "weight": 0.6}
 {"confidence": "INFERRED", "description": "load depends_on release", "relation": "depends_on", "source": "concept:load", "target": "concept:release", "weight": 0.6}
@@ -236,17 +239,15 @@
 {"confidence": "INFERRED", "description": "concept module appears in test_c_beacon.py", "relation": "documents", "source": "concept:module", "target": "file:tests/test_c_beacon.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept module appears in test_host.py", "relation": "documents", "source": "concept:module", "target": "file:tests/test_host.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept module appears in hostctl.py", "relation": "documents", "source": "concept:module", "target": "file:ww/hostctl.py", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept new appears in ww_io.c", "relation": "documents", "source": "concept:new", "target": "file:core/ww_io.c", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept new appears in ww_io.h", "relation": "documents", "source": "concept:new", "target": "file:core/ww_io.h", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept new appears in ww_launch.c", "relation": "documents", "source": "concept:new", "target": "file:core/ww_launch.c", "weight": 0.45}
-{"confidence": "INFERRED", "description": "concept new appears in canary.py", "relation": "documents", "source": "concept:new", "target": "file:oracle/canary.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept one appears in deploy.sh", "relation": "documents", "source": "concept:one", "target": "file:deploy.sh", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept one appears in canary.py", "relation": "documents", "source": "concept:one", "target": "file:oracle/canary.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept one appears in component.py", "relation": "documents", "source": "concept:one", "target": "file:scenarios/S09_frosty_bridge/component.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept one appears in mutation.py", "relation": "documents", "source": "concept:one", "target": "file:tests/mutation.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept one appears in hostctl.py", "relation": "documents", "source": "concept:one", "target": "file:ww/hostctl.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept one appears in lazyc2_link.py", "relation": "documents", "source": "concept:one", "target": "file:ww/lazyc2_link.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept pack appears in ww_tasking.c", "relation": "documents", "source": "concept:pack", "target": "file:core/ww_tasking.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept pack appears in ww_tasking.h", "relation": "documents", "source": "concept:pack", "target": "file:core/ww_tasking.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept pack appears in bdd.py", "relation": "documents", "source": "concept:pack", "target": "file:tests/bdd.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept pack appears in test_rules.py", "relation": "documents", "source": "concept:pack", "target": "file:tests/test_rules.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept pack appears in cli.py", "relation": "documents", "source": "concept:pack", "target": "file:ww/cli.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept pack appears in tasking.py", "relation": "documents", "source": "concept:pack", "target": "file:ww/tasking.py", "weight": 0.45}
@@ -255,6 +256,7 @@
 {"confidence": "INFERRED", "description": "concept payload appears in payload.c", "relation": "documents", "source": "concept:payload", "target": "file:scenarios/S02_encrypted_tasking/payload.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept payload appears in component.py", "relation": "documents", "source": "concept:payload", "target": "file:scenarios/S09_frosty_bridge/component.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept payload appears in payload.c", "relation": "documents", "source": "concept:payload", "target": "file:scenarios/_template/payload.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept payload appears in bdd.py", "relation": "documents", "source": "concept:payload", "target": "file:tests/bdd.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept payload appears in test_native_beacon.py", "relation": "documents", "source": "concept:payload", "target": "file:tests/test_native_beacon.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept payload appears in lazyc2_link.py", "relation": "documents", "source": "concept:payload", "target": "file:ww/lazyc2_link.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept profile appears in ww_launch.c", "relation": "documents", "source": "concept:profile", "target": "file:core/ww_launch.c", "weight": 0.45}
@@ -286,6 +288,7 @@
 {"confidence": "INFERRED", "description": "concept report appears in component.py", "relation": "documents", "source": "concept:report", "target": "file:scenarios/S09_frosty_bridge/component.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept report appears in t_ww.py", "relation": "documents", "source": "concept:report", "target": "file:tests/t_ww.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept report appears in test_lazyc2_link.py", "relation": "documents", "source": "concept:report", "target": "file:tests/test_lazyc2_link.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept report appears in test_report.py", "relation": "documents", "source": "concept:report", "target": "file:tests/test_report.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept report appears in cli.py", "relation": "documents", "source": "concept:report", "target": "file:ww/cli.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept report appears in lazyc2_link.py", "relation": "documents", "source": "concept:report", "target": "file:ww/lazyc2_link.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept report appears in report.py", "relation": "documents", "source": "concept:report", "target": "file:ww/report.py", "weight": 0.45}
@@ -304,9 +307,12 @@
 {"confidence": "INFERRED", "description": "concept run appears in ww_pipeline.c", "relation": "documents", "source": "concept:run", "target": "file:core/ww_pipeline.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept run appears in deploy.sh", "relation": "documents", "source": "concept:run", "target": "file:deploy.sh", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept run appears in ww_cvm_scan.py", "relation": "documents", "source": "concept:run", "target": "file:rules/volatility/ww_cvm_scan.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept run appears in bdd.py", "relation": "documents", "source": "concept:run", "target": "file:tests/bdd.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept run appears in mutation.py", "relation": "documents", "source": "concept:run", "target": "file:tests/mutation.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept run appears in run_all.sh", "relation": "documents", "source": "concept:run", "target": "file:tests/run_all.sh", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept run appears in t_ww.py", "relation": "documents", "source": "concept:run", "target": "file:tests/t_ww.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept run appears in test_c_beacon.py", "relation": "documents", "source": "concept:run", "target": "file:tests/test_c_beacon.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept run appears in test_collector.py", "relation": "documents", "source": "concept:run", "target": "file:tests/test_collector.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept run appears in cli.py", "relation": "documents", "source": "concept:run", "target": "file:ww/cli.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept run appears in collector.py", "relation": "documents", "source": "concept:run", "target": "file:ww/collector.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept run appears in runner.py", "relation": "documents", "source": "concept:run", "target": "file:ww/runner.py", "weight": 0.45}
@@ -332,15 +338,14 @@
 {"confidence": "INFERRED", "description": "source depends_on encrypt", "relation": "depends_on", "source": "concept:source", "target": "concept:encrypt", "weight": 0.6}
 {"confidence": "INFERRED", "description": "source depends_on envelope", "relation": "depends_on", "source": "concept:source", "target": "concept:envelope", "weight": 0.6}
 {"confidence": "INFERRED", "description": "source depends_on file", "relation": "depends_on", "source": "concept:source", "target": "concept:file", "weight": 0.6}
+{"confidence": "INFERRED", "description": "source depends_on find", "relation": "depends_on", "source": "concept:source", "target": "concept:find", "weight": 0.6}
 {"confidence": "INFERRED", "description": "source depends_on hex", "relation": "depends_on", "source": "concept:source", "target": "concept:hex", "weight": 0.6}
 {"confidence": "INFERRED", "description": "source depends_on hmac", "relation": "depends_on", "source": "concept:source", "target": "concept:hmac", "weight": 0.6}
 {"confidence": "INFERRED", "description": "source depends_on json", "relation": "depends_on", "source": "concept:source", "target": "concept:json", "weight": 0.6}
 {"confidence": "INFERRED", "description": "source depends_on key", "relation": "depends_on", "source": "concept:source", "target": "concept:key", "weight": 0.6}
-{"confidence": "INFERRED", "description": "source depends_on list", "relation": "depends_on", "source": "concept:source", "target": "concept:list", "weight": 0.6}
 {"confidence": "INFERRED", "description": "source depends_on load", "relation": "depends_on", "source": "concept:source", "target": "concept:load", "weight": 0.6}
 {"confidence": "INFERRED", "description": "source depends_on max", "relation": "depends_on", "source": "concept:source", "target": "concept:max", "weight": 0.6}
 {"confidence": "INFERRED", "description": "source depends_on memfd", "relation": "depends_on", "source": "concept:source", "target": "concept:memfd", "weight": 0.6}
-{"confidence": "INFERRED", "description": "source depends_on new", "relation": "depends_on", "source": "concept:source", "target": "concept:new", "weight": 0.6}
 {"confidence": "INFERRED", "description": "source depends_on rat", "relation": "depends_on", "source": "concept:source", "target": "concept:rat", "weight": 0.6}
 {"confidence": "INFERRED", "description": "source depends_on read", "relation": "depends_on", "source": "concept:source", "target": "concept:read", "weight": 0.6}
 {"confidence": "INFERRED", "description": "source depends_on release", "relation": "depends_on", "source": "concept:source", "target": "concept:release", "weight": 0.6}
@@ -355,6 +360,7 @@
 {"confidence": "INFERRED", "description": "concept source appears in ww_loader.c", "relation": "documents", "source": "concept:source", "target": "file:core/ww_loader.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept source appears in ww_pipeline.c", "relation": "documents", "source": "concept:source", "target": "file:core/ww_pipeline.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept source appears in ww_slot.c", "relation": "documents", "source": "concept:source", "target": "file:core/ww_slot.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept source appears in mutation.py", "relation": "documents", "source": "concept:source", "target": "file:tests/mutation.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept source appears in ww_mock_c2.c", "relation": "documents", "source": "concept:source", "target": "file:tools/ww_mock_c2.c", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept source appears in hostctl.py", "relation": "documents", "source": "concept:source", "target": "file:ww/hostctl.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept tasking appears in ww_tasking.c", "relation": "documents", "source": "concept:tasking", "target": "file:core/ww_tasking.c", "weight": 0.45}
@@ -363,6 +369,10 @@
 {"confidence": "INFERRED", "description": "concept tasking appears in test_tasking.py", "relation": "documents", "source": "concept:tasking", "target": "file:tests/test_tasking.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept tasking appears in runner.py", "relation": "documents", "source": "concept:tasking", "target": "file:ww/runner.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept tasking appears in tasking.py", "relation": "documents", "source": "concept:tasking", "target": "file:ww/tasking.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept unpack appears in ww_tasking.c", "relation": "documents", "source": "concept:unpack", "target": "file:core/ww_tasking.c", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept unpack appears in ww_tasking.h", "relation": "documents", "source": "concept:unpack", "target": "file:core/ww_tasking.h", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept unpack appears in bdd.py", "relation": "documents", "source": "concept:unpack", "target": "file:tests/bdd.py", "weight": 0.45}
+{"confidence": "INFERRED", "description": "concept unpack appears in tasking.py", "relation": "documents", "source": "concept:unpack", "target": "file:ww/tasking.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept validate appears in canary.py", "relation": "documents", "source": "concept:validate", "target": "file:oracle/canary.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept validate appears in cli.py", "relation": "documents", "source": "concept:validate", "target": "file:ww/cli.py", "weight": 0.45}
 {"confidence": "INFERRED", "description": "concept validate appears in manifest.py", "relation": "documents", "source": "concept:validate", "target": "file:ww/manifest.py", "weight": 0.45}
@@ -751,6 +761,54 @@
 {"confidence": "EXTRACTED", "description": "driver.py imports external sys", "relation": "imports", "source": "file:scenarios/S09_frosty_bridge/driver.py", "target": "ext:sys", "weight": 0.85}
 {"confidence": "EXTRACTED", "description": "driver.py imports external time", "relation": "imports", "source": "file:scenarios/S09_frosty_bridge/driver.py", "target": "ext:time", "weight": 0.85}
 {"confidence": "EXTRACTED", "description": "payload.c defines function main", "relation": "defines", "source": "file:scenarios/_template/payload.c", "target": "sym:scenarios/_template/payload.c::main@4", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bdd.py imports external __future__", "relation": "imports", "source": "file:tests/bdd.py", "target": "ext:__future__", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bdd.py imports external oracle", "relation": "imports", "source": "file:tests/bdd.py", "target": "ext:oracle", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bdd.py imports external os", "relation": "imports", "source": "file:tests/bdd.py", "target": "ext:os", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bdd.py imports external pathlib", "relation": "imports", "source": "file:tests/bdd.py", "target": "ext:pathlib", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bdd.py imports external random", "relation": "imports", "source": "file:tests/bdd.py", "target": "ext:random", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bdd.py imports external re", "relation": "imports", "source": "file:tests/bdd.py", "target": "ext:re", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bdd.py imports external subprocess", "relation": "imports", "source": "file:tests/bdd.py", "target": "ext:subprocess", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bdd.py imports external sys", "relation": "imports", "source": "file:tests/bdd.py", "target": "ext:sys", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bdd.py imports external unittest", "relation": "imports", "source": "file:tests/bdd.py", "target": "ext:unittest", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bdd.py imports __init__.py", "relation": "resolved_imports", "source": "file:tests/bdd.py", "target": "file:ww/__init__.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "bdd.py defines function _canary_ok", "relation": "defines", "source": "file:tests/bdd.py", "target": "sym:tests/bdd.py::_canary_ok@100", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bdd.py defines function _canary_rejected", "relation": "defines", "source": "file:tests/bdd.py", "target": "sym:tests/bdd.py::_canary_rejected@110", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bdd.py defines function _candidate", "relation": "defines", "source": "file:tests/bdd.py", "target": "sym:tests/bdd.py::_candidate@105", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bdd.py defines function _core", "relation": "defines", "source": "file:tests/bdd.py", "target": "sym:tests/bdd.py::_core@121", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bdd.py defines function _gen_canary", "relation": "defines", "source": "file:tests/bdd.py", "target": "sym:tests/bdd.py::_gen_canary@95", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bdd.py defines function _pack", "relation": "defines", "source": "file:tests/bdd.py", "target": "sym:tests/bdd.py::_pack@51", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bdd.py defines function _pack_failed", "relation": "defines", "source": "file:tests/bdd.py", "target": "sym:tests/bdd.py::_pack_failed@70", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bdd.py defines function _pack_nokey", "relation": "defines", "source": "file:tests/bdd.py", "target": "sym:tests/bdd.py::_pack_nokey@56", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bdd.py defines function _payload", "relation": "defines", "source": "file:tests/bdd.py", "target": "sym:tests/bdd.py::_payload@45", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bdd.py defines function _toolchain", "relation": "defines", "source": "file:tests/bdd.py", "target": "sym:tests/bdd.py::_toolchain@115", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bdd.py defines function _truncate", "relation": "defines", "source": "file:tests/bdd.py", "target": "sym:tests/bdd.py::_truncate@81", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bdd.py defines function _unknown_opt", "relation": "defines", "source": "file:tests/bdd.py", "target": "sym:tests/bdd.py::_unknown_opt@127", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bdd.py defines function _unpack_fails", "relation": "defines", "source": "file:tests/bdd.py", "target": "sym:tests/bdd.py::_unpack_fails@86", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bdd.py defines function _unpack_same", "relation": "defines", "source": "file:tests/bdd.py", "target": "sym:tests/bdd.py::_unpack_same@65", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bdd.py defines function _valid_frame", "relation": "defines", "source": "file:tests/bdd.py", "target": "sym:tests/bdd.py::_valid_frame@76", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bdd.py defines function deco", "relation": "defines", "source": "file:tests/bdd.py", "target": "sym:tests/bdd.py::deco@27", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bdd.py defines function find_step", "relation": "defines", "source": "file:tests/bdd.py", "target": "sym:tests/bdd.py::find_step@34", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bdd.py defines function flush", "relation": "defines", "source": "file:tests/bdd.py", "target": "sym:tests/bdd.py::flush@145", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bdd.py defines function main", "relation": "defines", "source": "file:tests/bdd.py", "target": "sym:tests/bdd.py::main@187", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bdd.py defines function run_feature", "relation": "defines", "source": "file:tests/bdd.py", "target": "sym:tests/bdd.py::run_feature@139", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "bdd.py defines function step", "relation": "defines", "source": "file:tests/bdd.py", "target": "sym:tests/bdd.py::step@26", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "mutation.py imports external __future__", "relation": "imports", "source": "file:tests/mutation.py", "target": "ext:__future__", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "mutation.py imports external pathlib", "relation": "imports", "source": "file:tests/mutation.py", "target": "ext:pathlib", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "mutation.py imports external subprocess", "relation": "imports", "source": "file:tests/mutation.py", "target": "ext:subprocess", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "mutation.py imports external sys", "relation": "imports", "source": "file:tests/mutation.py", "target": "ext:sys", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "mutation.py defines function clear_pycache", "relation": "defines", "source": "file:tests/mutation.py", "target": "sym:tests/mutation.py::clear_pycache@70", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "mutation.py defines function main", "relation": "defines", "source": "file:tests/mutation.py", "target": "sym:tests/mutation.py::main@84", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "mutation.py defines function run", "relation": "defines", "source": "file:tests/mutation.py", "target": "sym:tests/mutation.py::run@78", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "spec_check.py imports external __future__", "relation": "imports", "source": "file:tests/spec_check.py", "target": "ext:__future__", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "spec_check.py imports external json", "relation": "imports", "source": "file:tests/spec_check.py", "target": "ext:json", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "spec_check.py imports external oracle", "relation": "imports", "source": "file:tests/spec_check.py", "target": "ext:oracle", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "spec_check.py imports external pathlib", "relation": "imports", "source": "file:tests/spec_check.py", "target": "ext:pathlib", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "spec_check.py imports external re", "relation": "imports", "source": "file:tests/spec_check.py", "target": "ext:re", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "spec_check.py imports external sys", "relation": "imports", "source": "file:tests/spec_check.py", "target": "ext:sys", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "spec_check.py imports __init__.py", "relation": "resolved_imports", "source": "file:tests/spec_check.py", "target": "file:ww/__init__.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "spec_check.py imports runner.py", "relation": "resolved_imports", "source": "file:tests/spec_check.py", "target": "file:ww/runner.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "spec_check.py defines function check", "relation": "defines", "source": "file:tests/spec_check.py", "target": "sym:tests/spec_check.py::check@20", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "spec_check.py defines function main", "relation": "defines", "source": "file:tests/spec_check.py", "target": "sym:tests/spec_check.py::main@26", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "t_ww.py imports external __future__", "relation": "imports", "source": "file:tests/t_ww.py", "target": "ext:__future__", "weight": 0.85}
 {"confidence": "EXTRACTED", "description": "t_ww.py imports external json", "relation": "imports", "source": "file:tests/t_ww.py", "target": "ext:json", "weight": 0.85}
 {"confidence": "EXTRACTED", "description": "t_ww.py imports external os", "relation": "imports", "source": "file:tests/t_ww.py", "target": "ext:os", "weight": 0.85}
@@ -799,6 +857,14 @@
 {"confidence": "EXTRACTED", "description": "test_canary.py defines method test_extract", "relation": "defines", "source": "file:tests/test_canary.py", "target": "sym:tests/test_canary.py::test_extract@21", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "test_canary.py defines method test_rejects_non_contract", "relation": "defines", "source": "file:tests/test_canary.py", "target": "sym:tests/test_canary.py::test_rejects_non_contract@17", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "test_canary.py defines method test_unique_nonce", "relation": "defines", "source": "file:tests/test_canary.py", "target": "sym:tests/test_canary.py::test_unique_nonce@26", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_collector.py imports external pathlib", "relation": "imports", "source": "file:tests/test_collector.py", "target": "ext:pathlib", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_collector.py imports external sys", "relation": "imports", "source": "file:tests/test_collector.py", "target": "ext:sys", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_collector.py imports external unittest", "relation": "imports", "source": "file:tests/test_collector.py", "target": "ext:unittest", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_collector.py imports __init__.py", "relation": "resolved_imports", "source": "file:tests/test_collector.py", "target": "file:ww/__init__.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_collector.py defines class CollectorTests", "relation": "defines", "source": "file:tests/test_collector.py", "target": "sym:tests/test_collector.py::CollectorTests@20", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_collector.py defines method test_backed_from_fd", "relation": "defines", "source": "file:tests/test_collector.py", "target": "sym:tests/test_collector.py::test_backed_from_fd@40", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_collector.py defines method test_openat_outside_run_dir_is_ignored", "relation": "defines", "source": "file:tests/test_collector.py", "target": "sym:tests/test_collector.py::test_openat_outside_run_dir_is_ignored@35", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_collector.py defines method test_parse_strace_events", "relation": "defines", "source": "file:tests/test_collector.py", "target": "sym:tests/test_collector.py::test_parse_strace_events@21", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "test_host.py imports external pathlib", "relation": "imports", "source": "file:tests/test_host.py", "target": "ext:pathlib", "weight": 0.85}
 {"confidence": "EXTRACTED", "description": "test_host.py imports external sys", "relation": "imports", "source": "file:tests/test_host.py", "target": "ext:sys", "weight": 0.85}
 {"confidence": "EXTRACTED", "description": "test_host.py imports external tempfile", "relation": "imports", "source": "file:tests/test_host.py", "target": "ext:tempfile", "weight": 0.85}
@@ -851,6 +917,13 @@
 {"confidence": "EXTRACTED", "description": "test_native_beacon.py defines method test_remote_payload_staged_in_memfd", "relation": "defines", "source": "file:tests/test_native_beacon.py", "target": "sym:tests/test_native_beacon.py::test_remote_payload_staged_in_memfd@107", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "test_native_beacon.py defines method test_unknown_command_is_rejected", "relation": "defines", "source": "file:tests/test_native_beacon.py", "target": "sym:tests/test_native_beacon.py::test_unknown_command_is_rejected@76", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "test_native_beacon.py defines method test_wrong_rat_key_is_visible", "relation": "defines", "source": "file:tests/test_native_beacon.py", "target": "sym:tests/test_native_beacon.py::test_wrong_rat_key_is_visible@97", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_report.py imports external pathlib", "relation": "imports", "source": "file:tests/test_report.py", "target": "ext:pathlib", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_report.py imports external sys", "relation": "imports", "source": "file:tests/test_report.py", "target": "ext:sys", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_report.py imports external unittest", "relation": "imports", "source": "file:tests/test_report.py", "target": "ext:unittest", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_report.py imports __init__.py", "relation": "resolved_imports", "source": "file:tests/test_report.py", "target": "file:ww/__init__.py", "weight": 0.85}
+{"confidence": "EXTRACTED", "description": "test_report.py defines class ReportTests", "relation": "defines", "source": "file:tests/test_report.py", "target": "sym:tests/test_report.py::ReportTests@26", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_report.py defines method test_matrix_markdown", "relation": "defines", "source": "file:tests/test_report.py", "target": "sym:tests/test_report.py::test_matrix_markdown@37", "weight": 0.7}
+{"confidence": "EXTRACTED", "description": "test_report.py defines method test_signals", "relation": "defines", "source": "file:tests/test_report.py", "target": "sym:tests/test_report.py::test_signals@27", "weight": 0.7}
 {"confidence": "EXTRACTED", "description": "test_rules.py imports external json", "relation": "imports", "source": "file:tests/test_rules.py", "target": "ext:json", "weight": 0.85}
 {"confidence": "EXTRACTED", "description": "test_rules.py imports external pathlib", "relation": "imports", "source": "file:tests/test_rules.py", "target": "ext:pathlib", "weight": 0.85}
 {"confidence": "EXTRACTED", "description": "test_rules.py imports external py_compile", "relation": "imports", "source": "file:tests/test_rules.py", "target": "ext:py_compile", "weight": 0.85}
@@ -1084,10 +1157,39 @@
 {"confidence": "INFERRED", "description": "main calls morph", "relation": "calls", "source": "sym:scenarios/S09_frosty_bridge/component.py::main@41", "target": "sym:scenarios/S09_frosty_bridge/component.py::morph@25", "weight": 1.0}
 {"confidence": "INFERRED", "description": "main calls note", "relation": "calls", "source": "sym:scenarios/S09_frosty_bridge/component.py::main@41", "target": "sym:scenarios/S09_frosty_bridge/component.py::note@48", "weight": 1.0}
 {"confidence": "INFERRED", "description": "main calls write", "relation": "calls", "source": "sym:scenarios/S09_frosty_bridge/component.py::main@41", "target": "sym:ww/manifest.py::write@31", "weight": 1.0}
-{"confidence": "INFERRED", "description": "main calls flush", "relation": "calls", "source": "sym:scenarios/S09_frosty_bridge/component.py::main@41", "target": "sym:ww/tasking.py::flush@45", "weight": 1.0}
 {"confidence": "INFERRED", "description": "note calls morph", "relation": "calls", "source": "sym:scenarios/S09_frosty_bridge/component.py::note@48", "target": "sym:scenarios/S09_frosty_bridge/component.py::morph@25", "weight": 1.0}
 {"confidence": "INFERRED", "description": "note calls write", "relation": "calls", "source": "sym:scenarios/S09_frosty_bridge/component.py::note@48", "target": "sym:ww/manifest.py::write@31", "weight": 1.0}
-{"confidence": "INFERRED", "description": "note calls flush", "relation": "calls", "source": "sym:scenarios/S09_frosty_bridge/component.py::note@48", "target": "sym:ww/tasking.py::flush@45", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_canary_ok calls step", "relation": "calls", "source": "sym:tests/bdd.py::_canary_ok@100", "target": "sym:tests/bdd.py::step@26", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_canary_rejected calls step", "relation": "calls", "source": "sym:tests/bdd.py::_canary_rejected@110", "target": "sym:tests/bdd.py::step@26", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_candidate calls step", "relation": "calls", "source": "sym:tests/bdd.py::_candidate@105", "target": "sym:tests/bdd.py::step@26", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_core calls step", "relation": "calls", "source": "sym:tests/bdd.py::_core@121", "target": "sym:tests/bdd.py::step@26", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_gen_canary calls new_canary", "relation": "calls", "source": "sym:tests/bdd.py::_gen_canary@95", "target": "sym:oracle/canary.py::new_canary@13", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_gen_canary calls step", "relation": "calls", "source": "sym:tests/bdd.py::_gen_canary@95", "target": "sym:tests/bdd.py::step@26", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_pack calls step", "relation": "calls", "source": "sym:tests/bdd.py::_pack@51", "target": "sym:tests/bdd.py::step@26", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_pack calls pack", "relation": "calls", "source": "sym:tests/bdd.py::_pack@51", "target": "sym:ww/tasking.py::pack@179", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_pack_failed calls step", "relation": "calls", "source": "sym:tests/bdd.py::_pack_failed@70", "target": "sym:tests/bdd.py::step@26", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_pack_nokey calls step", "relation": "calls", "source": "sym:tests/bdd.py::_pack_nokey@56", "target": "sym:tests/bdd.py::step@26", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_pack_nokey calls pack", "relation": "calls", "source": "sym:tests/bdd.py::_pack_nokey@56", "target": "sym:ww/tasking.py::pack@179", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_payload calls step", "relation": "calls", "source": "sym:tests/bdd.py::_payload@45", "target": "sym:tests/bdd.py::step@26", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_toolchain calls step", "relation": "calls", "source": "sym:tests/bdd.py::_toolchain@115", "target": "sym:tests/bdd.py::step@26", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_truncate calls step", "relation": "calls", "source": "sym:tests/bdd.py::_truncate@81", "target": "sym:tests/bdd.py::step@26", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_unknown_opt calls step", "relation": "calls", "source": "sym:tests/bdd.py::_unknown_opt@127", "target": "sym:tests/bdd.py::step@26", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_unpack_fails calls step", "relation": "calls", "source": "sym:tests/bdd.py::_unpack_fails@86", "target": "sym:tests/bdd.py::step@26", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_unpack_fails calls unpack", "relation": "calls", "source": "sym:tests/bdd.py::_unpack_fails@86", "target": "sym:ww/tasking.py::unpack@197", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_unpack_same calls step", "relation": "calls", "source": "sym:tests/bdd.py::_unpack_same@65", "target": "sym:tests/bdd.py::step@26", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_unpack_same calls unpack", "relation": "calls", "source": "sym:tests/bdd.py::_unpack_same@65", "target": "sym:ww/tasking.py::unpack@197", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_valid_frame calls step", "relation": "calls", "source": "sym:tests/bdd.py::_valid_frame@76", "target": "sym:tests/bdd.py::step@26", "weight": 1.0}
+{"confidence": "INFERRED", "description": "_valid_frame calls pack", "relation": "calls", "source": "sym:tests/bdd.py::_valid_frame@76", "target": "sym:ww/tasking.py::pack@179", "weight": 1.0}
+{"confidence": "INFERRED", "description": "flush calls find_step", "relation": "calls", "source": "sym:tests/bdd.py::flush@145", "target": "sym:tests/bdd.py::find_step@34", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls run_feature", "relation": "calls", "source": "sym:tests/bdd.py::main@187", "target": "sym:tests/bdd.py::run_feature@139", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_feature calls find_step", "relation": "calls", "source": "sym:tests/bdd.py::run_feature@139", "target": "sym:tests/bdd.py::find_step@34", "weight": 1.0}
+{"confidence": "INFERRED", "description": "run_feature calls flush", "relation": "calls", "source": "sym:tests/bdd.py::run_feature@139", "target": "sym:tests/bdd.py::flush@145", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls clear_pycache", "relation": "calls", "source": "sym:tests/mutation.py::main@84", "target": "sym:tests/mutation.py::clear_pycache@70", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls run", "relation": "calls", "source": "sym:tests/mutation.py::main@84", "target": "sym:tests/mutation.py::run@78", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls new_canary", "relation": "calls", "source": "sym:tests/spec_check.py::main@26", "target": "sym:oracle/canary.py::new_canary@13", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls check", "relation": "calls", "source": "sym:tests/spec_check.py::main@26", "target": "sym:tests/spec_check.py::check@20", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls load_scenario", "relation": "calls", "source": "sym:tests/spec_check.py::main@26", "target": "sym:ww/runner.py::load_scenario@88", "weight": 1.0}
+{"confidence": "INFERRED", "description": "main calls add", "relation": "calls", "source": "sym:tests/spec_check.py::main@26", "target": "sym:ww/validate.py::add@36", "weight": 1.0}
 {"confidence": "INFERRED", "description": "__init__ calls build_fixtures", "relation": "calls", "source": "sym:tests/t_ww.py::__init__@118", "target": "sym:tests/t_ww.py::build_fixtures@80", "weight": 1.0}
 {"confidence": "INFERRED", "description": "build_fixtures calls run", "relation": "calls", "source": "sym:tests/t_ww.py::build_fixtures@80", "target": "sym:tests/t_ww.py::run@126", "weight": 1.0}
 {"confidence": "INFERRED", "description": "build_fixtures calls write_exe", "relation": "calls", "source": "sym:tests/t_ww.py::build_fixtures@80", "target": "sym:tests/t_ww.py::write_exe@75", "weight": 1.0}
@@ -1127,6 +1229,9 @@
 {"confidence": "INFERRED", "description": "test_contract_shape calls new_canary", "relation": "calls", "source": "sym:tests/test_canary.py::test_contract_shape@12", "target": "sym:oracle/canary.py::new_canary@13", "weight": 1.0}
 {"confidence": "INFERRED", "description": "test_extract calls extract", "relation": "calls", "source": "sym:tests/test_canary.py::test_extract@21", "target": "sym:oracle/canary.py::extract@19", "weight": 1.0}
 {"confidence": "INFERRED", "description": "test_unique_nonce calls new_canary", "relation": "calls", "source": "sym:tests/test_canary.py::test_unique_nonce@26", "target": "sym:oracle/canary.py::new_canary@13", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_backed_from_fd calls _backed_from_fd", "relation": "calls", "source": "sym:tests/test_collector.py::test_backed_from_fd@40", "target": "sym:ww/collector.py::_backed_from_fd@42", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_openat_outside_run_dir_is_ignored calls parse_strace", "relation": "calls", "source": "sym:tests/test_collector.py::test_openat_outside_run_dir_is_ignored@35", "target": "sym:ww/collector.py::parse_strace@53", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_parse_strace_events calls parse_strace", "relation": "calls", "source": "sym:tests/test_collector.py::test_parse_strace_events@21", "target": "sym:ww/collector.py::parse_strace@53", "weight": 1.0}
 {"confidence": "INFERRED", "description": "test_compile_from_wwt1_and_resident_state calls CvmHost", "relation": "calls", "source": "sym:tests/test_host.py::test_compile_from_wwt1_and_resident_state@27", "target": "sym:ww/hostctl.py::CvmHost@26", "weight": 1.0}
 {"confidence": "INFERRED", "description": "test_compile_from_wwt1_and_resident_state calls call", "relation": "calls", "source": "sym:tests/test_host.py::test_compile_from_wwt1_and_resident_state@27", "target": "sym:ww/hostctl.py::call@65", "weight": 1.0}
 {"confidence": "INFERRED", "description": "test_compile_from_wwt1_and_resident_state calls compile_cvm", "relation": "calls", "source": "sym:tests/test_host.py::test_compile_from_wwt1_and_resident_state@27", "target": "sym:ww/hostctl.py::compile_cvm@103", "weight": 1.0}
@@ -1162,6 +1267,8 @@
 {"confidence": "INFERRED", "description": "test_wrong_rat_key_is_visible calls _beacon", "relation": "calls", "source": "sym:tests/test_native_beacon.py::test_wrong_rat_key_is_visible@97", "target": "sym:tests/test_native_beacon.py::_beacon@44", "weight": 1.0}
 {"confidence": "INFERRED", "description": "test_wrong_rat_key_is_visible calls _free_port", "relation": "calls", "source": "sym:tests/test_native_beacon.py::test_wrong_rat_key_is_visible@97", "target": "sym:tests/test_native_beacon.py::_free_port@15", "weight": 1.0}
 {"confidence": "INFERRED", "description": "test_wrong_rat_key_is_visible calls _server", "relation": "calls", "source": "sym:tests/test_native_beacon.py::test_wrong_rat_key_is_visible@97", "target": "sym:tests/test_native_beacon.py::_server@21", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_matrix_markdown calls signals", "relation": "calls", "source": "sym:tests/test_report.py::test_matrix_markdown@37", "target": "sym:ww/report.py::signals@29", "weight": 1.0}
+{"confidence": "INFERRED", "description": "test_signals calls signals", "relation": "calls", "source": "sym:tests/test_report.py::test_signals@27", "target": "sym:ww/report.py::signals@29", "weight": 1.0}
 {"confidence": "INFERRED", "description": "test_sigma_yaml_parses calls list", "relation": "calls", "source": "sym:tests/test_rules.py::test_sigma_yaml_parses@18", "target": "sym:ww/hostctl.py::list@75", "weight": 1.0}
 {"confidence": "INFERRED", "description": "test_aes_requires_key calls pack", "relation": "calls", "source": "sym:tests/test_tasking.py::test_aes_requires_key@32", "target": "sym:ww/tasking.py::pack@179", "weight": 1.0}
 {"confidence": "INFERRED", "description": "test_bad_magic calls unpack", "relation": "calls", "source": "sym:tests/test_tasking.py::test_bad_magic@36", "target": "sym:ww/tasking.py::unpack@197", "weight": 1.0}
@@ -1217,13 +1324,11 @@
 {"confidence": "INFERRED", "description": "list calls start", "relation": "calls", "source": "sym:ww/hostctl.py::list@75", "target": "sym:ww/hostctl.py::start@33", "weight": 1.0}
 {"confidence": "INFERRED", "description": "list calls poll", "relation": "calls", "source": "sym:ww/hostctl.py::list@75", "target": "sym:ww/lazyc2_link.py::poll@161", "weight": 1.0}
 {"confidence": "INFERRED", "description": "list calls write", "relation": "calls", "source": "sym:ww/hostctl.py::list@75", "target": "sym:ww/manifest.py::write@31", "weight": 1.0}
-{"confidence": "INFERRED", "description": "list calls flush", "relation": "calls", "source": "sym:ww/hostctl.py::list@75", "target": "sym:ww/tasking.py::flush@45", "weight": 1.0}
 {"confidence": "INFERRED", "description": "load calls request", "relation": "calls", "source": "sym:ww/hostctl.py::load@62", "target": "sym:ww/hostctl.py::request@54", "weight": 1.0}
 {"confidence": "INFERRED", "description": "request calls _read", "relation": "calls", "source": "sym:ww/hostctl.py::request@54", "target": "sym:ww/hostctl.py::_read@47", "weight": 1.0}
 {"confidence": "INFERRED", "description": "request calls start", "relation": "calls", "source": "sym:ww/hostctl.py::request@54", "target": "sym:ww/hostctl.py::start@33", "weight": 1.0}
 {"confidence": "INFERRED", "description": "request calls poll", "relation": "calls", "source": "sym:ww/hostctl.py::request@54", "target": "sym:ww/lazyc2_link.py::poll@161", "weight": 1.0}
 {"confidence": "INFERRED", "description": "request calls write", "relation": "calls", "source": "sym:ww/hostctl.py::request@54", "target": "sym:ww/manifest.py::write@31", "weight": 1.0}
-{"confidence": "INFERRED", "description": "request calls flush", "relation": "calls", "source": "sym:ww/hostctl.py::request@54", "target": "sym:ww/tasking.py::flush@45", "weight": 1.0}
 {"confidence": "INFERRED", "description": "start calls CvmHostError", "relation": "calls", "source": "sym:ww/hostctl.py::start@33", "target": "sym:ww/hostctl.py::CvmHostError@22", "weight": 1.0}
 {"confidence": "INFERRED", "description": "start calls _read", "relation": "calls", "source": "sym:ww/hostctl.py::start@33", "target": "sym:ww/hostctl.py::_read@47", "weight": 1.0}
 {"confidence": "INFERRED", "description": "stop calls request", "relation": "calls", "source": "sym:ww/hostctl.py::stop@89", "target": "sym:ww/hostctl.py::request@54", "weight": 1.0}

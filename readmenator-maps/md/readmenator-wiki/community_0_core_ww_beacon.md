@@ -62,12 +62,12 @@ This community groups 10 file(s) rooted at `core` with dominant language c (cohe
 ## Connections
 
 - [EXTRACTED] depends_on community 0 <-> 1 (strength 0.9): Extracted import edge crosses communities: core/ww_beacon.c imports core/ww_loader.h.
-- [EXTRACTED] depends_on community 0 <-> 3 (strength 0.9): Extracted import edge crosses communities: core/ww_beacon.c imports core/ww_slot.h.
-- [INFERRED] shares_context community 0 <-> 4 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (core: ww_beacon) and community 4 (ww: cli).
-- [INFERRED] shares_context community 0 <-> 5 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (core: ww_beacon) and community 5 (ww: hostctl).
+- [EXTRACTED] depends_on community 0 <-> 4 (strength 0.9): Extracted import edge crosses communities: core/ww_beacon.c imports core/ww_slot.h.
+- [INFERRED] shares_context community 0 <-> 3 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (core: ww_beacon) and community 3 (ww: cli).
 - [INFERRED] shares_context community 0 <-> 6 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (core: ww_beacon) and community 6 (orphans).
 - [INFERRED] bridges community 0 <-> 1 (strength 0.4): Inferred cross-community bridge: core/ww_crypto.c reaches core/ww_lzss.c in 6 hops.
 - [INFERRED] bridges community 0 <-> 1 (strength 0.4): Inferred cross-community bridge: core/ww_crypto.c reaches core/ww_tasking.c in 6 hops.
+- [INFERRED] bridges community 0 <-> 1 (strength 0.4): Inferred cross-community bridge: core/ww_http.c reaches core/ww_lzss.c in 6 hops.
 
 ## Risks
 

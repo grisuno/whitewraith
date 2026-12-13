@@ -8,11 +8,11 @@ Log each answered question here so the wiki compounds. Format: question, answer,
 
 - Status: unanswered
 
-### Q: What does ww_launch.c depend on, and what depends on it? (3 connections)
+### Q: What does __init__.py depend on, and what depends on it? (7 connections)
 
 - Status: unanswered
 
-### Q: What does ww_crypto.h depend on, and what depends on it? (4 connections)
+### Q: What does ww_launch.c depend on, and what depends on it? (3 connections)
 
 - Status: unanswered
 

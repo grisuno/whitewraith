@@ -17,5 +17,8 @@ Rules for a schema bump:
 4. Record the bump in `advisories/` when old rules change verdict because of
    it.
 
-`VERSION.json` pins the current schema id and tasking frame. `scripts/release.sh`
-refuses to release when they disagree with the code.
+The current schema id is pinned in `oracle/schema/v1.json` (`$id`) and
+`ww/manifest.py` (`SCHEMA_ID`); the tasking frame is pinned in
+`docs/spec/tasking.md`. `VERSION.json` only carries the release version and is
+managed by deploynator. `tests/spec_check.py` verifies that the specs and the
+implementation agree.

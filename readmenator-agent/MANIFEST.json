@@ -1,24 +1,24 @@
 {
   "tool": "readmenator",
   "schema_version": 2,
-  "generated_at": "2026-12-13T05:43:21Z",
+  "generated_at": "2026-12-13T06:24:16Z",
   "project_root": ".",
   "project_name": "whitewraith",
-  "git_commit": "99bf1c5bd89fef8d17850d2f8f657cab78439b1c",
+  "git_commit": "61ea3676d636a376321adabeaa5407645904d280",
   "git_branch": "main",
-  "source_fingerprint": "43065946985d2cd955ddc0d3788a3306f90128efda217a53b9071eb8861516d8",
+  "source_fingerprint": "a17bed4469ab94281a6490277185b0c1c89270ba7bb6f22e0091e30b02cb815b",
   "freshness_check": "readmenator . fresh  # exit 0 = docs match sources, exit 1 = run: readmenator . --rebuild",
-  "files": 52,
-  "symbols": 408,
-  "imports": 302,
-  "calls": 1521,
-  "inherits": 12,
-  "resolved_imports": 32,
+  "files": 57,
+  "symbols": 441,
+  "imports": 332,
+  "calls": 1710,
+  "inherits": 14,
+  "resolved_imports": 37,
   "security_findings": 0,
   "languages": {
     "c": 16,
     "h": 8,
-    "py": 24,
+    "py": 29,
     "sh": 4
   },
   "subsystems": {
@@ -26,7 +26,7 @@
     "core": 19,
     "misc": 6,
     "root": 3,
-    "tests": 10,
+    "tests": 15,
     "tools": 2,
     "ww": 10
   },
@@ -52,18 +52,18 @@
   "documents": [
     {
       "path": "API.md",
-      "lines": 355,
-      "approx_tokens": 6965
+      "lines": 356,
+      "approx_tokens": 6974
     },
     {
       "path": "ARCHITECTURE.md",
-      "lines": 79,
-      "approx_tokens": 1257
+      "lines": 89,
+      "approx_tokens": 1393
     },
     {
       "path": "CONCEPTS.md",
       "lines": 120,
-      "approx_tokens": 2932
+      "approx_tokens": 2969
     },
     {
       "path": "GOTCHAS.md",
@@ -72,8 +72,8 @@
     },
     {
       "path": "INDEX.md",
-      "lines": 56,
-      "approx_tokens": 918
+      "lines": 61,
+      "approx_tokens": 1026
     },
     {
       "path": "KB_S09_frosty_bridge.md",
@@ -97,8 +97,8 @@
     },
     {
       "path": "KB_tests.md",
-      "lines": 125,
-      "approx_tokens": 1569
+      "lines": 190,
+      "approx_tokens": 2248
     },
     {
       "path": "KB_tools.md",
@@ -107,8 +107,8 @@
     },
     {
       "path": "KB_ww.md",
-      "lines": 167,
-      "approx_tokens": 2108
+      "lines": 168,
+      "approx_tokens": 2139
     },
     {
       "path": "MEMORY.md",
@@ -122,8 +122,8 @@
     },
     {
       "path": "SYMBOLS.md",
-      "lines": 412,
-      "approx_tokens": 9947
+      "lines": 445,
+      "approx_tokens": 10582
     },
     {
       "path": "recipes/add-function.md",
@@ -133,7 +133,7 @@
     {
       "path": "recipes/change-impact.md",
       "lines": 9,
-      "approx_tokens": 107
+      "approx_tokens": 106
     },
     {
       "path": "recipes/fix-cycle.md",

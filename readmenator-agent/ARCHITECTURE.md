@@ -24,9 +24,14 @@
 - `core/ww_slot.c` -> `core/ww_slot.h`
 - `core/ww_tasking.c` -> `core/ww_lzss.h`
 - `core/ww_tasking.c` -> `core/ww_tasking.h`
+- `tests/bdd.py` -> `ww/__init__.py`
+- `tests/spec_check.py` -> `ww/__init__.py`
+- `tests/spec_check.py` -> `ww/runner.py`
+- `tests/test_collector.py` -> `ww/__init__.py`
 - `tests/test_host.py` -> `ww/hostctl.py`
 - `tests/test_lazyc2_link.py` -> `ww/__init__.py`
 - `tests/test_manifest.py` -> `ww/__init__.py`
+- `tests/test_report.py` -> `ww/__init__.py`
 - `tests/test_tasking.py` -> `ww/__init__.py`
 - `tools/ww_mock_c2.c` -> `core/ww_crypto.h`
 - `ww/cli.py` -> `ww/lazyc2_link.py`
@@ -57,13 +62,18 @@
 - `rules/volatility/ww_cvm_scan.py` -> __future__, typing, volatility3.framework, volatility3.framework.configuration, volatility3.framework.renderers, volatility3.framework.symbols, volatility3.plugins.windows
 - `scenarios/S09_frosty_bridge/component.py` -> __future__, json, os, socket, sqlite3, time
 - `scenarios/S09_frosty_bridge/driver.py` -> os, pathlib, shutil, subprocess, sys, time
+- `tests/bdd.py` -> __future__, oracle, os, pathlib, random, re, subprocess, sys, unittest
+- `tests/mutation.py` -> __future__, pathlib, subprocess, sys
+- `tests/spec_check.py` -> __future__, json, oracle, pathlib, re, sys
 - `tests/t_ww.py` -> __future__, json, os, pathlib, shutil, subprocess, sys, tempfile
 - `tests/test_c_beacon.py` -> os, pathlib, socket, subprocess, tempfile, time, unittest
 - `tests/test_canary.py` -> oracle, pathlib, sys, unittest
+- `tests/test_collector.py` -> pathlib, sys, unittest
 - `tests/test_host.py` -> pathlib, sys, tempfile, unittest
 - `tests/test_lazyc2_link.py` -> base64, cryptography.hazmat.primitives.ciphers, http.server, json, os, pathlib, sys, threading, unittest
 - `tests/test_manifest.py` -> pathlib, sys, tempfile, unittest
 - `tests/test_native_beacon.py` -> os, pathlib, socket, subprocess, tempfile, unittest
+- `tests/test_report.py` -> pathlib, sys, unittest
 - `tests/test_rules.py` -> json, pathlib, py_compile, sys, unittest, yaml, yara
 - `tests/test_tasking.py` -> os, pathlib, random, subprocess, sys, tempfile, unittest
 - `tools/ww_mock_c2.c` -> arpa/inet.h, netinet/in.h, signal.h, stdio.h, stdlib.h, string.h, sys/socket.h, unistd.h

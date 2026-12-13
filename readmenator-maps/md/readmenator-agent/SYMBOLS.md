@@ -231,6 +231,32 @@
 | `morph` | function | `scenarios/S09_frosty_bridge/component.py:25` | `def morph(text, guid)` |
 | `note` | function | `scenarios/S09_frosty_bridge/component.py:48` | `def note(kind, payload)` |
 | `main` | function | `scenarios/_template/payload.c:4` | `int main(void)` |
+| `_canary_ok` | function | `tests/bdd.py:100` | `def _canary_ok()` |
+| `_canary_rejected` | function | `tests/bdd.py:110` | `def _canary_rejected()` |
+| `_candidate` | function | `tests/bdd.py:105` | `def _candidate(value)` |
+| `_core` | function | `tests/bdd.py:121` | `def _core()` |
+| `_gen_canary` | function | `tests/bdd.py:95` | `def _gen_canary(scenario, profile)` |
+| `_pack` | function | `tests/bdd.py:51` | `def _pack(mode)` |
+| `_pack_failed` | function | `tests/bdd.py:70` | `def _pack_failed()` |
+| `_pack_nokey` | function | `tests/bdd.py:56` | `def _pack_nokey(mode)` |
+| `_payload` | function | `tests/bdd.py:45` | `def _payload(n)` |
+| `_toolchain` | function | `tests/bdd.py:115` | `def _toolchain()` |
+| `_truncate` | function | `tests/bdd.py:81` | `def _truncate(n)` |
+| `_unknown_opt` | function | `tests/bdd.py:127` | `def _unknown_opt()` |
+| `_unpack_fails` | function | `tests/bdd.py:86` | `def _unpack_fails()` |
+| `_unpack_same` | function | `tests/bdd.py:65` | `def _unpack_same()` |
+| `_valid_frame` | function | `tests/bdd.py:76` | `def _valid_frame()` |
+| `deco` | function | `tests/bdd.py:27` | `def deco(fn)` |
+| `find_step` | function | `tests/bdd.py:34` | `def find_step(text)` |
+| `flush` | function | `tests/bdd.py:145` | `def flush()` |
+| `main` | function | `tests/bdd.py:187` | `def main()` |
+| `run_feature` | function | `tests/bdd.py:139` | `def run_feature(path)` |
+| `step` | function | `tests/bdd.py:26` | `def step(pattern)` |
+| `clear_pycache` | function | `tests/mutation.py:70` | `def clear_pycache()` |
+| `main` | function | `tests/mutation.py:84` | `def main()` |
+| `run` | function | `tests/mutation.py:78` | `def run(cmd)` |
+| `check` | function | `tests/spec_check.py:20` | `def check(name, cond, detail)` |
+| `main` | function | `tests/spec_check.py:26` | `def main()` |
 | `Harness` | class | `tests/t_ww.py:117` | `class Harness` |
 | `__init__` | method | `tests/t_ww.py:118` | `def __init__(self)` |
 | `build_fixtures` | function | `tests/t_ww.py:80` | `def build_fixtures(work)` |
@@ -260,6 +286,10 @@
 | `test_extract` | method | `tests/test_canary.py:21` | `def test_extract(self)` |
 | `test_rejects_non_contract` | method | `tests/test_canary.py:17` | `def test_rejects_non_contract(self)` |
 | `test_unique_nonce` | method | `tests/test_canary.py:26` | `def test_unique_nonce(self)` |
+| `CollectorTests` | class | `tests/test_collector.py:20` | `class CollectorTests(TestCase)` |
+| `test_backed_from_fd` | method | `tests/test_collector.py:40` | `def test_backed_from_fd(self)` |
+| `test_openat_outside_run_dir_is_ignored` | method | `tests/test_collector.py:35` | `def test_openat_outside_run_dir_is_ignored(self)` |
+| `test_parse_strace_events` | method | `tests/test_collector.py:21` | `def test_parse_strace_events(self)` |
 | `ResidentModuleTests` | class | `tests/test_host.py:26` | `class ResidentModuleTests(TestCase)` |
 | `test_compile_from_wwt1_and_resident_state` | method | `tests/test_host.py:27` | `def test_compile_from_wwt1_and_resident_state(self)` |
 | `Handler` | class | `tests/test_lazyc2_link.py:52` | `class Handler(BaseHTTPRequestHandler)` |
@@ -286,6 +316,9 @@
 | `test_remote_payload_staged_in_memfd` | method | `tests/test_native_beacon.py:107` | `def test_remote_payload_staged_in_memfd(self)` |
 | `test_unknown_command_is_rejected` | method | `tests/test_native_beacon.py:76` | `def test_unknown_command_is_rejected(self)` |
 | `test_wrong_rat_key_is_visible` | method | `tests/test_native_beacon.py:97` | `def test_wrong_rat_key_is_visible(self)` |
+| `ReportTests` | class | `tests/test_report.py:26` | `class ReportTests(TestCase)` |
+| `test_matrix_markdown` | method | `tests/test_report.py:37` | `def test_matrix_markdown(self)` |
+| `test_signals` | method | `tests/test_report.py:27` | `def test_signals(self)` |
 | `RulePackTests` | class | `tests/test_rules.py:12` | `class RulePackTests(TestCase)` |
 | `test_attack_layer_json` | method | `tests/test_rules.py:43` | `def test_attack_layer_json(self)` |
 | `test_scenario_expected_detections_are_namespaced` | method | `tests/test_rules.py:49` | `def test_scenario_expected_detections_are_namespaced(self)` |

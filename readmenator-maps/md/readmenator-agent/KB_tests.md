@@ -1,8 +1,54 @@
 # Subsystem: tests
 
+## tests/bdd.py
+- Doc: Minimal stdlib BDD runner: Gherkin features + regex step registry.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `step` (function, line 26) `def step(pattern)`
+  - `find_step` (function, line 34) `def find_step(text)`
+  - `_payload` (function, line 45) `def _payload(n)`
+  - `_pack` (function, line 51) `def _pack(mode)`
+  - `_pack_nokey` (function, line 56) `def _pack_nokey(mode)`
+  - `_unpack_same` (function, line 65) `def _unpack_same()`
+  - `_pack_failed` (function, line 70) `def _pack_failed()`
+  - `_valid_frame` (function, line 76) `def _valid_frame()`
+  - `_truncate` (function, line 81) `def _truncate(n)`
+  - `_unpack_fails` (function, line 86) `def _unpack_fails()`
+  - `_gen_canary` (function, line 95) `def _gen_canary(scenario, profile)`
+  - `_canary_ok` (function, line 100) `def _canary_ok()`
+  - `_candidate` (function, line 105) `def _candidate(value)`
+  - `_canary_rejected` (function, line 110) `def _canary_rejected()`
+  - `_toolchain` (function, line 115) `def _toolchain()`
+  - `_core` (function, line 121) `def _core()`
+  - `_unknown_opt` (function, line 127) `def _unknown_opt()`
+  - `run_feature` (function, line 139) `def run_feature(path)`
+  - `main` (function, line 187) `def main()`
+  - `deco` (function, line 27) `def deco(fn)`
+  - `flush` (function, line 145) `def flush()`
+- Depends on: `ww/__init__.py`
+
+## tests/mutation.py
+- Doc: Mutation testing: a mutant that survives means the tests are weak.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `clear_pycache` (function, line 70) `def clear_pycache()`
+  - `run` (function, line 78) `def run(cmd)`
+  - `main` (function, line 84) `def main()`
+
 ## tests/run_all.sh
 - Layer: testing
 - Language: sh
+
+## tests/spec_check.py
+- Doc: SDD checks: the specs in docs/ and the schema must match the implementation.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `check` (function, line 20) `def check(name, cond, detail)`
+  - `main` (function, line 26) `def main()`
+- Depends on: `ww/__init__.py`, `ww/runner.py`
 
 ## tests/t_ww.py
 - Doc: T1-T6 regression harness for the oracle truth layer.
@@ -48,6 +94,16 @@
   - `test_rejects_non_contract` (method, line 17) `def test_rejects_non_contract(self)`
   - `test_extract` (method, line 21) `def test_extract(self)`
   - `test_unique_nonce` (method, line 26) `def test_unique_nonce(self)`
+
+## tests/test_collector.py
+- Layer: testing
+- Language: py
+- Symbols:
+  - `CollectorTests` (class, line 20) `class CollectorTests(TestCase)`
+  - `test_parse_strace_events` (method, line 21) `def test_parse_strace_events(self)`
+  - `test_openat_outside_run_dir_is_ignored` (method, line 35) `def test_openat_outside_run_dir_is_ignored(self)`
+  - `test_backed_from_fd` (method, line 40) `def test_backed_from_fd(self)`
+- Depends on: `ww/__init__.py`
 
 ## tests/test_host.py
 - Layer: testing
@@ -98,6 +154,15 @@
   - `test_hmac_signed_poll` (method, line 87) `def test_hmac_signed_poll(self)`
   - `test_wrong_rat_key_is_visible` (method, line 97) `def test_wrong_rat_key_is_visible(self)`
   - `test_remote_payload_staged_in_memfd` (method, line 107) `def test_remote_payload_staged_in_memfd(self)`
+
+## tests/test_report.py
+- Layer: testing
+- Language: py
+- Symbols:
+  - `ReportTests` (class, line 26) `class ReportTests(TestCase)`
+  - `test_signals` (method, line 27) `def test_signals(self)`
+  - `test_matrix_markdown` (method, line 37) `def test_matrix_markdown(self)`
+- Depends on: `ww/__init__.py`
 
 ## tests/test_rules.py
 - Layer: testing

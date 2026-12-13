@@ -1,6 +1,27 @@
 {
   "concepts": [
     {
+      "name": "run",
+      "files": [
+        "core/ww_launch.c",
+        "core/ww_pipeline.c",
+        "deploy.sh",
+        "rules/volatility/ww_cvm_scan.py",
+        "tests/bdd.py",
+        "tests/mutation.py",
+        "tests/run_all.sh",
+        "tests/t_ww.py",
+        "tests/test_c_beacon.py",
+        "tests/test_collector.py",
+        "ww/cli.py",
+        "ww/collector.py",
+        "ww/runner.py",
+        "ww/validate.py"
+      ],
+      "mentions": 24,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "load",
       "files": [
         "core/ww_beacon.c",
@@ -22,6 +43,25 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "source",
+      "files": [
+        "core/ww_beacon.c",
+        "core/ww_crypto.c",
+        "core/ww_host.c",
+        "core/ww_http.c",
+        "core/ww_io.c",
+        "core/ww_launch.c",
+        "core/ww_loader.c",
+        "core/ww_pipeline.c",
+        "core/ww_slot.c",
+        "tests/mutation.py",
+        "tools/ww_mock_c2.c",
+        "ww/hostctl.py"
+      ],
+      "mentions": 14,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "key",
       "files": [
         "core/ww_crypto.c",
@@ -37,42 +77,6 @@
         "ww/runner.py"
       ],
       "mentions": 21,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "run",
-      "files": [
-        "core/ww_launch.c",
-        "core/ww_pipeline.c",
-        "deploy.sh",
-        "rules/volatility/ww_cvm_scan.py",
-        "tests/run_all.sh",
-        "tests/t_ww.py",
-        "tests/test_c_beacon.py",
-        "ww/cli.py",
-        "ww/collector.py",
-        "ww/runner.py",
-        "ww/validate.py"
-      ],
-      "mentions": 21,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "source",
-      "files": [
-        "core/ww_beacon.c",
-        "core/ww_crypto.c",
-        "core/ww_host.c",
-        "core/ww_http.c",
-        "core/ww_io.c",
-        "core/ww_launch.c",
-        "core/ww_loader.c",
-        "core/ww_pipeline.c",
-        "core/ww_slot.c",
-        "tools/ww_mock_c2.c",
-        "ww/hostctl.py"
-      ],
-      "mentions": 13,
       "confidence": "EXTRACTED"
     },
     {
@@ -99,12 +103,13 @@
         "scenarios/S09_frosty_bridge/component.py",
         "tests/t_ww.py",
         "tests/test_lazyc2_link.py",
+        "tests/test_report.py",
         "ww/cli.py",
         "ww/lazyc2_link.py",
         "ww/report.py",
         "ww/validate.py"
       ],
-      "mentions": 13,
+      "mentions": 16,
       "confidence": "EXTRACTED"
     },
     {
@@ -138,6 +143,61 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "payload",
+      "files": [
+        "scenarios/S01_compile_on_victim/payload.c",
+        "scenarios/S02_encrypted_tasking/payload.c",
+        "scenarios/S09_frosty_bridge/component.py",
+        "scenarios/_template/payload.c",
+        "tests/bdd.py",
+        "tests/test_native_beacon.py",
+        "ww/lazyc2_link.py"
+      ],
+      "mentions": 14,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "pack",
+      "files": [
+        "core/ww_tasking.c",
+        "core/ww_tasking.h",
+        "tests/bdd.py",
+        "tests/test_rules.py",
+        "ww/cli.py",
+        "ww/tasking.py",
+        "ww/validate.py"
+      ],
+      "mentions": 10,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "file",
+      "files": [
+        "core/ww_io.c",
+        "core/ww_io.h",
+        "core/ww_launch.c",
+        "core/ww_loader.c",
+        "core/ww_loader.h",
+        "tests/mutation.py",
+        "ww/manifest.py"
+      ],
+      "mentions": 9,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "canary",
+      "files": [
+        "core/ww_launch.c",
+        "oracle/canary.py",
+        "tests/bdd.py",
+        "tests/t_ww.py",
+        "tests/test_canary.py",
+        "ww/validate.py"
+      ],
+      "mentions": 21,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "tasking",
       "files": [
         "core/ww_tasking.c",
@@ -148,19 +208,6 @@
         "ww/tasking.py"
       ],
       "mentions": 20,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "payload",
-      "files": [
-        "scenarios/S01_compile_on_victim/payload.c",
-        "scenarios/S02_encrypted_tasking/payload.c",
-        "scenarios/S09_frosty_bridge/component.py",
-        "scenarios/_template/payload.c",
-        "tests/test_native_beacon.py",
-        "ww/lazyc2_link.py"
-      ],
-      "mentions": 13,
       "confidence": "EXTRACTED"
     },
     {
@@ -190,27 +237,14 @@
       "confidence": "EXTRACTED"
     },
     {
-      "name": "file",
+      "name": "one",
       "files": [
-        "core/ww_io.c",
-        "core/ww_io.h",
-        "core/ww_launch.c",
-        "core/ww_loader.c",
-        "core/ww_loader.h",
-        "ww/manifest.py"
-      ],
-      "mentions": 8,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "pack",
-      "files": [
-        "core/ww_tasking.c",
-        "core/ww_tasking.h",
-        "tests/test_rules.py",
-        "ww/cli.py",
-        "ww/tasking.py",
-        "ww/validate.py"
+        "deploy.sh",
+        "oracle/canary.py",
+        "scenarios/S09_frosty_bridge/component.py",
+        "tests/mutation.py",
+        "ww/hostctl.py",
+        "ww/lazyc2_link.py"
       ],
       "mentions": 7,
       "confidence": "EXTRACTED"
@@ -226,18 +260,6 @@
         "ww/manifest.py"
       ],
       "mentions": 7,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "canary",
-      "files": [
-        "core/ww_launch.c",
-        "oracle/canary.py",
-        "tests/t_ww.py",
-        "tests/test_canary.py",
-        "ww/validate.py"
-      ],
-      "mentions": 18,
       "confidence": "EXTRACTED"
     },
     {
@@ -296,18 +318,6 @@
         "rules/volatility/ww_cvm_scan.py",
         "tests/test_rules.py",
         "tests/test_tasking.py"
-      ],
-      "mentions": 6,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "one",
-      "files": [
-        "deploy.sh",
-        "oracle/canary.py",
-        "scenarios/S09_frosty_bridge/component.py",
-        "ww/hostctl.py",
-        "ww/lazyc2_link.py"
       ],
       "mentions": 6,
       "confidence": "EXTRACTED"
@@ -549,6 +559,17 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "find",
+      "files": [
+        "core/ww_launch.c",
+        "core/ww_slot.c",
+        "core/ww_slot.h",
+        "tests/bdd.py"
+      ],
+      "mentions": 5,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "memory",
       "files": [
         "rules/volatility/ww_cvm_scan.py",
@@ -566,6 +587,17 @@
         "tests/test_c_beacon.py",
         "tests/test_host.py",
         "ww/hostctl.py"
+      ],
+      "mentions": 5,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "unpack",
+      "files": [
+        "core/ww_tasking.c",
+        "core/ww_tasking.h",
+        "tests/bdd.py",
+        "ww/tasking.py"
       ],
       "mentions": 5,
       "confidence": "EXTRACTED"
@@ -599,28 +631,6 @@
         "core/ww_crypto.h",
         "tests/test_native_beacon.py",
         "ww/lazyc2_link.py"
-      ],
-      "mentions": 4,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "list",
-      "files": [
-        "core/ww_slot.c",
-        "core/ww_slot.h",
-        "ww/hostctl.py",
-        "ww/manifest.py"
-      ],
-      "mentions": 4,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "new",
-      "files": [
-        "core/ww_io.c",
-        "core/ww_io.h",
-        "core/ww_launch.c",
-        "oracle/canary.py"
       ],
       "mentions": 4,
       "confidence": "EXTRACTED"
@@ -987,19 +997,6 @@
     },
     {
       "source": "gnu",
-      "target": "new",
-      "verb": "depends_on",
-      "strength": 0.4,
-      "confidence": "INFERRED",
-      "evidence": [
-        "core/ww_beacon.c->core/ww_io.h",
-        "core/ww_crypto.c->core/ww_io.h",
-        "core/ww_io.c->core/ww_io.h",
-        "core/ww_pipeline.c->core/ww_io.h"
-      ]
-    },
-    {
-      "source": "gnu",
       "target": "rat",
       "verb": "depends_on",
       "strength": 0.4,
@@ -1286,19 +1283,6 @@
     },
     {
       "source": "source",
-      "target": "new",
-      "verb": "depends_on",
-      "strength": 0.4,
-      "confidence": "INFERRED",
-      "evidence": [
-        "core/ww_beacon.c->core/ww_io.h",
-        "core/ww_crypto.c->core/ww_io.h",
-        "core/ww_io.c->core/ww_io.h",
-        "core/ww_pipeline.c->core/ww_io.h"
-      ]
-    },
-    {
-      "source": "source",
       "target": "rat",
       "verb": "depends_on",
       "strength": 0.4,
@@ -1471,7 +1455,7 @@
     },
     {
       "source": "gnu",
-      "target": "list",
+      "target": "find",
       "verb": "depends_on",
       "strength": 0.3,
       "confidence": "INFERRED",
@@ -1627,6 +1611,18 @@
     },
     {
       "source": "load",
+      "target": "find",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_slot.h",
+        "core/ww_host.c->core/ww_slot.h",
+        "core/ww_slot.c->core/ww_slot.h"
+      ]
+    },
+    {
+      "source": "load",
       "target": "hmac",
       "verb": "depends_on",
       "strength": 0.3,
@@ -1659,18 +1655,6 @@
         "core/ww_beacon.c->core/ww_crypto.h",
         "core/ww_crypto.c->core/ww_crypto.h",
         "ww/runner.py->ww/lazyc2_link.py"
-      ]
-    },
-    {
-      "source": "load",
-      "target": "list",
-      "verb": "depends_on",
-      "strength": 0.3,
-      "confidence": "INFERRED",
-      "evidence": [
-        "core/ww_beacon.c->core/ww_slot.h",
-        "core/ww_host.c->core/ww_slot.h",
-        "core/ww_slot.c->core/ww_slot.h"
       ]
     },
     {
@@ -1843,7 +1827,7 @@
     },
     {
       "source": "source",
-      "target": "list",
+      "target": "find",
       "verb": "depends_on",
       "strength": 0.3,
       "confidence": "INFERRED",
@@ -1909,6 +1893,28 @@
         "core/ww_beacon.c->core/ww_io.h",
         "core/ww_beacon.c->core/ww_slot.h"
       ]
+    },
+    {
+      "source": "beacon",
+      "target": "file",
+      "verb": "depends_on",
+      "strength": 0.2,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_beacon.c->core/ww_loader.h"
+      ]
+    },
+    {
+      "source": "bof",
+      "target": "all",
+      "verb": "depends_on",
+      "strength": 0.2,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_beacon.c->core/ww_slot.h"
+      ]
     }
   ],
   "dialectic": [
@@ -1919,8 +1925,8 @@
     "Thesis: `aes` centralizes 4 files; Antithesis: `lzss` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
     "Thesis: `aes` centralizes 4 files; Antithesis: `rat` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
     "Thesis: `aes` centralizes 4 files; Antithesis: `resolve` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `all` centralizes 8 files; Antithesis: `file` pulls 6 files with 4 shared (Jaccard 0.40); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?",
-    "Thesis: `all` centralizes 8 files; Antithesis: `memfd` pulls 5 files with 3 shared (Jaccard 0.30); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `all` centralizes 8 files; Antithesis: `new` pulls 4 files with 3 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?"
+    "Thesis: `all` centralizes 8 files; Antithesis: `file` pulls 7 files with 4 shared (Jaccard 0.36); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?",
+    "Thesis: `all` centralizes 8 files; Antithesis: `find` pulls 4 files with 3 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `all` centralizes 8 files; Antithesis: `memfd` pulls 5 files with 3 shared (Jaccard 0.30); Synthesis: should they merge, split by layer, or keep `bridges` explicit?"
   ]
 }

@@ -1,21 +1,24 @@
 # ww: cli
 
-*Community 4 | 3 files | cohesion 1.00*
+*Community 3 | 4 files | cohesion 0.75*
 
 ## Definition
 
-This community groups 3 file(s) rooted at `ww` with dominant language py (cohesion 1.00). Central symbols: `LazyC2Link`, `Scenario`, `__init__`, `_ensure_key`, `_is_sealed`, `_key`, `_load_payload_rat_key`, `_local_ips`. Core file: `ww/cli.py` (15 symbols). Documented purpose: ww CLI: build, pack, run, validate, report, keygen, verify..
+This community groups 4 file(s) rooted at `ww` with dominant language py (cohesion 0.75). Central symbols: `LazyC2Link`, `Scenario`, `__init__`, `_ensure_key`, `_is_sealed`, `_key`, `_load_payload_rat_key`, `_local_ips`. Core file: `ww/cli.py` (15 symbols). Documented purpose: SDD checks: the specs in docs/ and the schema must match the implementation..
 
 ## Files
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
+| `tests/spec_check.py` | py | testing | 2 | yes |
 | `ww/cli.py` | py | utility | 15 | yes |
 | `ww/lazyc2_link.py` | py | utility | 13 | yes |
 | `ww/runner.py` | py | utility | 11 | yes |
 
 ## Key Symbols
 
+- `check` (function, `tests/spec_check.py:20`) `def check(name, cond, detail)`
+- `main` (function, `tests/spec_check.py:26`) `def main()`
 - `_key` (function, `ww/cli.py:21`) `def _key(arg)`
 - `_ensure_key` (function, `ww/cli.py:25`) `def _ensure_key(path)`
 - `cmd_build` (function, `ww/cli.py:33`) `def cmd_build(args)`
@@ -44,22 +47,20 @@ This community groups 3 file(s) rooted at `ww` with dominant language py (cohesi
 - `poll` (method, `ww/lazyc2_link.py:161`) `def poll(self)` - Fetch and decrypt the next queued command, if any.
 - `report` (method, `ww/lazyc2_link.py:171`) `def report(self, command, output, extra)` - Send one report through the classic beacon channel.
 - `report_manifest` (method, `ww/lazyc2_link.py:190`) `def report_manifest(self, manifest_path, command)`
-- `Scenario` (class, `ww/runner.py:33`) `class Scenario`
-- `_simple_yaml` (function, `ww/runner.py:48`) `def _simple_yaml(text)` - Tiny YAML subset loader (scalars, inline lists, nested maps) for scenario.yaml.
 
 ## Internal vs External Edges
 
-- Internal resolved imports (EXTRACTED): 5
-- Cross-boundary resolved imports (EXTRACTED): 0
+- Internal resolved imports (EXTRACTED): 6
+- Cross-boundary resolved imports (EXTRACTED): 1
 
 ## Connections
 
-- [INFERRED] shares_context community 0 <-> 4 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (core: ww_beacon) and community 4 (ww: cli).
-- [INFERRED] shares_context community 1 <-> 4 (strength 0.5): Inferred shared context (layer utility) with no import path between community 1 (core: ww_launch) and community 4 (ww: cli).
-- [INFERRED] shares_context community 2 <-> 4 (strength 0.5): Inferred shared context (language py) with no import path between community 2 (ww: __init__) and community 4 (ww: cli).
-- [INFERRED] shares_context community 3 <-> 4 (strength 0.5): Inferred shared context (layer utility) with no import path between community 3 (core: ww_slot) and community 4 (ww: cli).
-- [INFERRED] shares_context community 4 <-> 5 (strength 0.5): Inferred shared context (language py and layer utility) with no import path between community 4 (ww: cli) and community 5 (ww: hostctl).
-- [INFERRED] shares_context community 4 <-> 6 (strength 0.5): Inferred shared context (language py and layer utility) with no import path between community 4 (ww: cli) and community 6 (orphans).
+- [EXTRACTED] depends_on community 3 <-> 2 (strength 0.9): Extracted import edge crosses communities: tests/spec_check.py imports ww/__init__.py.
+- [INFERRED] shares_context community 0 <-> 3 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (core: ww_beacon) and community 3 (ww: cli).
+- [INFERRED] shares_context community 1 <-> 3 (strength 0.5): Inferred shared context (layer utility) with no import path between community 1 (core: ww_launch) and community 3 (ww: cli).
+- [INFERRED] shares_context community 3 <-> 4 (strength 0.5): Inferred shared context (layer utility) with no import path between community 3 (ww: cli) and community 4 (core: ww_slot).
+- [INFERRED] shares_context community 3 <-> 5 (strength 0.5): Inferred shared context (language py) with no import path between community 3 (ww: cli) and community 5 (ww: hostctl).
+- [INFERRED] shares_context community 3 <-> 6 (strength 0.5): Inferred shared context (language py and layer utility) with no import path between community 3 (ww: cli) and community 6 (orphans).
 
 ## Risks
 
@@ -74,10 +75,11 @@ This community groups 3 file(s) rooted at `ww` with dominant language py (cohesi
 
 - Is the dangerous import `subprocess` in `ww/cli.py` still required, or can it be isolated?
 - What would break if the most connected file in ww: cli changed?
-- Should ww: cli be split, given cohesion 1.00?
+- Should ww: cli be split, given cohesion 0.75?
 
 ## Sources
 
+- `tests/spec_check.py`
 - `ww/cli.py`
 - `ww/lazyc2_link.py`
 - `ww/runner.py`

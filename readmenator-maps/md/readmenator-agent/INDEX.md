@@ -32,25 +32,30 @@
 | `scenarios/S09_frosty_bridge/driver.py` | FrostyStash-style decomposition driver: net + bridge + system over SQLite. | S09_frosty_bridge | 0 | 0 |
 | `scenarios/_template/payload.c` | - | misc | 1 | 0 |
 | `scripts/release.sh` | - | misc | 0 | 0 |
+| `tests/bdd.py` | Minimal stdlib BDD runner: Gherkin features + regex step registry. | tests | 21 | 0 |
+| `tests/mutation.py` | Mutation testing: a mutant that survives means the tests are weak. | tests | 3 | 0 |
 | `tests/run_all.sh` | - | tests | 0 | 0 |
+| `tests/spec_check.py` | SDD checks: the specs in docs/ and the schema must match the implementation. | tests | 2 | 0 |
 | `tests/t_ww.py` | T1-T6 regression harness for the oracle truth layer. | tests | 18 | 0 |
 | `tests/test_c_beacon.py` | - | tests | 6 | 0 |
 | `tests/test_canary.py` | - | tests | 5 | 0 |
+| `tests/test_collector.py` | - | tests | 4 | 0 |
 | `tests/test_host.py` | - | tests | 2 | 0 |
 | `tests/test_lazyc2_link.py` | - | tests | 9 | 0 |
 | `tests/test_manifest.py` | - | tests | 5 | 0 |
 | `tests/test_native_beacon.py` | Native C beacon end-to-end against the C mock lazyc2 server. | tests | 10 | 0 |
+| `tests/test_report.py` | - | tests | 3 | 0 |
 | `tests/test_rules.py` | - | tests | 7 | 0 |
 | `tests/test_tasking.py` | - | tests | 7 | 0 |
 | `tools/ww_mock_c2.c` | - | tools | 6 | 0 |
 | `tools/ww_morph.c` | - | tools | 2 | 0 |
-| `ww/__init__.py` | WhiteWraith: differential-detection research harness. | ww | 0 | 3 |
+| `ww/__init__.py` | WhiteWraith: differential-detection research harness. | ww | 0 | 7 |
 | `ww/cli.py` | ww CLI: build, pack, run, validate, report, keygen, verify. | ww | 15 | 0 |
 | `ww/collector.py` | Ground-truth collector: strace syscall trace + launcher memory events (+ optional pcap). | ww | 6 | 0 |
 | `ww/hostctl.py` | Resident CVM host client. | ww | 13 | 1 |
 | `ww/lazyc2_link.py` | lazyc2 protocol client: AES-256-CFB envelope, /report/ POST, /command/ poll. | ww | 13 | 2 |
 | `ww/manifest.py` | Oracle manifest: build, validate, sign and verify with ssh-keygen (ed25519). | ww | 8 | 0 |
 | `ww/report.py` | Differential coverage matrix across the three execution profiles. | ww | 4 | 0 |
-| `ww/runner.py` | Scenario runner: tasking -> launcher -> collector -> signed oracle manifest. | ww | 11 | 0 |
+| `ww/runner.py` | Scenario runner: tasking -> launcher -> collector -> signed oracle manifest. | ww | 11 | 1 |
 | `ww/tasking.py` | WWT1 tasking frame: LZSS (Okumura EI=11/EJ=4), AES-256-CFB, or both. | ww | 13 | 0 |
 | `ww/validate.py` | Rule pack validation: YARA, Sigma (subset), Suricata content, plus engine skips. | ww | 19 | 0 |
