@@ -6,7 +6,7 @@ description: 'WhiteWraith: compile-on-victim differential detection harness. Run
 
   '
 author: LazyOwn RedTeam
-version: '0.2.1'
+version: '0.2.2'
 enabled: true
 update: true
 params:
