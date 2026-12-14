@@ -1,13 +1,13 @@
 # `ww.runner`
 
-> Source: [ww/runner.py:1](../../ww/runner.py#L1) | language `py` | coverage 10.0% | [API index](../index.md)
+> Source: [ww/runner.py:1](../../ww/runner.py#L1) | language `py` | coverage 18.2% | [API index](../index.md)
 
 Scenario runner: tasking -> launcher -> collector -> signed oracle manifest.
 
 ## Contents
 
 - **Classes:** [`Scenario`](#scenario)
-- **Functions:** [`load_scenario`](#load_scenario), [`profile_label`](#profile_label), [`load_key`](#load_key), [`run_profile`](#run_profile), [`run_host_scenario`](#run_host_scenario), [`run_scenario`](#run_scenario), [`latest_run`](#latest_run), [`manifests_in`](#manifests_in)
+- **Functions:** [`load_scenario`](#load_scenario), [`profile_label`](#profile_label), [`load_key`](#load_key), [`run_profile`](#run_profile), [`run_host_scenario`](#run_host_scenario), [`run_benign_scenario`](#run_benign_scenario), [`run_scenario`](#run_scenario), [`latest_run`](#latest_run), [`manifests_in`](#manifests_in)
 - **Constants:** [`ROOT`](#root), [`LAUNCHER`](#launcher), [`BIN`](#bin), [`PROFILE_KINDS`](#profile_kinds)
 
 ## Call Graph
@@ -21,12 +21,14 @@ flowchart LR
     n_ww_runner_py__run_profile(["run_profile"])
     n_ww_runner_py__profile_label(["profile_label"])
     n_ww_runner_py__run_scenario(["run_scenario"])
+    n_ww_runner_py__run_benign_scenario(["run_benign_scenario"])
     n_ww_runner_py__run_host_scenario(["run_host_scenario"])
     n_ww_lazyc2_link_py__LazyC2Link___init__["lazyc2_link.LazyC2Link.__init__"]
     n_ww_lazyc2_link_py__LazyC2Link_report_manifest["lazyc2_link.LazyC2Link.report_manifest"]
     n_ww_tasking_py__pack["tasking.pack"]
     n_ww_runner_py__load_scenario --> n_ww_runner_py__Scenario
     n_ww_runner_py__run_profile --> n_ww_runner_py__profile_label
+    n_ww_runner_py__run_scenario --> n_ww_runner_py__run_benign_scenario
     n_ww_runner_py__run_scenario --> n_ww_runner_py__run_host_scenario
     n_ww_runner_py__run_scenario --> n_ww_runner_py__run_profile
     n_ww_runner_py__run_profile -.-> n_ww_lazyc2_link_py__LazyC2Link___init__
@@ -34,6 +36,8 @@ flowchart LR
     n_ww_runner_py__run_profile -.-> n_ww_tasking_py__pack
     n_ww_runner_py__run_host_scenario -.-> n_ww_lazyc2_link_py__LazyC2Link___init__
     n_ww_runner_py__run_host_scenario -.-> n_ww_lazyc2_link_py__LazyC2Link_report_manifest
+    n_ww_runner_py__run_benign_scenario -.-> n_ww_lazyc2_link_py__LazyC2Link___init__
+    n_ww_runner_py__run_benign_scenario -.-> n_ww_lazyc2_link_py__LazyC2Link_report_manifest
 ```
 
 ## Classes
@@ -65,6 +69,7 @@ class Scenario
 | [`description`](#scenario-description) | `str` | `''` |  |
 | [`kind`](#scenario-kind) | `str` | `'compile'` |  |
 | [`driver`](#scenario-driver) | `Path \| None` | `None` |  |
+| [`sample_ms`](#scenario-sample_ms) | `int` | `1000` |  |
 | [`dir`](#scenario-dir) | `Path \| None` | `None` |  |
 
 ---
@@ -75,7 +80,7 @@ class Scenario
 
 ### `load_scenario`
 
-`function` | [ww/runner.py:88](../../ww/runner.py#L88)
+`function` | [ww/runner.py:119](../../ww/runner.py#L119)
 
 ```python
 def load_scenario(path: str | Path) -> Scenario
@@ -99,7 +104,7 @@ def load_scenario(path: str | Path) -> Scenario
 
 ### `profile_label`
 
-`function` | [ww/runner.py:109](../../ww/runner.py#L109)
+`function` | [ww/runner.py:141](../../ww/runner.py#L141)
 
 ```python
 def profile_label(profile: str, c_mode: str) -> str
@@ -122,7 +127,7 @@ def profile_label(profile: str, c_mode: str) -> str
 
 ### `load_key`
 
-`function` | [ww/runner.py:113](../../ww/runner.py#L113)
+`function` | [ww/runner.py:145](../../ww/runner.py#L145)
 
 ```python
 def load_key(path: Path | None) -> bytes | None
@@ -142,7 +147,7 @@ def load_key(path: Path | None) -> bytes | None
 
 ### `run_profile`
 
-`function` | [ww/runner.py:122](../../ww/runner.py#L122)
+`function` | [ww/runner.py:154](../../ww/runner.py#L154)
 
 ```python
 def run_profile(scenario: Scenario, profile: str, c_mode: str, outdir: Path, tasking_mode: str, key: bytes | None, sign_key: Path | None, capture: bool = False, lazyc2_url: str | None = None, lazyc2_key: Path | None = None) -> Path
@@ -179,7 +184,7 @@ def run_profile(scenario: Scenario, profile: str, c_mode: str, outdir: Path, tas
 
 ### `run_host_scenario`
 
-`function` | [ww/runner.py:225](../../ww/runner.py#L225)
+`function` | [ww/runner.py:258](../../ww/runner.py#L258)
 
 ```python
 def run_host_scenario(scenario: Scenario, outroot: Path, sign_key: Path | None, capture: bool = False, lazyc2_url: str | None = None, lazyc2_key: Path | None = None) -> Path
@@ -208,11 +213,47 @@ def run_host_scenario(scenario: Scenario, outroot: Path, sign_key: Path | None, 
 
 ---
 
+<a id="run_benign_scenario"></a>
+
+### `run_benign_scenario`
+
+`function` | [ww/runner.py:323](../../ww/runner.py#L323)
+
+```python
+def run_benign_scenario(scenario: Scenario, outroot: Path, sign_key: Path | None, capture: bool = False, sample_ms: int | None = None, lazyc2_url: str | None = None, lazyc2_key: Path | None = None) -> Path
+```
+
+Sample a benign workload with the same sampler: a negative corpus for the rule pack.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `scenario` | `Scenario` |  |  |
+| `outroot` | `Path` |  |  |
+| `sign_key` | `Path \| None` |  |  |
+| `capture` | `bool` | `False` |  |
+| `sample_ms` | `int \| None` | `None` |  |
+| `lazyc2_url` | `str \| None` | `None` |  |
+| `lazyc2_key` | `Path \| None` | `None` |  |
+
+**Returns:** `Path`
+
+**Raises**
+
+- `RuntimeError`: (raised in the body, not documented)
+
+*Calls:* [`LazyC2Link.__init__`](ww.lazyc2_link.py.md#lazyc2link-__init__), [`LazyC2Link.report_manifest`](ww.lazyc2_link.py.md#lazyc2link-report_manifest)
+
+*Called by:* [`run_scenario`](#run_scenario)
+
+---
+
 <a id="run_scenario"></a>
 
 ### `run_scenario`
 
-`function` | [ww/runner.py:289](../../ww/runner.py#L289)
+`function` | [ww/runner.py:389](../../ww/runner.py#L389)
 
 ```python
 def run_scenario(scenario: Scenario, outroot: Path, tasking_mode: str | None = None, key: bytes | None = None, sign_key: Path | None = None, profiles: list[str] | None = None, c_modes: list[str] | None = None, capture: bool = False, lazyc2_url: str | None = None, lazyc2_key: Path | None = None) -> list[Path]
@@ -235,7 +276,7 @@ def run_scenario(scenario: Scenario, outroot: Path, tasking_mode: str | None = N
 
 **Returns:** `list[Path]`
 
-*Calls:* [`run_host_scenario`](#run_host_scenario), [`run_profile`](#run_profile)
+*Calls:* [`run_benign_scenario`](#run_benign_scenario), [`run_host_scenario`](#run_host_scenario), [`run_profile`](#run_profile)
 
 *Called by:* [`cmd_run`](ww.cli.py.md#cmd_run)
 
@@ -245,7 +286,7 @@ def run_scenario(scenario: Scenario, outroot: Path, tasking_mode: str | None = N
 
 ### `latest_run`
 
-`function` | [ww/runner.py:331](../../ww/runner.py#L331)
+`function` | [ww/runner.py:434](../../ww/runner.py#L434)
 
 ```python
 def latest_run(scenario_id: str, artifacts_root: Path) -> Path | None
@@ -268,7 +309,7 @@ def latest_run(scenario_id: str, artifacts_root: Path) -> Path | None
 
 ### `manifests_in`
 
-`function` | [ww/runner.py:339](../../ww/runner.py#L339)
+`function` | [ww/runner.py:442](../../ww/runner.py#L442)
 
 ```python
 def manifests_in(run_dir: Path) -> list[Path]

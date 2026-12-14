@@ -1,2 +1,5 @@
+# Oracle-normalized/content-level: ww validate substring-matches these rules over
+# tasking.bin and capture.pcap; it does not run Suricata. Deployable rules need
+# a live Suricata with real flow/offset semantics.
 alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"WhiteWraith tasking WWT1 frame in HTTP body"; flow:to_server,established; content:"WWT1"; depth:4; classtype:command-and-control; sid:1000001; rev:1;)
 alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"WhiteWraith CVM v2 module in HTTP body"; flow:to_server,established; content:"CVM|04|"; depth:4; classtype:command-and-control; sid:1000002; rev:1;)

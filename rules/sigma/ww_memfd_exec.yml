@@ -1,3 +1,4 @@
+# Oracle-normalized: validated against ww_launch events, not a live SIEM backend.
 title: Fileless execution from memfd (WhiteWraith S01)
 id: 8e0d3f1a-6b2c-4c7e-9a1f-ww0000000001
 status: experimental

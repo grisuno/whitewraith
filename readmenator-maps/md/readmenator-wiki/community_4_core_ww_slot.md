@@ -20,9 +20,9 @@ This community groups 3 file(s) rooted at `core` with dominant language c (cohes
 - `hexval` (function, `core/ww_host.c:18`) `static int hexval(int c)`
 - `hex_decode` (function, `core/ww_host.c:29`) `static uint8_t *hex_decode(const char *hex, size_t *out_len)`
 - `cmd_load` (function, `core/ww_host.c:50`) `static void cmd_load(char *args)`
-- `cmd_call` (function, `core/ww_host.c:81`) `static void cmd_call(char *args)`
-- `cmd_jit` (function, `core/ww_host.c:103`) `static void cmd_jit(char *args)`
-- `main` (function, `core/ww_host.c:120`) `int main(void)`
+- `cmd_call` (function, `core/ww_host.c:85`) `static void cmd_call(char *args)`
+- `cmd_jit` (function, `core/ww_host.c:107`) `static void cmd_jit(char *args)`
+- `main` (function, `core/ww_host.c:124`) `int main(void)`
 - `_GNU_SOURCE` (macro, `core/ww_slot.c:2`) `#define _GNU_SOURCE`
 - `func_name` (function, `core/ww_slot.c:14`) `static const char *func_name(CvmState *vm, uint32_t idx)`
 - `resolve_func` (function, `core/ww_slot.c:25`) `static int resolve_func(CvmState *vm, const char *name, uint32_t *out)`
@@ -58,7 +58,7 @@ This community groups 3 file(s) rooted at `core` with dominant language c (cohes
 - [INFERRED] shares_context community 3 <-> 4 (strength 0.5): Inferred shared context (layer utility) with no import path between community 3 (ww: cli) and community 4 (core: ww_slot).
 - [INFERRED] shares_context community 4 <-> 5 (strength 0.5): Inferred shared context (layer utility) with no import path between community 4 (core: ww_slot) and community 5 (ww: hostctl).
 - [INFERRED] shares_context community 4 <-> 6 (strength 0.5): Inferred shared context (layer utility) with no import path between community 4 (core: ww_slot) and community 6 (orphans).
-- [INFERRED] bridges community 4 <-> 1 (strength 0.4): Inferred cross-community bridge: core/ww_host.c reaches core/ww_lzss.c in 6 hops.
+- [INFERRED] bridges community 4 <-> 2 (strength 0.4): Inferred cross-community bridge: core/ww_host.c reaches core/ww_lzss.c in 6 hops.
 
 ## Risks
 

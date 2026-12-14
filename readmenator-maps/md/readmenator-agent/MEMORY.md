@@ -2,15 +2,15 @@
 
 > Cross-session context for agents. Sections 1-6 are regenerated from the source tree with zero LLM tokens: declared rules are quoted verbatim with `file:line`, measured baselines come from the scan. Section 7 is written by agents and humans and is preserved across rebuilds.
 
-Generated from 57 files at commit `be421b06d9fd`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
+Generated from 61 files at commit `7e6da841832f`. Read this first, then `readmenator-wiki/index.md`, then `readmenator . ask "<question>"` for anything specific.
 
 ## 1. Purpose and domain
 
 - What it is: WhiteWraith is an open research harness for the *compile-on-victim* class of (`README.md:5`)
-- Domain vocabulary (term, files): `run` (14), `load` (14), `source` (12), `key` (11), `gnu` (10), `report` (9), `all` (8), `read` (8), `payload` (7), `pack` (7), `file` (7), `canary` (6), `tasking` (6), `compile` (6), `decode` (6)
+- Domain vocabulary (term, files): `run` (15), `load` (14), `source` (12), `key` (11), `pack` (10), `gnu` (10), `report` (9), `payload` (8), `all` (8), `read` (8), `file` (7), `scenarios` (7), `canary` (6), `tasking` (6), `compile` (6)
 - Subsystem `core: ww_beacon`: 10 files, core `core/ww_beacon.c`
+- Subsystem `ww: __init__`: 9 files, core `ww/__init__.py`: WhiteWraith: differential-detection research harness.
 - Subsystem `core: ww_launch`: 7 files, core `core/ww_launch.c`: ww_execveat: if defined(__GLIBC__) && (__GLIBC__ < 2 || (__GLIBC__ == 2 && __GLIBC_MINOR__ < 34))
-- Subsystem `ww: __init__`: 7 files, core `ww/__init__.py`: WhiteWraith: differential-detection research harness.
 - Subsystem `ww: cli`: 4 files, core `ww/cli.py`: ww CLI: build, pack, run, validate, report, keygen, verify.
 - Subsystem `core: ww_slot`: 3 files, core `core/ww_slot.c`
 - Subsystem `ww: hostctl`: 2 files, core `ww/hostctl.py`: Resident CVM host client.
@@ -63,11 +63,11 @@ Declared:
 - events use `t_mono_ns`: launcher events are CLOCK_MONOTONIC, strace-derived (`CLAUDE.md:45`)
 
 Measured baseline:
-- py: 29 files, 217 symbols; docstrings on 7% of symbols; functions snake_case (98%); types PascalCase (100%); median file 99 lines, max 412.
-- c: 16 files, 172 symbols; docstrings on 1% of symbols; functions snake_case (100%); types PascalCase (0%); median file 188 lines, max 1092.
+- py: 32 files, 246 symbols; docstrings on 9% of symbols; functions snake_case (99%); types PascalCase (100%); median file 99 lines, max 490.
+- c: 16 files, 175 symbols; docstrings on 1% of symbols; functions snake_case (100%); types PascalCase (0%); median file 188 lines, max 1194.
 - h: 8 files, 51 symbols; docstrings on 0% of symbols; functions snake_case (100%); types PascalCase (0%); median file 22 lines, max 27.
 - sh: 4 files, 1 symbols; docstrings on 100% of symbols; functions snake_case (100%); median file 31 lines, max 44.
-- Tests: 15 files under tests; follow the existing naming (e.g. `test_c_beacon.py`).
+- Tests: 17 files under tests; follow the existing naming (e.g. `test_c_beacon.py`).
 
 ## 5. Minimum deliverables
 
@@ -78,7 +78,7 @@ Declared:
 
 Measured baseline:
 - Tests pass: `python -m pytest -q`.
-- Docstring coverage stays at or above 4%.
+- Docstring coverage stays at or above 5%.
 - No new security findings at medium or above (current: 0).
 - No new dependency cycles (current: 0).
 - Files stay under 300 lines where possible (`readmenator . lint`).
@@ -86,7 +86,7 @@ Measured baseline:
 
 ## 6. Risks to respect
 
-- God nodes (changes ripple widely): `core/ww_beacon.c`, `ww/__init__.py`, `core/ww_launch.c`, `core/ww_crypto.h`, `core/ww_io.h`
+- God nodes (changes ripple widely): `ww/__init__.py`, `core/ww_beacon.c`, `core/ww_launch.c`, `core/ww_crypto.h`, `core/ww_io.h`
 - Hotspots (complex and central): `core/ww_launch.c`, `core/ww_beacon.c`, `ww/lazyc2_link.py`, `ww/runner.py`, `core/ww_loader.c`
 - Full blast radius: `readmenator-agent/GOTCHAS.md`; findings: `readmenator-agent/SECURITY.md`.
 

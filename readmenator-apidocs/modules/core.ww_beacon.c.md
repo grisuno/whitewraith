@@ -66,7 +66,7 @@ struct ww_settings
 
 ### `outbuf`
 
-`struct` | [core/ww_beacon.c:235](../../core/ww_beacon.c#L235)
+`struct` | [core/ww_beacon.c:241](../../core/ww_beacon.c#L241)
 
 ```c
 struct outbuf
@@ -80,7 +80,7 @@ struct outbuf
 
 ### `main`
 
-`function` | [core/ww_beacon.c:622](../../core/ww_beacon.c#L622)
+`function` | [core/ww_beacon.c:660](../../core/ww_beacon.c#L660)
 
 ```c
 int main(int argc, char **argv)

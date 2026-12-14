@@ -57,10 +57,14 @@ struct opts {
     const char *events;
     const char *dump_dir;
     const char *pack;
+    const char *unpack;
     const char *out;
     const char *bof;
     const char *bof_args;
     const char *emit;
+    const char *canary_check;
+    const char *sample_exec;
+    int sample_ms;
     int compile_only;
 };
 
@@ -244,31 +248,36 @@ static int load_key(const char *path, uint8_t key[32])
                     key[i] = (uint8_t)v;
                 }
             }
-            memset(hex, 0, len + 1);
+            explicit_bzero(hex, len + 1);
             free(hex);
         }
     }
-    memset(buf, 0, len);
+    explicit_bzero(buf, len);
     free(buf);
     return rc;
 }
 
+static int canary_seg(const char **p)
+{
+    const char *s = *p;
+    while ((**p >= 'A' && **p <= 'Z') || (**p >= '0' && **p <= '9'))
+        (*p)++;
+    return *p > s;
+}
+
 static int canary_contract_ok(const char *t)
 {
-    const char *p = t + strlen(CANARY_PREFIX);
-    const char *last = strrchr(p, '-');
-    const char *first = strchr(p, '-');
-    if (!last || first == last)
+    const char *p = t;
+    if (strncmp(p, CANARY_PREFIX, strlen(CANARY_PREFIX)) != 0)
         return 0;
-    if (strlen(last + 1) != 8)
+    p += strlen(CANARY_PREFIX);
+    if (!canary_seg(&p) || *p++ != '-' || !canary_seg(&p) || *p++ != '-')
         return 0;
-    for (const char *q = last + 1; *q; q++)
-        if (!((*q >= '0' && *q <= '9') || (*q >= 'a' && *q <= 'f')))
+    for (int i = 0; i < 8; i++)
+        if (!((p[i] >= '0' && p[i] <= '9') || (p[i] >= 'a' && p[i] <= 'f')))
             return 0;
-    for (const char *q = p; q < last; q++)
-        if (*q != '-' && !((*q >= 'A' && *q <= 'Z') || (*q >= '0' && *q <= '9')))
-            return 0;
-    return 1;
+    p += 8;
+    return *p == 0;
 }
 
 static void find_canary(const uint8_t *src, size_t len)
@@ -574,17 +583,18 @@ static int sample_child(pid_t pid, int expect_exec)
         char perms[8] = {0};
         char dev[16] = {0};
         unsigned long inode;
-        int off;
+        unsigned int file_off;
+        int pos;
         char *pname = NULL;
         char *p;
         size_t len;
         const char *backed;
         int readable;
 
-        if (sscanf(line, "%lx-%lx %7s %x %15s %lu %n", &start, &end, perms, &off, dev, &inode,
-                   &off) < 6)
+        if (sscanf(line, "%lx-%lx %7s %x %15s %lu %n", &start, &end, perms, &file_off, dev,
+                   &inode, &pos) < 6)
             continue;
-        p = line + off;
+        p = line + pos;
         while (*p == ' ')
             p++;
         if (*p)
@@ -760,6 +770,36 @@ static int spawn_profile(const struct opts *o, int cvm_fd, int elf_fd, pid_t *pi
     return gate[1];
 }
 
+static int run_sample(const struct opts *o)
+{
+    pid_t pid;
+    int st = 0;
+    int ms = o->sample_ms > 0 ? o->sample_ms : 1000;
+    pid = fork();
+    if (pid < 0)
+        die("fork");
+    if (pid == 0) {
+        char *sargv[2];
+        sargv[0] = (char *)o->sample_exec;
+        sargv[1] = NULL;
+        execv(sargv[0], sargv);
+        _exit(127);
+    }
+    ev("\"type\":\"profile\",\"profile\":\"N\",\"mode\":\"sample\",\"pid\":%d", (int)pid);
+    for (int waited = 0; waited < ms && proc_alive(pid); waited += SAMPLE_SLEEP_US / 1000) {
+        sample_child(pid, 0);
+        usleep(SAMPLE_SLEEP_US);
+    }
+    if (wait_child(pid, &st) < 0)
+        return 1;
+    if (WIFEXITED(st)) {
+        ev("\"type\":\"profile.exit\",\"profile\":\"N\",\"exit\":%d", WEXITSTATUS(st));
+        return WEXITSTATUS(st);
+    }
+    ev("\"type\":\"profile.exit\",\"profile\":\"N\",\"signal\":%d", WTERMSIG(st));
+    return 128 + WTERMSIG(st);
+}
+
 static int run_profile(const struct opts *o, int cvm_fd, int elf_fd)
 {
     pid_t pid;
@@ -841,9 +881,11 @@ static void usage(const char *argv0)
             "usage: %s (--tasking F | --source F) [--key F] --minigcc P --ld P --cvm P\n"
             "          [--profile A|B|C] [--c-mode exec|reflect] [--events F] [--dump-dir D]\n"
             "       %s --pack MODE --source F --out F [--key F]\n"
+            "       %s --unpack F --out F [--key F]\n"
             "       %s --bof F [--bof-args \"a b\"] [--events F] [--dump-dir D]\n"
+            "       %s --sample-exec F [--sample-ms N] [--events F] [--dump-dir D]\n"
             "       %s (--tasking F | --source F) --compile-only [--emit cvm|elf|asm|source]\n",
-            argv0, argv0, argv0, argv0);
+             argv0, argv0, argv0, argv0, argv0, argv0);
 }
 
 int main(int argc, char **argv)
@@ -867,7 +909,9 @@ int main(int argc, char **argv)
             !strcmp(flag, "--minigcc") || !strcmp(flag, "--ld") || !strcmp(flag, "--cvm") ||
             !strcmp(flag, "--profile") || !strcmp(flag, "--c-mode") || !strcmp(flag, "--events") ||
             !strcmp(flag, "--dump-dir") || !strcmp(flag, "--tasking") || !strcmp(flag, "--out") ||
-            !strcmp(flag, "--bof") || !strcmp(flag, "--bof-args")) {
+            !strcmp(flag, "--bof") || !strcmp(flag, "--bof-args") || !strcmp(flag, "--canary-check") ||
+            !strcmp(flag, "--unpack") || !strcmp(flag, "--sample-exec") ||
+            !strcmp(flag, "--sample-ms")) {
             if (i + 1 >= argc) {
                 fprintf(stderr, "ww_launch: %s needs a value\n", flag);
                 usage(argv[0]);
@@ -876,6 +920,8 @@ int main(int argc, char **argv)
             val = argv[++i];
             if (!strcmp(flag, "--pack"))
                 o.pack = val;
+            else if (!strcmp(flag, "--unpack"))
+                o.unpack = val;
             else if (!strcmp(flag, "--source"))
                 o.source = val;
             else if (!strcmp(flag, "--key"))
@@ -902,6 +948,12 @@ int main(int argc, char **argv)
                 o.bof = val;
             else if (!strcmp(flag, "--bof-args"))
                 o.bof_args = val;
+            else if (!strcmp(flag, "--canary-check"))
+                o.canary_check = val;
+            else if (!strcmp(flag, "--sample-exec"))
+                o.sample_exec = val;
+            else if (!strcmp(flag, "--sample-ms"))
+                o.sample_ms = atoi(val);
         } else if (!strcmp(flag, "--compile-only")) {
             o.compile_only = 1;
         } else if (!strcmp(flag, "--emit")) {
@@ -925,7 +977,11 @@ int main(int argc, char **argv)
         fprintf(stderr, "ww_launch: invalid c-mode %s\n", o.c_mode);
         return 2;
     }
+    if (o.canary_check)
+        return canary_contract_ok(o.canary_check) ? 0 : 1;
     g_dump_dir = o.dump_dir;
+    if (o.dump_dir && mkdir(o.dump_dir, 0755) != 0 && errno != EEXIST)
+        die(o.dump_dir);
     have_key = load_key(o.key, key);
     if (have_key < 0) {
         fprintf(stderr, "ww_launch: invalid key (need 32 raw bytes or 64 hex chars)\n");
@@ -944,6 +1000,50 @@ int main(int argc, char **argv)
         if (g_ev)
             fclose(g_ev);
         return rc;
+    }
+    if (o.unpack) {
+        size_t flen = 0;
+        ssize_t n;
+        uint8_t *frame;
+        uint8_t *outb;
+        FILE *of;
+        size_t cap = 16u * 1024u * 1024u;
+        if (!o.out) {
+            fprintf(stderr, "ww_launch: --unpack needs --out\n");
+            return 2;
+        }
+        frame = read_file(o.unpack, &flen);
+        outb = malloc(cap);
+        if (!outb)
+            die("malloc");
+        n = ww_tasking_unpack(frame, flen, have_key ? key : NULL, outb, cap);
+        explicit_bzero(frame, flen);
+        free(frame);
+        if (n < 0) {
+            fprintf(stderr, "ww_launch: unpack failed\n");
+            free(outb);
+            return 2;
+        }
+        of = fopen(o.out, "wb");
+        if (!of)
+            die(o.out);
+        fwrite(outb, 1, (size_t)n, of);
+        fclose(of);
+        explicit_bzero(outb, (size_t)n);
+        free(outb);
+        return 0;
+    }
+    if (o.sample_exec) {
+        int rc2;
+        if (o.events) {
+            g_ev = fopen(o.events, "w");
+            if (!g_ev)
+                die(o.events);
+        }
+        rc2 = run_sample(&o);
+        if (g_ev)
+            fclose(g_ev);
+        return rc2;
     }
     if (o.pack) {
         size_t flen = 0, cap, n;
@@ -985,19 +1085,21 @@ int main(int argc, char **argv)
     }
     if (o.tasking) {
         size_t flen = 0;
+        ssize_t un;
         uint8_t *frame = read_file(o.tasking, &flen);
         unsigned fmode = flen > 4 ? frame[4] : 0;
         size_t cap = 16u * 1024u * 1024u;
         src = malloc(cap);
         if (!src)
             die("malloc");
-        srclen = ww_tasking_unpack(frame, flen, have_key ? key : NULL, src, cap);
+        un = ww_tasking_unpack(frame, flen, have_key ? key : NULL, src, cap);
         memset(frame, 0, flen);
         free(frame);
-        if (!srclen) {
+        if (un < 0) {
             fprintf(stderr, "ww_launch: bad tasking frame\n");
             return 2;
         }
+        srclen = (size_t)un;
         ev("\"type\":\"tasking\",\"mode\":\"%u\",\"len\":%lu", fmode, (unsigned long)srclen);
     } else {
         src = read_file(o.source, &srclen);

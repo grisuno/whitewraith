@@ -29,7 +29,10 @@ and the launcher discovers it from the compiled source itself.
 3. The token must appear in every artifact of the run: source, assembly,
    CVM module, ELF image, oracle manifest.
 4. The token must be found in process memory for every profile. A manifest
-   with zero `canary.hit` events is a failed run.
+   with zero `canary.hit` events is a failed run. Exception: profile `H`
+   (host-multiproc, S09) records `file:` hits from the driver dump directory
+   instead, because the driver spawns several short-lived processes and memory
+   sampling is not wired for H yet.
 5. A rule may only claim detection of a WhiteWraith artifact if it matches the
    canary or a byte sequence derived from the same artifact. Network-only rules
    are exempt.

@@ -1,8 +1,8 @@
 ```mermaid
 graph LR
     core_ww_beacon["core: ww_beacon"]
-    core_ww_launch["core: ww_launch"]
     ww___init__["ww: __init__"]
+    core_ww_launch["core: ww_launch"]
     ww_cli["ww: cli"]
     core_ww_slot["core: ww_slot"]
     ww_hostctl["ww: hostctl"]
@@ -18,7 +18,7 @@ graph LR
 
 ## Details
 
-Static architecture map of 57 files (c, h, py, sh) in 6 components: core: ww_beacon, core: ww_launch, ww: __init__, ww: cli, core: ww_slot, ww: hostctl. Structure is extracted statically without LLM calls; component prose may be enriched locally.
+Static architecture map of 61 files (S, c, h, py, sh) in 6 components: core: ww_beacon, ww: __init__, core: ww_launch, ww: cli, core: ww_slot, ww: hostctl. Structure is extracted statically without LLM calls; component prose may be enriched locally.
 
 ### core: ww_beacon (1)
 
@@ -35,7 +35,22 @@ core: ww_beacon groups 10 files (c, h) around WW_CRYPTO_H, ww_hex_decode, ww_b64
 - <a href="../core/ww_crypto.h">core/ww_crypto.h::ww_envelope_encrypt</a>
 - <a href="../core/ww_crypto.h">core/ww_crypto.h::ww_envelope_decrypt</a>
 
-### core: ww_launch (2)
+### ww: __init__ (2)
+
+ww: __init__ groups 9 files (py) around step, deco, find_step, _payload, _pack. Minimal stdlib BDD runner: Gherkin features + regex step registry.
+
+**Related Classes/Methods**:
+
+- <a href="../tests/bdd.py">tests/bdd.py::step</a>
+- <a href="../tests/bdd.py#L27-L33">tests/bdd.py::deco</a>
+- <a href="../tests/bdd.py#L34-L44">tests/bdd.py::find_step</a>
+- <a href="../tests/bdd.py#L45-L50">tests/bdd.py::_payload</a>
+- <a href="../tests/bdd.py#L51-L55">tests/bdd.py::_pack</a>
+- <a href="../tests/bdd.py#L56-L64">tests/bdd.py::_pack_nokey</a>
+- <a href="../tests/bdd.py#L65-L69">tests/bdd.py::_unpack_same</a>
+- <a href="../tests/bdd.py#L70-L75">tests/bdd.py::_pack_failed</a>
+
+### core: ww_launch (3)
 
 core: ww_launch groups 7 files (c, h) around WW_LZSS_H, ww_lzss_encode, ww_lzss_decode, ww_lzss_scrub, WW_LOADER_H. ww_execveat: if defined(__GLIBC__) && (__GLIBC__ < 2 || (__GLIBC__ == 2 &&...
 
@@ -50,35 +65,20 @@ core: ww_launch groups 7 files (c, h) around WW_LZSS_H, ww_lzss_encode, ww_lzss_
 - <a href="../core/ww_loader.h">core/ww_loader.h::ww_bof_release</a>
 - <a href="../core/ww_loader.h">core/ww_loader.h::ww_bof_load</a>
 
-### ww: __init__ (3)
-
-ww: __init__ groups 7 files (py) around step, deco, find_step, _payload, _pack. Minimal stdlib BDD runner: Gherkin features + regex step registry.
-
-**Related Classes/Methods**:
-
-- <a href="../tests/bdd.py">tests/bdd.py::step</a>
-- <a href="../tests/bdd.py#L27-L33">tests/bdd.py::deco</a>
-- <a href="../tests/bdd.py#L34-L44">tests/bdd.py::find_step</a>
-- <a href="../tests/bdd.py#L45-L50">tests/bdd.py::_payload</a>
-- <a href="../tests/bdd.py#L51-L55">tests/bdd.py::_pack</a>
-- <a href="../tests/bdd.py#L56-L64">tests/bdd.py::_pack_nokey</a>
-- <a href="../tests/bdd.py#L65-L69">tests/bdd.py::_unpack_same</a>
-- <a href="../tests/bdd.py#L70-L75">tests/bdd.py::_pack_failed</a>
-
 ### ww: cli (4)
 
-ww: cli groups 4 files (py) around encrypt, decrypt, load_key, _is_sealed, _load_payload_rat_key. SDD checks: the specs in docs/ and the schema must match the implementation.
+ww: cli groups 4 files (py) around _cfb, encrypt, decrypt, load_key, _is_sealed. SDD checks: the specs in docs/ and the schema must match the implementation.
 
 **Related Classes/Methods**:
 
-- <a href="../ww/lazyc2_link.py#L26-L33">ww/lazyc2_link.py::encrypt</a>
-- <a href="../ww/lazyc2_link.py#L34-L42">ww/lazyc2_link.py::decrypt</a>
-- <a href="../ww/lazyc2_link.py#L43-L56">ww/lazyc2_link.py::load_key</a>
-- <a href="../ww/lazyc2_link.py#L57-L60">ww/lazyc2_link.py::_is_sealed</a>
-- <a href="../ww/lazyc2_link.py#L61-L91">ww/lazyc2_link.py::_load_payload_rat_key</a>
-- <a href="../ww/lazyc2_link.py#L92-L115">ww/lazyc2_link.py::load_rat_key</a>
-- <a href="../ww/lazyc2_link.py#L116-L128">ww/lazyc2_link.py::_local_ips</a>
-- <a href="../ww/lazyc2_link.py">ww/lazyc2_link.py::LazyC2Link</a>
+- <a href="../ww/lazyc2_link.py#L26-L33">ww/lazyc2_link.py::_cfb</a>
+- <a href="../ww/lazyc2_link.py#L34-L41">ww/lazyc2_link.py::encrypt</a>
+- <a href="../ww/lazyc2_link.py#L42-L50">ww/lazyc2_link.py::decrypt</a>
+- <a href="../ww/lazyc2_link.py#L51-L64">ww/lazyc2_link.py::load_key</a>
+- <a href="../ww/lazyc2_link.py#L65-L68">ww/lazyc2_link.py::_is_sealed</a>
+- <a href="../ww/lazyc2_link.py#L69-L99">ww/lazyc2_link.py::_load_payload_rat_key</a>
+- <a href="../ww/lazyc2_link.py#L100-L123">ww/lazyc2_link.py::load_rat_key</a>
+- <a href="../ww/lazyc2_link.py#L124-L136">ww/lazyc2_link.py::_local_ips</a>
 
 ### core: ww_slot (5)
 

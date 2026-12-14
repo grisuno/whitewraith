@@ -2,14 +2,14 @@ CC ?= gcc
 CFLAGS ?= -O2 -std=c99 -D_GNU_SOURCE -Wall -Wextra
 BIN := build/bin
 CORE := core
-TOOLS ?= $(HOME)/src_note/c/boot/repo
+TOOLS ?= ../boot/repo
 CVM2 := $(TOOLS)/cvm/cvm2
 
-CORE_SRC := $(CORE)/ww_launch.c $(CORE)/ww_loader.c $(CORE)/ww_tasking.c \
+CORE_SRC := $(CORE)/ww_launch.c $(CORE)/ww_loader.c $(CORE)/ww_jump.S $(CORE)/ww_tasking.c \
             $(CORE)/ww_lzss.c $(CORE)/vendor/aes/aes.c $(CORE)/vendor/aes/aes_cfb.c
 
 BEACON_SRC := $(CORE)/ww_beacon.c $(CORE)/ww_crypto.c $(CORE)/ww_http.c \
-              $(CORE)/ww_slot.c $(CORE)/ww_loader.c $(CORE)/ww_pipeline.c \
+              $(CORE)/ww_slot.c $(CORE)/ww_loader.c $(CORE)/ww_jump.S $(CORE)/ww_pipeline.c \
               $(CORE)/ww_io.c $(CORE)/ww_tasking.c $(CORE)/ww_lzss.c \
               $(CORE)/vendor/aes/aes.c $(CORE)/vendor/aes/aes_cfb.c
 

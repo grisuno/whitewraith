@@ -2,56 +2,56 @@
 
 Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges (INFERRED).
 
-- `run` | files=14 | mentions=24 | `core/ww_launch.c`, `core/ww_pipeline.c`, `deploy.sh`, `rules/volatility/ww_cvm_scan.py`, `tests/bdd.py`, `tests/mutation.py`, `tests/run_all.sh`, `tests/t_ww.py`, `tests/test_c_beacon.py`, `tests/test_collector.py`
+- `run` | files=15 | mentions=27 | `core/ww_launch.c`, `core/ww_pipeline.c`, `deploy.sh`, `rules/volatility/ww_cvm_scan.py`, `tests/bdd.py`, `tests/mutation.py`, `tests/run_all.sh`, `tests/t_ww.py`, `tests/test_c_beacon.py`, `tests/test_collector.py`
 - `load` | files=14 | mentions=23 | `core/ww_beacon.c`, `core/ww_crypto.c`, `core/ww_crypto.h`, `core/ww_host.c`, `core/ww_launch.c`, `core/ww_loader.c`, `core/ww_loader.h`, `core/ww_slot.c`, `core/ww_slot.h`, `ww/hostctl.py`
 - `source` | files=12 | mentions=14 | `core/ww_beacon.c`, `core/ww_crypto.c`, `core/ww_host.c`, `core/ww_http.c`, `core/ww_io.c`, `core/ww_launch.c`, `core/ww_loader.c`, `core/ww_pipeline.c`, `core/ww_slot.c`, `tests/mutation.py`
 - `key` | files=11 | mentions=22 | `core/ww_crypto.c`, `core/ww_crypto.h`, `core/ww_launch.c`, `tests/test_lazyc2_link.py`, `tests/test_native_beacon.py`, `tests/test_tasking.py`, `tools/ww_mock_c2.c`, `ww/cli.py`, `ww/lazyc2_link.py`, `ww/manifest.py`
+- `pack` | files=10 | mentions=17 | `core/ww_tasking.c`, `core/ww_tasking.h`, `tests/bdd.py`, `tests/test_manifest.py`, `tests/test_rules.py`, `ww/cli.py`, `ww/manifest.py`, `ww/runner.py`, `ww/tasking.py`, `ww/validate.py`
 - `gnu` | files=10 | mentions=10 | `core/ww_beacon.c`, `core/ww_crypto.c`, `core/ww_host.c`, `core/ww_http.c`, `core/ww_io.c`, `core/ww_launch.c`, `core/ww_loader.c`, `core/ww_pipeline.c`, `core/ww_slot.c`, `tools/ww_mock_c2.c`
 - `report` | files=9 | mentions=16 | `core/ww_beacon.c`, `scenarios/S09_frosty_bridge/component.py`, `tests/t_ww.py`, `tests/test_lazyc2_link.py`, `tests/test_report.py`, `ww/cli.py`, `ww/lazyc2_link.py`, `ww/report.py`, `ww/validate.py`
+- `payload` | files=8 | mentions=15 | `scenarios/S01_compile_on_victim/payload.c`, `scenarios/S02_encrypted_tasking/payload.c`, `scenarios/S09_frosty_bridge/component.py`, `scenarios/_template/payload.c`, `tests/bdd.py`, `tests/test_native_beacon.py`, `tests/test_tasking.py`, `ww/lazyc2_link.py`
 - `all` | files=8 | mentions=12 | `core/ww_io.c`, `core/ww_io.h`, `core/ww_launch.c`, `core/ww_loader.c`, `core/ww_slot.c`, `core/ww_slot.h`, `tests/run_all.sh`, `tests/test_tasking.py`
 - `read` | files=8 | mentions=12 | `core/ww_http.c`, `core/ww_io.c`, `core/ww_io.h`, `core/ww_launch.c`, `core/ww_loader.c`, `tools/ww_mock_c2.c`, `ww/collector.py`, `ww/hostctl.py`
-- `payload` | files=7 | mentions=14 | `scenarios/S01_compile_on_victim/payload.c`, `scenarios/S02_encrypted_tasking/payload.c`, `scenarios/S09_frosty_bridge/component.py`, `scenarios/_template/payload.c`, `tests/bdd.py`, `tests/test_native_beacon.py`, `ww/lazyc2_link.py`
-- `pack` | files=7 | mentions=10 | `core/ww_tasking.c`, `core/ww_tasking.h`, `tests/bdd.py`, `tests/test_rules.py`, `ww/cli.py`, `ww/tasking.py`, `ww/validate.py`
-- `file` | files=7 | mentions=9 | `core/ww_io.c`, `core/ww_io.h`, `core/ww_launch.c`, `core/ww_loader.c`, `core/ww_loader.h`, `tests/mutation.py`, `ww/manifest.py`
-- `canary` | files=6 | mentions=21 | `core/ww_launch.c`, `oracle/canary.py`, `tests/bdd.py`, `tests/t_ww.py`, `tests/test_canary.py`, `ww/validate.py`
+- `file` | files=7 | mentions=10 | `core/ww_io.c`, `core/ww_io.h`, `core/ww_launch.c`, `core/ww_loader.c`, `core/ww_loader.h`, `tests/mutation.py`, `ww/manifest.py`
+- `scenarios` | files=7 | mentions=7 | `scenarios/S01_compile_on_victim/payload.c`, `scenarios/S02_encrypted_tasking/payload.c`, `scenarios/S09_frosty_bridge/component.py`, `scenarios/S09_frosty_bridge/driver.py`, `scenarios/S10_benign_jit/driver.py`, `scenarios/_template/payload.c`, `tests/test_runner.py`
+- `canary` | files=6 | mentions=22 | `core/ww_launch.c`, `oracle/canary.py`, `tests/bdd.py`, `tests/t_ww.py`, `tests/test_canary.py`, `ww/validate.py`
 - `tasking` | files=6 | mentions=20 | `core/ww_tasking.c`, `core/ww_tasking.h`, `scenarios/S02_encrypted_tasking/payload.c`, `tests/test_tasking.py`, `ww/runner.py`, `ww/tasking.py`
 - `compile` | files=6 | mentions=10 | `core/ww_beacon.c`, `core/ww_pipeline.c`, `core/ww_pipeline.h`, `scenarios/S01_compile_on_victim/payload.c`, `tests/test_host.py`, `ww/hostctl.py`
+- `profile` | files=6 | mentions=9 | `core/ww_launch.c`, `oracle/canary.py`, `scenarios/S10_benign_jit/driver.py`, `tests/test_manifest.py`, `tests/test_validate.py`, `ww/runner.py`
 - `decode` | files=6 | mentions=8 | `core/ww_crypto.c`, `core/ww_crypto.h`, `core/ww_host.c`, `core/ww_lzss.c`, `core/ww_lzss.h`, `ww/tasking.py`
 - `one` | files=6 | mentions=7 | `deploy.sh`, `oracle/canary.py`, `scenarios/S09_frosty_bridge/component.py`, `tests/mutation.py`, `ww/hostctl.py`, `ww/lazyc2_link.py`
+- `when` | files=6 | mentions=7 | `tests/test_manifest.py`, `tests/test_tasking.py`, `tests/test_validate.py`, `ww/lazyc2_link.py`, `ww/manifest.py`, `ww/runner.py`
 - `write` | files=6 | mentions=7 | `core/ww_http.c`, `core/ww_io.c`, `core/ww_io.h`, `core/ww_launch.c`, `tests/t_ww.py`, `ww/manifest.py`
+- `validate` | files=5 | mentions=17 | `oracle/canary.py`, `tests/test_validate.py`, `ww/cli.py`, `ww/manifest.py`, `ww/validate.py`
 - `bof` | files=5 | mentions=15 | `core/ww_beacon.c`, `core/ww_launch.c`, `core/ww_loader.c`, `core/ww_loader.h`, `tests/t_ww.py`
+- `check` | files=5 | mentions=8 | `oracle/canary.py`, `tests/spec_check.py`, `tests/t_ww.py`, `tests/test_validate.py`, `ww/validate.py`
 - `contract` | files=5 | mentions=8 | `core/ww_launch.c`, `oracle/canary.py`, `tests/t_ww.py`, `tests/test_canary.py`, `ww/validate.py`
 - `build` | files=5 | mentions=7 | `oracle/canary.py`, `tests/t_ww.py`, `ww/cli.py`, `ww/hostctl.py`, `ww/manifest.py`
+- `hex` | files=5 | mentions=7 | `core/ww_crypto.c`, `core/ww_crypto.h`, `core/ww_host.c`, `oracle/canary.py`, `ww/manifest.py`
 - `json` | files=5 | mentions=7 | `core/ww_crypto.c`, `core/ww_crypto.h`, `tests/t_ww.py`, `tests/test_rules.py`, `ww/lazyc2_link.py`
 - `magic` | files=5 | mentions=6 | `core/ww_launch.c`, `core/ww_tasking.h`, `rules/volatility/ww_cvm_scan.py`, `tests/test_rules.py`, `tests/test_tasking.py`
+- `unpack` | files=5 | mentions=6 | `core/ww_tasking.c`, `core/ww_tasking.h`, `tests/bdd.py`, `tests/test_tasking.py`, `ww/tasking.py`
 - `encode` | files=5 | mentions=5 | `core/ww_crypto.c`, `core/ww_crypto.h`, `core/ww_lzss.c`, `core/ww_lzss.h`, `ww/tasking.py`
 - `memfd` | files=5 | mentions=5 | `core/ww_io.c`, `core/ww_io.h`, `core/ww_launch.c`, `tests/test_native_beacon.py`, `ww/hostctl.py`
 - `request` | files=5 | mentions=5 | `core/ww_http.c`, `core/ww_http.h`, `tools/ww_mock_c2.c`, `ww/hostctl.py`, `ww/lazyc2_link.py`
-- `scenarios` | files=5 | mentions=5 | `scenarios/S01_compile_on_victim/payload.c`, `scenarios/S02_encrypted_tasking/payload.c`, `scenarios/S09_frosty_bridge/component.py`, `scenarios/S09_frosty_bridge/driver.py`, `scenarios/_template/payload.c`
 - `set` | files=5 | mentions=5 | `core/ww_beacon.c`, `core/ww_loader.c`, `tests/test_c_beacon.py`, `tests/test_native_beacon.py`, `ww/lazyc2_link.py`
 - `lzss` | files=4 | mentions=15 | `core/ww_lzss.c`, `core/ww_lzss.h`, `tests/test_tasking.py`, `ww/tasking.py`
-- `validate` | files=4 | mentions=13 | `oracle/canary.py`, `ww/cli.py`, `ww/manifest.py`, `ww/validate.py`
 - `lazyc2` | files=4 | mentions=12 | `tests/test_lazyc2_link.py`, `tests/test_native_beacon.py`, `ww/cli.py`, `ww/lazyc2_link.py`
+- `manifest` | files=4 | mentions=11 | `tests/test_manifest.py`, `ww/lazyc2_link.py`, `ww/manifest.py`, `ww/runner.py`
 - `beacon` | files=4 | mentions=10 | `core/ww_beacon.c`, `tests/test_c_beacon.py`, `tests/test_native_beacon.py`, `ww/lazyc2_link.py`
 - `host` | files=4 | mentions=10 | `core/ww_host.c`, `tests/test_host.py`, `ww/hostctl.py`, `ww/runner.py`
-- `manifest` | files=4 | mentions=10 | `tests/test_manifest.py`, `ww/lazyc2_link.py`, `ww/manifest.py`, `ww/runner.py`
 - `rat` | files=4 | mentions=10 | `core/ww_crypto.c`, `core/ww_crypto.h`, `tests/test_native_beacon.py`, `ww/lazyc2_link.py`
+- `elf` | files=4 | mentions=9 | `core/ww_beacon.c`, `core/ww_jump.S`, `core/ww_loader.c`, `core/ww_loader.h`
 - `max` | files=4 | mentions=8 | `core/ww_beacon.c`, `core/ww_launch.c`, `core/ww_slot.h`, `tools/ww_mock_c2.c`
+- `yaml` | files=4 | mentions=8 | `tests/test_rules.py`, `tests/test_runner.py`, `tests/test_validate.py`, `ww/runner.py`
 - `aes` | files=4 | mentions=7 | `core/ww_crypto.c`, `tests/test_tasking.py`, `ww/lazyc2_link.py`, `ww/tasking.py`
 - `envelope` | files=4 | mentions=7 | `core/ww_crypto.c`, `core/ww_crypto.h`, `tests/test_lazyc2_link.py`, `ww/lazyc2_link.py`
-- `profile` | files=4 | mentions=7 | `core/ww_launch.c`, `oracle/canary.py`, `tests/test_manifest.py`, `ww/runner.py`
+- `loader` | files=4 | mentions=7 | `core/ww_loader.c`, `core/ww_loader.h`, `tests/test_runner.py`, `ww/runner.py`
 - `release` | files=4 | mentions=7 | `core/ww_loader.c`, `core/ww_loader.h`, `deploy.sh`, `scripts/release.sh`
 - `decrypt` | files=4 | mentions=6 | `core/ww_crypto.c`, `core/ww_crypto.h`, `ww/lazyc2_link.py`, `ww/tasking.py`
-- `hex` | files=4 | mentions=6 | `core/ww_crypto.c`, `core/ww_crypto.h`, `core/ww_host.c`, `oracle/canary.py`
 - `resolve` | files=4 | mentions=6 | `core/ww_crypto.c`, `core/ww_crypto.h`, `core/ww_slot.c`, `ww/lazyc2_link.py`
 - `call` | files=4 | mentions=5 | `core/ww_host.c`, `core/ww_slot.c`, `core/ww_slot.h`, `ww/hostctl.py`
 - `find` | files=4 | mentions=5 | `core/ww_launch.c`, `core/ww_slot.c`, `core/ww_slot.h`, `tests/bdd.py`
-- `memory` | files=4 | mentions=5 | `rules/volatility/ww_cvm_scan.py`, `tests/test_c_beacon.py`, `ww/collector.py`, `ww/hostctl.py`
-- `module` | files=4 | mentions=5 | `rules/volatility/ww_cvm_scan.py`, `tests/test_c_beacon.py`, `tests/test_host.py`, `ww/hostctl.py`
-- `unpack` | files=4 | mentions=5 | `core/ww_tasking.c`, `core/ww_tasking.h`, `tests/bdd.py`, `ww/tasking.py`
-- `encrypt` | files=4 | mentions=4 | `core/ww_crypto.c`, `core/ww_crypto.h`, `ww/lazyc2_link.py`, `ww/tasking.py`
-- `free` | files=4 | mentions=4 | `core/ww_pipeline.c`, `core/ww_pipeline.h`, `core/ww_slot.c`, `tests/test_native_beacon.py`
-- `hmac` | files=4 | mentions=4 | `core/ww_crypto.c`, `core/ww_crypto.h`, `tests/test_native_beacon.py`, `ww/lazyc2_link.py`
 
 ## Verb Edges
 
@@ -72,11 +72,10 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `source` --depends_on--> `encode` (strength 0.50)
 - `bof` --depends_on--> `file` (strength 0.40)
 - `compile` --depends_on--> `load` (strength 0.40)
+- `elf` --depends_on--> `load` (strength 0.40)
 - `gnu` --depends_on--> `decrypt` (strength 0.40)
-- `gnu` --depends_on--> `encrypt` (strength 0.40)
 - `gnu` --depends_on--> `envelope` (strength 0.40)
 - `gnu` --depends_on--> `hex` (strength 0.40)
-- `gnu` --depends_on--> `hmac` (strength 0.40)
 - `gnu` --depends_on--> `json` (strength 0.40)
 - `gnu` --depends_on--> `key` (strength 0.40)
 - `gnu` --depends_on--> `memfd` (strength 0.40)
@@ -85,9 +84,7 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `gnu` --depends_on--> `resolve` (strength 0.40)
 - `gnu` --depends_on--> `write` (strength 0.40)
 - `key` --depends_on--> `decrypt` (strength 0.40)
-- `key` --depends_on--> `encrypt` (strength 0.40)
 - `key` --depends_on--> `envelope` (strength 0.40)
-- `key` --depends_on--> `hmac` (strength 0.40)
 - `key` --depends_on--> `json` (strength 0.40)
 - `key` --depends_on--> `rat` (strength 0.40)
 - `key` --depends_on--> `resolve` (strength 0.40)
@@ -95,26 +92,29 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `report` --depends_on--> `load` (strength 0.40)
 - `set` --depends_on--> `load` (strength 0.40)
 - `source` --depends_on--> `decrypt` (strength 0.40)
-- `source` --depends_on--> `encrypt` (strength 0.40)
 - `source` --depends_on--> `envelope` (strength 0.40)
 - `source` --depends_on--> `hex` (strength 0.40)
-- `source` --depends_on--> `hmac` (strength 0.40)
 - `source` --depends_on--> `json` (strength 0.40)
 - `source` --depends_on--> `key` (strength 0.40)
 - `source` --depends_on--> `memfd` (strength 0.40)
 - `source` --depends_on--> `rat` (strength 0.40)
 - `source` --depends_on--> `read` (strength 0.40)
 - `source` --depends_on--> `resolve` (strength 0.40)
+- `source` --depends_on--> `write` (strength 0.40)
+- `all` --depends_on--> `file` (strength 0.30)
+- `all` --depends_on--> `load` (strength 0.30)
+- `beacon` --depends_on--> `load` (strength 0.30)
+- `bof` --depends_on--> `elf` (strength 0.30)
 
 ## Dialectic
 
 - Thesis: `aes` centralizes 4 files; Antithesis: `decrypt` pulls 4 files with 3 shared (Jaccard 0.60); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `aes` centralizes 4 files; Antithesis: `encrypt` pulls 4 files with 3 shared (Jaccard 0.60); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `aes` centralizes 4 files; Antithesis: `envelope` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `aes` centralizes 4 files; Antithesis: `hmac` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `aes` centralizes 4 files; Antithesis: `lzss` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `aes` centralizes 4 files; Antithesis: `rat` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `aes` centralizes 4 files; Antithesis: `resolve` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `all` centralizes 8 files; Antithesis: `file` pulls 7 files with 4 shared (Jaccard 0.36); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
 - Thesis: `all` centralizes 8 files; Antithesis: `find` pulls 4 files with 3 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `all` centralizes 8 files; Antithesis: `memfd` pulls 5 files with 3 shared (Jaccard 0.30); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `all` centralizes 8 files; Antithesis: `read` pulls 8 files with 4 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `beacon` centralizes 4 files; Antithesis: `lazyc2` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?

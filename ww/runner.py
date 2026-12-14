@@ -42,35 +42,66 @@ class Scenario:
     description: str = ""
     kind: str = "compile"
     driver: Path | None = None
+    sample_ms: int = 1000
     dir: Path | None = None
 
 
 def _simple_yaml(text: str) -> dict[str, Any]:
-    """Tiny YAML subset loader (scalars, inline lists, nested maps) for scenario.yaml."""
+    """Tiny YAML subset loader for scenario.yaml; prefers PyYAML when installed."""
     try:
         import yaml
 
         return yaml.safe_load(text) or {}
     except ImportError:
-        pass
-    data: dict[str, Any] = {}
-    key = None
+        return _fallback_yaml(text)
+
+
+def _fallback_yaml(text: str) -> dict[str, Any]:
+    """Indentation parser: nested maps, block sequences, inline lists, block scalars."""
+    entries: list[tuple[int, str]] = []
     for raw in text.splitlines():
-        line = raw.split("#", 1)[0].rstrip()
-        if not line.strip():
+        line = raw.rstrip()
+        if not line.strip() or line.lstrip().startswith("#"):
             continue
-        if line.startswith("  ") and key:
-            if isinstance(data.get(key), dict) is False:
-                data[key] = {}
-            sub = line.strip()
-            if ":" in sub:
-                k, v = sub.split(":", 1)
-                data[key][k.strip()] = _scalar(v.strip())
-        elif ":" in line:
-            k, v = line.split(":", 1)
-            key = k.strip()
-            data[key] = _scalar(v.strip()) if v.strip() else {}
-    return data
+        entries.append((len(line) - len(line.lstrip(" ")), line.strip()))
+
+    def parse_block(i: int, indent: int) -> tuple[Any, int]:
+        if entries[i][1].startswith("- "):
+            seq: list[Any] = []
+            while i < len(entries) and entries[i][0] == indent and entries[i][1].startswith("- "):
+                seq.append(_scalar(entries[i][1][2:].strip()))
+                i += 1
+            return seq, i
+        mapping: dict[str, Any] = {}
+        while i < len(entries) and entries[i][0] == indent and not entries[i][1].startswith("- "):
+            head = entries[i][1]
+            key, sep, rest = head.partition(":")
+            if not sep:
+                raise ValueError(f"scenario.yaml: cannot parse line: {head!r}")
+            key, rest = key.strip(), rest.strip()
+            i += 1
+            if rest in (">", ">-", "|", "|-"):
+                chunk: list[str] = []
+                while i < len(entries) and entries[i][0] > indent:
+                    chunk.append(entries[i][1])
+                    i += 1
+                joiner = " " if rest.startswith(">") else "\n"
+                value = joiner.join(chunk)
+                mapping[key] = value if rest.endswith("-") else value + "\n"
+            elif rest:
+                mapping[key] = _scalar(rest)
+            elif i < len(entries) and entries[i][0] > indent:
+                mapping[key], i = parse_block(i, entries[i][0])
+            else:
+                mapping[key] = {}
+        return mapping, i
+
+    if not entries:
+        return {}
+    data, i = parse_block(0, entries[0][0])
+    if i != len(entries):
+        raise ValueError(f"scenario.yaml: cannot parse line: {entries[i][1]!r}")
+    return data if isinstance(data, dict) else {}
 
 
 def _scalar(v: str) -> Any:
@@ -102,6 +133,7 @@ def load_scenario(path: str | Path) -> Scenario:
         expected_detections={str(k): list(v) for k, v in (data.get("expected_detections") or {}).items()},
         kind=str(data.get("kind", "compile")),
         driver=(p.parent / str(data["driver"])).resolve() if data.get("driver") else None,
+        sample_ms=int(data.get("sample_ms", 1000)),
         dir=p.parent,
     )
 
@@ -205,6 +237,7 @@ def run_profile(
         "events": events,
         "canaries": canaries,
         "expected_detections": expected,
+        "pack": manifest_mod.pack_binding(outdir),
     }
     man_path = manifest_mod.write(man, outdir / "manifest.json")
     if sign_key is not None:
@@ -272,6 +305,7 @@ def run_host_scenario(
         "events": events,
         "canaries": [{"id": canary, "hits": hits}],
         "expected_detections": expected,
+        "pack": manifest_mod.pack_binding(outdir),
     }
     man_path = manifest_mod.write(man, outdir / "manifest.json")
     if sign_key is not None:
@@ -283,6 +317,72 @@ def run_host_scenario(
         link.report_manifest(man_path, command=f"whitewraith:{scenario.id}:HOST")
     if result.exit_code != scenario.expected_exit:
         raise RuntimeError(f"{run_id}: expected exit {scenario.expected_exit}, got {result.exit_code}")
+    return man_path
+
+
+def run_benign_scenario(
+    scenario: Scenario,
+    outroot: Path,
+    sign_key: Path | None,
+    capture: bool = False,
+    sample_ms: int | None = None,
+    lazyc2_url: str | None = None,
+    lazyc2_key: Path | None = None,
+) -> Path:
+    """Sample a benign workload with the same sampler: a negative corpus for the rule pack."""
+    if scenario.driver is None:
+        raise RuntimeError(f"{scenario.id}: benign scenario without driver")
+    stamp = dt.datetime.now().strftime("%Y%m%dT%H%M%S")
+    outdir = Path(outroot) / scenario.id / stamp / "N"
+    outdir.mkdir(parents=True, exist_ok=True)
+    wrapper = outdir / "workload.sh"
+    wrapper.write_text(f'#!/bin/sh\nexec "{sys.executable}" "{scenario.driver}"\n')
+    wrapper.chmod(0o755)
+    events_path = outdir / "launcher_events.jsonl"
+    dump_dir = outdir / "dump"
+    cmd = [
+        str(LAUNCHER),
+        "--sample-exec", str(wrapper),
+        "--sample-ms", str(sample_ms if sample_ms is not None else scenario.sample_ms),
+        "--events", str(events_path),
+        "--dump-dir", str(dump_dir),
+    ]
+    started = dt.datetime.now(dt.timezone.utc)
+    result = collector.run(cmd, outdir, capture=capture)
+    duration_ms = (dt.datetime.now(dt.timezone.utc) - started).total_seconds() * 1000
+    events = result.merged()
+    run_id = f"{scenario.id}-N-{started.strftime('%Y%m%dT%H%M%SZ')}-{secrets.token_hex(3)}"
+    man = {
+        "schema": manifest_mod.SCHEMA_ID,
+        "run_id": run_id,
+        "scenario": scenario.id,
+        "profile": "N",
+        "profile_kind": "benign-sample",
+        "started_at": started.isoformat(),
+        "duration_ms": round(duration_ms, 1),
+        "host": {
+            "hostname": platform.node(),
+            "kernel": platform.release(),
+            "arch": platform.machine(),
+        },
+        "artifacts": {},
+        "events": events,
+        "canaries": [],
+        "expected_detections": scenario.expected_detections.get("N", []),
+        "pack": manifest_mod.pack_binding(outdir),
+    }
+    man_path = manifest_mod.write(man, outdir / "manifest.json")
+    if sign_key is not None:
+        manifest_mod.sign(man_path, sign_key)
+    if lazyc2_url:
+        from .lazyc2_link import LazyC2Link
+
+        link = LazyC2Link(lazyc2_url, client_id=f"ww-{scenario.id}-N", key_path=lazyc2_key)
+        link.report_manifest(man_path, command=f"whitewraith:{scenario.id}:N")
+    if result.exit_code != scenario.expected_exit:
+        raise RuntimeError(
+            f"{run_id}: expected exit {scenario.expected_exit}, got {result.exit_code}"
+        )
     return man_path
 
 
@@ -298,8 +398,11 @@ def run_scenario(
     lazyc2_url: str | None = None,
     lazyc2_key: Path | None = None,
 ) -> list[Path]:
-    if scenario.kind == "host":
-        m = run_host_scenario(scenario, outroot, sign_key, capture=capture, lazyc2_url=lazyc2_url, lazyc2_key=lazyc2_key)
+    if scenario.kind in ("host", "benign"):
+        if scenario.kind == "host":
+            m = run_host_scenario(scenario, outroot, sign_key, capture=capture, lazyc2_url=lazyc2_url, lazyc2_key=lazyc2_key)
+        else:
+            m = run_benign_scenario(scenario, outroot, sign_key, capture=capture, lazyc2_url=lazyc2_url, lazyc2_key=lazyc2_key)
         stamp = m.parent.parent.name
         (Path(outroot) / scenario.id / stamp / "manifests.txt").write_text(str(m) + "\n")
         return [m]

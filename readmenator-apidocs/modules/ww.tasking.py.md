@@ -51,7 +51,7 @@ def lzss_encode(data: bytes) -> bytes
 
 ### `lzss_decode`
 
-`function` | [ww/tasking.py:130](../../ww/tasking.py#L130)
+`function` | [ww/tasking.py:133](../../ww/tasking.py#L133)
 
 ```python
 def lzss_decode(data: bytes, outlen: int | None = None) -> bytes
@@ -74,7 +74,7 @@ def lzss_decode(data: bytes, outlen: int | None = None) -> bytes
 
 ### `pack`
 
-`function` | [ww/tasking.py:179](../../ww/tasking.py#L179)
+`function` | [ww/tasking.py:190](../../ww/tasking.py#L190)
 
 ```python
 def pack(data: bytes, mode: int = MODE_LZSS, key: bytes | None = None) -> bytes
@@ -104,7 +104,7 @@ def pack(data: bytes, mode: int = MODE_LZSS, key: bytes | None = None) -> bytes
 
 ### `unpack`
 
-`function` | [ww/tasking.py:197](../../ww/tasking.py#L197)
+`function` | [ww/tasking.py:208](../../ww/tasking.py#L208)
 
 ```python
 def unpack(frame: bytes, key: bytes | None = None) -> bytes

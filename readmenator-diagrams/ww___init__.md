@@ -1,6 +1,6 @@
 # ww: __init__
 
-ww: __init__ groups 7 files (py) around step, deco, find_step, _payload, _pack. Minimal stdlib BDD runner: Gherkin features + regex step registry.
+ww: __init__ groups 9 files (py) around step, deco, find_step, _payload, _pack. Minimal stdlib BDD runner: Gherkin features + regex step registry.
 
 ```mermaid
 graph LR
@@ -9,11 +9,11 @@ graph LR
     tests -- "depends on" --> ww
 ```
 
-## tests (3.1)
+## tests (2.1)
 
-tests groups 6 files (py) around step, deco, find_step, _payload, _pack. Minimal stdlib BDD runner: Gherkin features + regex step registry.
+tests groups 8 files (py) around step, deco, find_step, _payload, _pack. Minimal stdlib BDD runner: Gherkin features + regex step registry.
 
-## ww (3.2)
+## ww (2.2)
 
 ww groups 1 files (py). WhiteWraith: differential-detection research harness.
 
@@ -24,5 +24,7 @@ ww groups 1 files (py). WhiteWraith: differential-detection research harness.
 - tests/test_lazyc2_link.py
 - tests/test_manifest.py
 - tests/test_report.py
+- tests/test_runner.py
 - tests/test_tasking.py
+- tests/test_validate.py
 - ww/__init__.py

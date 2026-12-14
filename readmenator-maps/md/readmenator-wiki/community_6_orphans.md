@@ -1,10 +1,10 @@
 # orphans
 
-*Community 6 | 24 files | cohesion 0.00*
+*Community 6 | 26 files | cohesion 0.00*
 
 ## Definition
 
-This community groups 24 file(s) rooted at `tests` with dominant language py (cohesion 0.00). Central symbols: `CBeaconTests`, `CanaryTests`, `CollectResult`, `Harness`, `NativeBeaconTests`, `Report`, `RulePackTests`, `RuleResult`. Core file: `ww/validate.py` (19 symbols). Documented purpose: Autor: Gris Iscomeback Correo electrónico: grisiscomeback[at]gmail[dot]com Fecha de creación: xx/xx/xxxx Licencia: GPL v3  Descripción:.
+This community groups 26 file(s) rooted at `tests` with dominant language py (cohesion 0.00). Central symbols: `CBeaconTests`, `CanaryTests`, `CollectResult`, `Harness`, `NativeBeaconTests`, `Report`, `RulePackTests`, `RuleResult`. Core file: `ww/validate.py` (21 symbols). Documented purpose: Autor: Gris Iscomeback Correo electrónico: grisiscomeback[at]gmail[dot]com Fecha de creación: xx/xx/xxxx Licencia: GPL v3  Descripción:.
 
 ## Files
 
@@ -14,17 +14,15 @@ This community groups 24 file(s) rooted at `tests` with dominant language py (co
 |------|----------|-------|---------|-----|
 | `tests/mutation.py` | py | testing | 3 | yes |
 | `tests/run_all.sh` | sh | testing | 0 | no |
-| `tests/t_ww.py` | py | testing | 18 | yes |
-| `tests/test_c_beacon.py` | py | testing | 6 | no |
+| `tests/t_ww.py` | py | testing | 19 | yes |
 
 ### `ww` (5 files)
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
 | `ww/collector.py` | py | utility | 6 | yes |
-| `ww/manifest.py` | py | utility | 8 | yes |
+| `ww/manifest.py` | py | utility | 12 | yes |
 | `ww/report.py` | py | utility | 4 | yes |
-| `ww/tasking.py` | py | utility | 13 | yes |
 
 ### `.` (3 files)
 
@@ -40,6 +38,12 @@ This community groups 24 file(s) rooted at `tests` with dominant language py (co
 |------|----------|-------|---------|-----|
 | `scenarios/S09_frosty_bridge/component.py` | py | presentation | 5 | yes |
 | `scenarios/S09_frosty_bridge/driver.py` | py | infrastructure | 0 | yes |
+
+### `core` (1 files)
+
+| File | Language | Layer | Symbols | Doc |
+|------|----------|-------|---------|-----|
+| `core/ww_jump.S` | S | utility | 1 | no |
 
 ### `oracle` (1 files)
 
@@ -65,6 +69,12 @@ This community groups 24 file(s) rooted at `tests` with dominant language py (co
 |------|----------|-------|---------|-----|
 | `scenarios/S02_encrypted_tasking/payload.c` | c | utility | 1 | no |
 
+### `scenarios/S10_benign_jit` (1 files)
+
+| File | Language | Layer | Symbols | Doc |
+|------|----------|-------|---------|-----|
+| `scenarios/S10_benign_jit/driver.py` | py | infrastructure | 0 | yes |
+
 ### `scenarios/_template` (1 files)
 
 | File | Language | Layer | Symbols | Doc |
@@ -83,11 +93,12 @@ This community groups 24 file(s) rooted at `tests` with dominant language py (co
 |------|----------|-------|---------|-----|
 | `tools/ww_morph.c` | c | utility | 2 | no |
 
-*... and 4 more files in this community.*
+*... and 6 more files in this community.*
 
 
 ## Key Symbols
 
+- `ww_elf_jump` (function, `core/ww_jump.S:4`)
 - `ensure_pkg` (function, `deploy.sh:22`) - Install or update one package (best effort: works offline with current versions, on PEP 668 systems,
 - `new_canary` (function, `oracle/canary.py:13`) `def new_canary(scenario, profile, nonce)` - Build one canary token: WW-CANARY-<scenario>-<profile>-<nonce8>.
 - `extract` (function, `oracle/canary.py:19`) `def extract(text)` - Return every canary-looking token in text, deduplicated, in order.
@@ -102,8 +113,8 @@ This community groups 24 file(s) rooted at `tests` with dominant language py (co
 - `morph` (function, `scenarios/S09_frosty_bridge/component.py:25`) `def morph(text, guid)`
 - `jline` (function, `scenarios/S09_frosty_bridge/component.py:30`) `def jline()`
 - `_recv` (function, `scenarios/S09_frosty_bridge/component.py:34`) `def _recv(conn)`
-- `main` (function, `scenarios/S09_frosty_bridge/component.py:41`) `def main(role, name, guid)`
-- `note` (function, `scenarios/S09_frosty_bridge/component.py:48`) `def note(kind, payload)`
+- `main` (function, `scenarios/S09_frosty_bridge/component.py:46`) `def main(role, name, guid)`
+- `note` (function, `scenarios/S09_frosty_bridge/component.py:53`) `def note(kind, payload)`
 - `main` (function, `scenarios/_template/payload.c:4`) `int main(void)`
 - `clear_pycache` (function, `tests/mutation.py:70`) `def clear_pycache()`
 - `run` (function, `tests/mutation.py:78`) `def run(cmd)`
@@ -117,7 +128,6 @@ This community groups 24 file(s) rooted at `tests` with dominant language py (co
 - `check` (method, `tests/t_ww.py:173`) `def check(self, name, cond, detail)`
 - `t1_gate_lost` (method, `tests/t_ww.py:176`) `def t1_gate_lost(self)`
 - `t2_regions` (method, `tests/t_ww.py:185`) `def t2_regions(self)`
-- `t3_json_escape` (method, `tests/t_ww.py:190`) `def t3_json_escape(self)`
 
 ## Internal vs External Edges
 
@@ -127,8 +137,8 @@ This community groups 24 file(s) rooted at `tests` with dominant language py (co
 ## Connections
 
 - [INFERRED] shares_context community 0 <-> 6 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (core: ww_beacon) and community 6 (orphans).
-- [INFERRED] shares_context community 1 <-> 6 (strength 0.5): Inferred shared context (layer utility) with no import path between community 1 (core: ww_launch) and community 6 (orphans).
-- [INFERRED] shares_context community 2 <-> 6 (strength 0.5): Inferred shared context (language py) with no import path between community 2 (ww: __init__) and community 6 (orphans).
+- [INFERRED] shares_context community 1 <-> 6 (strength 0.5): Inferred shared context (language py) with no import path between community 1 (ww: __init__) and community 6 (orphans).
+- [INFERRED] shares_context community 2 <-> 6 (strength 0.5): Inferred shared context (layer utility) with no import path between community 2 (core: ww_launch) and community 6 (orphans).
 - [INFERRED] shares_context community 3 <-> 6 (strength 0.5): Inferred shared context (language py and layer utility) with no import path between community 3 (ww: cli) and community 6 (orphans).
 - [INFERRED] shares_context community 4 <-> 6 (strength 0.5): Inferred shared context (layer utility) with no import path between community 4 (core: ww_slot) and community 6 (orphans).
 - [INFERRED] shares_context community 5 <-> 6 (strength 0.5): Inferred shared context (language py and layer utility) with no import path between community 5 (ww: hostctl) and community 6 (orphans).
@@ -139,19 +149,19 @@ This community groups 24 file(s) rooted at `tests` with dominant language py (co
 - [taint high] `tests/mutation.py` -> `tests/mutation.py` via `subprocess` (0 hops)
 - [taint high] `tests/t_ww.py` -> `tests/t_ww.py` via `subprocess` (0 hops)
 - [taint high] `tests/test_c_beacon.py` -> `tests/test_c_beacon.py` via `subprocess` (0 hops)
+- [taint high] `tests/test_canary.py` -> `tests/test_canary.py` via `subprocess` (0 hops)
 - [taint high] `tests/test_native_beacon.py` -> `tests/test_native_beacon.py` via `subprocess` (0 hops)
 - [taint medium] `tests/test_rules.py` -> `tests/test_rules.py` via `compile` (0 hops)
 - [taint high] `ww/collector.py` -> `ww/collector.py` via `subprocess` (0 hops)
 - [taint high] `ww/manifest.py` -> `ww/manifest.py` via `subprocess` (0 hops)
-- [taint medium] `ww/validate.py` -> `ww/validate.py` via `compile` (0 hops)
-- [dataflow UNCHECKED_ALLOC] `scenarios/S09_frosty_bridge/component.py:46` `main` `log`: Result of allocator stored in `log` is never checked against NULL.
-- [dataflow UNCHECKED_ALLOC] `scenarios/S09_frosty_bridge/component.py:65` `note` `srv`: Result of allocator stored in `srv` is never checked against NULL.
-- [dataflow UNCHECKED_ALLOC] `scenarios/S09_frosty_bridge/component.py:94` `note` `conn`: Result of allocator stored in `conn` is never checked against NULL.
+- [dataflow UNCHECKED_ALLOC] `scenarios/S09_frosty_bridge/component.py:51` `main` `log`: Result of allocator stored in `log` is never checked against NULL.
+- [dataflow UNCHECKED_ALLOC] `scenarios/S09_frosty_bridge/component.py:70` `note` `srv`: Result of allocator stored in `srv` is never checked against NULL.
+- [dataflow UNCHECKED_ALLOC] `scenarios/S09_frosty_bridge/component.py:99` `note` `conn`: Result of allocator stored in `conn` is never checked against NULL.
 - [dataflow UNCHECKED_ALLOC] `tests/test_c_beacon.py:21` `setUp` `s`: Result of allocator stored in `s` is never checked against NULL.
 
 ## Open Questions
 
-- Why do 10 file(s) lack file-level docs (e.g. `install.sh`)? What purpose do they serve?
+- Why do 11 file(s) lack file-level docs (e.g. `core/ww_jump.S`)? What purpose do they serve?
 - Is the dangerous import `subprocess` in `scenarios/S09_frosty_bridge/driver.py` still required, or can it be isolated?
 - What would break if the most connected file in orphans changed?
 - Should orphans be split, given cohesion 0.00?
@@ -159,6 +169,7 @@ This community groups 24 file(s) rooted at `tests` with dominant language py (co
 ## Sources
 
 - `app.py`
+- `core/ww_jump.S`
 - `deploy.sh`
 - `install.sh`
 - `oracle/canary.py`
@@ -167,6 +178,7 @@ This community groups 24 file(s) rooted at `tests` with dominant language py (co
 - `scenarios/S02_encrypted_tasking/payload.c`
 - `scenarios/S09_frosty_bridge/component.py`
 - `scenarios/S09_frosty_bridge/driver.py`
+- `scenarios/S10_benign_jit/driver.py`
 - `scenarios/_template/payload.c`
 - `scripts/release.sh`
 - `tests/mutation.py`
@@ -176,6 +188,4 @@ This community groups 24 file(s) rooted at `tests` with dominant language py (co
 - `tests/test_canary.py`
 - `tests/test_native_beacon.py`
 - `tests/test_rules.py`
-- `tools/ww_morph.c`
-- `ww/collector.py`
-- *... and 4 more*
+- *... and 6 more*

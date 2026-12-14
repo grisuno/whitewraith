@@ -50,8 +50,10 @@ def keygen(key_path: Path) -> dict[str, str]:
     if not pub.exists():
         pub = Path(str(key_path) + ".pub")
     signers = key_path.parent / "allowed_signers"
-    if not signers.exists():
-        signers.write_text(f"{DEFAULT_IDENTITY} {pub.read_text().strip()}\n")
+    entry = f"{DEFAULT_IDENTITY} {pub.read_text().strip()}\n"
+    existing = signers.read_text() if signers.exists() else ""
+    if entry.strip() not in existing:
+        signers.write_text(existing + ("" if not existing or existing.endswith("\n") else "\n") + entry)
     return {"key": str(key_path), "pub": str(pub), "allowed_signers": str(signers)}
 
 
@@ -104,6 +106,57 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: fh.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+PACK_EXCLUDE = {"manifest.json", "manifest.json.sig"}
+
+
+def merkle_root(leaves: list[str]) -> str:
+    """sha256 binary Merkle root over sorted hex leaf digests."""
+    import hashlib
+
+    if not leaves:
+        return hashlib.sha256(b"").hexdigest()
+    level = [bytes.fromhex(h) for h in sorted(leaves)]
+    while len(level) > 1:
+        if len(level) % 2:
+            level.append(level[-1])
+        level = [hashlib.sha256(level[i] + level[i + 1]).digest() for i in range(0, len(level), 2)]
+    return level[0].hex()
+
+
+def pack_files(run_dir: Path) -> dict[str, str]:
+    """Hash every raw evidence file in a run directory (manifest/signature excluded)."""
+    run_dir = Path(run_dir)
+    files: dict[str, str] = {}
+    for path in sorted(run_dir.rglob("*")):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(run_dir).as_posix()
+        if rel in PACK_EXCLUDE or rel.startswith("manifest.json."):
+            continue
+        files[rel] = sha256_file(path)
+    return files
+
+
+def pack_binding(run_dir: Path) -> dict[str, Any]:
+    files = pack_files(run_dir)
+    return {"merkle_root": merkle_root(list(files.values())), "files": files}
+
+
+def verify_pack(manifest: dict[str, Any], run_dir: Path) -> list[str]:
+    """Return pack-binding errors: missing, modified or unbound evidence files."""
+    pack = manifest.get("pack") or {}
+    declared = pack.get("files") or {}
+    if not declared:
+        return ["manifest has no pack binding"]
+    actual = pack_files(run_dir)
+    errors = [f"missing: {name}" for name in declared if name not in actual]
+    errors += [f"modified: {name}" for name, digest in declared.items() if name in actual and actual[name] != digest]
+    errors += [f"unbound: {name}" for name in actual if name not in declared]
+    if merkle_root(list(declared.values())) != pack.get("merkle_root"):
+        errors.append("merkle root mismatch")
+    return errors
 
 
 def have_ssh_keygen() -> bool:

@@ -115,9 +115,16 @@ def cmd_report(args: argparse.Namespace) -> int:
 
 
 def cmd_verify(args: argparse.Namespace) -> int:
-    ok = manifest_mod.verify(Path(args.manifest), Path(args.signers), identity=args.identity)
-    print("signature valid" if ok else "signature INVALID")
-    return 0 if ok else 1
+    path = Path(args.manifest)
+    sig_ok = manifest_mod.verify(path, Path(args.signers), identity=args.identity)
+    print("signature valid" if sig_ok else "signature INVALID")
+    man = json.loads(path.read_text())
+    pack_errors = manifest_mod.verify_pack(man, path.parent)
+    if pack_errors:
+        print("pack INVALID: " + "; ".join(pack_errors))
+    else:
+        print("pack valid")
+    return 0 if sig_ok and not pack_errors else 1
 
 
 def cmd_collect(args: argparse.Namespace) -> int:

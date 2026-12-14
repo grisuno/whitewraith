@@ -40,19 +40,35 @@ static int parse_url(const char *u, struct url *out)
     n = slash ? (size_t)(slash - rest) : strlen(rest);
     {
         char hp[256];
+        char *hostp = hp;
+        const char *portp = NULL;
         if (n >= sizeof(hp))
             n = sizeof(hp) - 1;
         memcpy(hp, rest, n);
         hp[n] = 0;
-        colon = strrchr(hp, ':');
-        if (colon && !strchr(colon, ']')) {
-            snprintf(out->port, sizeof(out->port), "%s", colon + 1);
-            *((char *)colon) = 0;
+        if (hp[0] == '[') {
+            char *close = strchr(hp, ']');
+            if (!close)
+                return -1;
+            *close = 0;
+            hostp = hp + 1;
+            if (close[1] == ':')
+                portp = close + 2;
+            else if (close[1] != 0)
+                return -1;
         } else {
+            colon = strrchr(hp, ':');
+            if (colon && colon == strchr(hp, ':')) {
+                *((char *)colon) = 0;
+                portp = colon + 1;
+            }
+        }
+        if (portp && *portp)
+            snprintf(out->port, sizeof(out->port), "%s", portp);
+        else
             snprintf(out->port, sizeof(out->port), "%s",
                      !strcmp(out->scheme, "https") ? "443" : "80");
-        }
-        snprintf(out->host, sizeof(out->host), "%s", hp);
+        snprintf(out->host, sizeof(out->host), "%s", hostp);
     }
     return 0;
 }
@@ -148,12 +164,21 @@ int ww_http_request(const char *url_str, const char *method, const uint8_t *body
         goto done;
     if (rat_key) {
         char hexsig[65];
+        int n;
         if (ww_hmac_sha256_hex(rat_key, body, blen, hexsig, sizeof(hexsig)) != 0)
             goto done;
-        hlen += snprintf(header + hlen, sizeof(header) - (size_t)hlen, "X-Signature: %s\r\n",
-                         hexsig);
+        n = snprintf(header + hlen, sizeof(header) - (size_t)hlen, "X-Signature: %s\r\n",
+                     hexsig);
+        if (n < 0 || (size_t)n >= sizeof(header) - (size_t)hlen)
+            goto done;
+        hlen += n;
     }
-    hlen += snprintf(header + hlen, sizeof(header) - (size_t)hlen, "\r\n");
+    {
+        int n = snprintf(header + hlen, sizeof(header) - (size_t)hlen, "\r\n");
+        if (n < 0 || (size_t)n >= sizeof(header) - (size_t)hlen)
+            goto done;
+        hlen += n;
+    }
     if (io_write(ssl, fd, (const uint8_t *)header, (size_t)hlen) != 0)
         goto done;
     if (blen && io_write(ssl, fd, body, blen) != 0)
@@ -178,8 +203,18 @@ int ww_http_request(const char *url_str, const char *method, const uint8_t *body
     if (!sep)
         goto done;
     hdr_len = (size_t)(sep - raw) + 4;
-    if (sscanf((char *)raw, "HTTP/%*s %d", &out->status) != 1)
-        goto done;
+    {
+        char status_line[64];
+        size_t sl = 0;
+        while (sl < sizeof(status_line) - 1 && sl < hdr_len &&
+               raw[sl] != '\r' && raw[sl] != '\n') {
+            status_line[sl] = (char)raw[sl];
+            sl++;
+        }
+        status_line[sl] = 0;
+        if (sscanf(status_line, "HTTP/%*s %d", &out->status) != 1)
+            goto done;
+    }
     {
         size_t bodylen = rawlen - hdr_len;
         out->body = malloc(bodylen ? bodylen : 1);

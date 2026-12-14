@@ -74,12 +74,16 @@ class _BitReader:
 
 def lzss_encode(data: bytes) -> bytes:
     w = _BitWriter()
-    buf = bytearray(b" " * (N - F))
+    buf = bytearray(N * 2)
+    for i in range(N - F):
+        buf[i] = 0x20
     pos = 0
-    take = min(N * 2 - (N - F), len(data))
-    buf += data[:take]
-    pos += take
-    bufferend = len(buf)
+    i = N - F
+    while i < N * 2 and pos < len(data):
+        buf[i] = data[pos]
+        i += 1
+        pos += 1
+    bufferend = i
     r = N - F
     s = 0
     while r < bufferend:
@@ -115,14 +119,13 @@ def lzss_encode(data: bytes) -> bytes:
         s += y
         if r >= N * 2 - F:
             buf[:N] = buf[N:]
-            del buf[N:]
             bufferend -= N
             r -= N
             s -= N
-            take = min(N * 2 - bufferend, len(data) - pos)
-            buf += data[pos : pos + take]
-            pos += take
-            bufferend = len(buf)
+            while bufferend < N * 2 and pos < len(data):
+                buf[bufferend] = data[pos]
+                bufferend += 1
+                pos += 1
     w.flush()
     return bytes(w.out)
 
@@ -162,17 +165,25 @@ def lzss_decode(data: bytes, outlen: int | None = None) -> bytes:
     return bytes(out)
 
 
-def _aes_cfb_encrypt(plain: bytes, key: bytes, iv: bytes) -> bytes:
-    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+def _cfb():
+    try:
+        from cryptography.hazmat.decrepit.ciphers.modes import CFB
+    except ImportError:
+        from cryptography.hazmat.primitives.ciphers.modes import CFB
+    return CFB
 
-    enc = Cipher(algorithms.AES(key), modes.CFB(iv)).encryptor()
+
+def _aes_cfb_encrypt(plain: bytes, key: bytes, iv: bytes) -> bytes:
+    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms
+
+    enc = Cipher(algorithms.AES(key), _cfb()(iv)).encryptor()
     return enc.update(plain) + enc.finalize()
 
 
 def _aes_cfb_decrypt(cipher: bytes, key: bytes, iv: bytes) -> bytes:
-    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms
 
-    dec = Cipher(algorithms.AES(key), modes.CFB(iv)).decryptor()
+    dec = Cipher(algorithms.AES(key), _cfb()(iv)).decryptor()
     return dec.update(cipher) + dec.finalize()
 
 
@@ -208,7 +219,7 @@ def unpack(frame: bytes, key: bytes | None = None) -> bytes:
             raise ValueError("AES frame needs a key and an IV")
         payload = _aes_cfb_decrypt(payload[16:], key, payload[:16])
     if mode in (MODE_LZSS, MODE_AES_LZSS):
-        out = lzss_decode(payload, orig)
+        out = lzss_decode(payload, orig + 1)
         if len(out) != orig:
             raise ValueError("LZSS decode length mismatch")
         return out

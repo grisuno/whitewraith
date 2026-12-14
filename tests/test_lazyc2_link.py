@@ -18,14 +18,19 @@ class LazyC2LinkTests(unittest.TestCase):
         self.assertEqual(lazyc2_link.decrypt(body, key), data)
 
     def test_envelope_matches_lazyc2_wire_format(self):
-        from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+        from cryptography.hazmat.primitives.ciphers import Cipher, algorithms
+
+        try:
+            from cryptography.hazmat.decrepit.ciphers.modes import CFB
+        except ImportError:
+            from cryptography.hazmat.primitives.ciphers.modes import CFB
 
         key = os.urandom(32)
         data = b"oracle manifest summary"
         body = lazyc2_link.encrypt(data, key)
         raw = base64.b64decode(body)
         iv, ct = raw[:16], raw[16:]
-        dec = Cipher(algorithms.AES(key), modes.CFB(iv)).decryptor()
+        dec = Cipher(algorithms.AES(key), CFB(iv)).decryptor()
         self.assertEqual(dec.update(ct) + dec.finalize(), data)
 
     def test_key_loading(self):

@@ -54,6 +54,47 @@ class TaskingTests(unittest.TestCase):
             subprocess.run([str(launcher), "--pack", "0", "--source", str(src), "--out", str(out)], check=True)
             self.assertEqual(tasking.unpack(out.read_bytes()), payload)
 
+    def test_c_unpack_interop_when_built(self):
+        launcher = ROOT / "build" / "bin" / "ww_launch"
+        if not launcher.exists():
+            self.skipTest("ww_launch not built")
+        rng = random.Random(11)
+        payloads = (b"", bytes(rng.choice(b"abcdefgh \n") for _ in range(4096)))
+        with tempfile.TemporaryDirectory() as td:
+            frame = Path(td) / "in.wwt1"
+            out = Path(td) / "out.bin"
+            keyfile = Path(td) / "key.bin"
+            keyfile.write_bytes(KEY)
+            for payload in payloads:
+                for mode in (tasking.MODE_LZSS, tasking.MODE_AES_LZSS):
+                    frame.write_bytes(tasking.pack(payload, mode, KEY))
+                    cmd = [str(launcher), "--unpack", str(frame), "--out", str(out)]
+                    if mode != tasking.MODE_LZSS:
+                        cmd += ["--key", str(keyfile)]
+                    subprocess.run(cmd, check=True)
+                    self.assertEqual(out.read_bytes(), payload, (mode, len(payload)))
+
+    def test_c_rejects_orig_zero_with_payload(self):
+        launcher = ROOT / "build" / "bin" / "ww_launch"
+        if not launcher.exists():
+            self.skipTest("ww_launch not built")
+        frame = tasking.pack(b"whitewraith " * 100, tasking.MODE_LZSS)
+        lying = frame[:12] + (0).to_bytes(4, "little") + frame[16:]
+        with tempfile.TemporaryDirectory() as td:
+            src = Path(td) / "in.wwt1"
+            out = Path(td) / "out.bin"
+            src.write_bytes(lying)
+            proc = subprocess.run([str(launcher), "--unpack", str(src), "--out", str(out)])
+            self.assertNotEqual(proc.returncode, 0)
+
+    def test_lying_orig_rejected(self):
+        data = b"whitewraith " * 100
+        frame = tasking.pack(data, tasking.MODE_LZSS)
+        orig = int.from_bytes(frame[12:16], "little")
+        lying = frame[:12] + (orig - 1).to_bytes(4, "little") + frame[16:]
+        with self.assertRaises(ValueError):
+            tasking.unpack(lying)
+
 
 if __name__ == "__main__":
     unittest.main()

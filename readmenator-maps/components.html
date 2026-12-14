@@ -65,25 +65,25 @@ footer{color:var(--cb-muted);font-size:12px;margin:24px 0}
 <button type="button" id="cb-theme" title="Toggle light and dark theme">Theme</button></div>
 <main>
 <h1>Component Diagrams</h1>
-<div class="chips"><span>6 components</span><span>6 relations</span><span>57 files</span></div>
+<div class="chips"><span>6 components</span><span>6 relations</span><span>61 files</span></div>
 <div class="legend"><span class="legend-title">Layer</span><span><i style="background:#fb923c"></i>testing</span><span><i style="background:#94a3b8"></i>utility</span></div>
 <div class="diagram-controls"><button type="button" id="cb-reset" title="Reset pan and zoom">Reset Layout</button><button type="button" id="cb-fit" title="Fit the diagram to the view">Fit to View</button><button type="button" id="cb-png" title="Export the diagram as PNG">Export PNG</button></div>
-<div class="cb-wrap"><svg id="cb-diagram" class="cb-diagram" viewBox="0 0 7070 412" role="img" aria-label="Component diagram"><defs><marker id="cb-diagram-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="cb-arrow"/></marker></defs><path d="M310.0 206.0 C415.0 206.0 415.0 107.0 520.0 107.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:4.3"/><text x="415.0" y="148.5" class="cb-edge-label">calls into</text><text x="415.0" y="162.5" class="cb-edge-sub">5 calls · 1 imports</text><path d="M310.0 206.0 C415.0 206.0 415.0 305.0 520.0 305.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="415.0" y="247.5" class="cb-edge-label">calls into</text><text x="415.0" y="261.5" class="cb-edge-sub">9 calls · 1 imports</text><path d="M7030.0 107.0 C7080.0 107.0 6710.0 305.0 6760.0 305.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:4.1"/><text x="6895.0" y="198.0" class="cb-edge-label">calls into</text><text x="6895.0" y="212.0" class="cb-edge-sub">5 calls · 0 imports</text><path d="M7030.0 107.0 C7080.0 107.0 6230.0 206.0 6280.0 206.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:2.5"/><text x="6655.0" y="148.5" class="cb-edge-label">calls into</text><text x="6655.0" y="162.5" class="cb-edge-sub">1 calls · 0 imports</text><path d="M7030.0 305.0 C7080.0 305.0 6710.0 107.0 6760.0 107.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:2.5"/><text x="6895.0" y="198.0" class="cb-edge-label">depends on</text><text x="6895.0" y="212.0" class="cb-edge-sub">0 calls · 1 imports</text><path d="M6550.0 206.0 C6655.0 206.0 6655.0 305.0 6760.0 305.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:3.5"/><text x="6655.0" y="247.5" class="cb-edge-label">calls into</text><text x="6655.0" y="261.5" class="cb-edge-sub">3 calls · 0 imports</text><g class="cb-node linked hub" data-desc="core: ww_beacon groups 10 files (c, h) around WW_CRYPTO_H, ww_hex_decode, ww_b64_encode, ww_b64_decode, ww_xor_apply."><a href="#comp-1"><rect x="40.0" y="139.0" width="270" height="134" rx="10" stroke="#94a3b8" stroke-width="3"/><text x="54.0" y="163.0" class="cb-node-label">core: ww_beacon</text><text x="54.0" y="179.0" class="cb-node-sub">10 files · 87 symbols</text><circle cx="60.0" cy="191.0" r="4" fill="#94a3b8"/><text x="70.0" y="195.0" class="cb-node-layer">utility</text><text x="54.0" y="211.0" class="cb-node-sym">WW_CRYPTO_H</text><text x="54.0" y="225.0" class="cb-node-sym">ww_hex_decode</text><text x="54.0" y="239.0" class="cb-node-sym">ww_b64_encode</text><text x="54.0" y="253.0" class="cb-node-sub">+61 more</text><text x="296.0" y="159.0" class="cb-node-hub">HUB</text></a></g><g class="cb-node" data-desc="core: ww_launch groups 7 files (c, h) around WW_LZSS_H, ww_lzss_encode, ww_lzss_decode, ww_lzss_scrub, WW_LOADER_H. ww_execveat: if defined(__GLIBC__) &amp;&amp; (__GLIBC__ &lt; 2 || (__GLIBC__ == 2 &amp;&amp;..."><a href="#comp-2"><rect x="520.0" y="40.0" width="270" height="134" rx="10" stroke="#94a3b8" stroke-width="2.5"/><text x="534.0" y="64.0" class="cb-node-label">core: ww_launch</text><text x="534.0" y="80.0" class="cb-node-sub">7 files · 100 symbols</text><circle cx="540.0" cy="92.0" r="4" fill="#94a3b8"/><text x="550.0" y="96.0" class="cb-node-layer">utility</text><text x="534.0" y="112.0" class="cb-node-sym">WW_LZSS_H</text><text x="534.0" y="126.0" class="cb-node-sym">ww_lzss_encode</text><text x="534.0" y="140.0" class="cb-node-sym">ww_lzss_decode</text><text x="534.0" y="154.0" class="cb-node-sub">+82 more</text></a></g><g class="cb-node linked" data-desc="ww: __init__ groups 7 files (py) around step, deco, find_step, _payload, _pack. Minimal stdlib BDD runner: Gherkin features + regex step registry."><a href="#comp-3"><rect x="6760.0" y="40.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="3"/><text x="6774.0" y="64.0" class="cb-node-label">ww: __init__</text><text x="6774.0" y="80.0" class="cb-node-sub">7 files · 49 symbols</text><circle cx="6780.0" cy="92.0" r="4" fill="#fb923c"/><text x="6790.0" y="96.0" class="cb-node-layer">testing</text><text x="6774.0" y="112.0" class="cb-node-sym">step</text><text x="6774.0" y="126.0" class="cb-node-sym">deco</text><text x="6774.0" y="140.0" class="cb-node-sym">find_step</text><text x="6774.0" y="154.0" class="cb-node-sub">+46 more</text></a></g><g class="cb-node" data-desc="ww: cli groups 4 files (py) around encrypt, decrypt, load_key, _is_sealed, _load_payload_rat_key. SDD checks: the specs in docs/ and the schema must match the implementation."><a href="#comp-4"><rect x="6760.0" y="238.0" width="270" height="134" rx="10" stroke="#94a3b8" stroke-width="2.5"/><text x="6774.0" y="262.0" class="cb-node-label">ww: cli</text><text x="6774.0" y="278.0" class="cb-node-sub">4 files · 41 symbols</text><circle cx="6780.0" cy="290.0" r="4" fill="#94a3b8"/><text x="6790.0" y="294.0" class="cb-node-layer">utility</text><text x="6774.0" y="310.0" class="cb-node-sym">encrypt</text><text x="6774.0" y="324.0" class="cb-node-sym">decrypt</text><text x="6774.0" y="338.0" class="cb-node-sym">load_key</text><text x="6774.0" y="352.0" class="cb-node-sub">+36 more</text></a></g><g class="cb-node" data-desc="core: ww_slot groups 3 files (c, h) around WW_SLOT_H, WW_MAX_SLOTS, ww_slot, ww_slot_find, ww_slot_load."><a href="#comp-5"><rect x="520.0" y="238.0" width="270" height="134" rx="10" stroke="#94a3b8" stroke-width="2.5"/><text x="534.0" y="262.0" class="cb-node-label">core: ww_slot</text><text x="534.0" y="278.0" class="cb-node-sub">3 files · 31 symbols</text><circle cx="540.0" cy="290.0" r="4" fill="#94a3b8"/><text x="550.0" y="294.0" class="cb-node-layer">utility</text><text x="534.0" y="310.0" class="cb-node-sym">WW_SLOT_H</text><text x="534.0" y="324.0" class="cb-node-sym">WW_MAX_SLOTS</text><text x="534.0" y="338.0" class="cb-node-sym">ww_slot</text><text x="534.0" y="352.0" class="cb-node-sub">+21 more</text></a></g><g class="cb-node" data-desc="ww: hostctl groups 2 files (py) around CvmHostError, CvmHost, __init__, start, _read. Resident CVM host client."><a href="#comp-6"><rect x="6280.0" y="139.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="2.5"/><text x="6294.0" y="163.0" class="cb-node-label">ww: hostctl</text><text x="6294.0" y="179.0" class="cb-node-sub">2 files · 15 symbols</text><circle cx="6300.0" cy="191.0" r="4" fill="#fb923c"/><text x="6310.0" y="195.0" class="cb-node-layer">testing</text><text x="6294.0" y="211.0" class="cb-node-sym">CvmHostError</text><text x="6294.0" y="225.0" class="cb-node-sym">CvmHost</text><text x="6294.0" y="239.0" class="cb-node-sym">__init__</text><text x="6294.0" y="253.0" class="cb-node-sub">+12 more</text></a></g></svg></div>
+<div class="cb-wrap"><svg id="cb-diagram" class="cb-diagram" viewBox="0 0 7070 412" role="img" aria-label="Component diagram"><defs><marker id="cb-diagram-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="cb-arrow"/></marker></defs><path d="M310.0 206.0 C415.0 206.0 415.0 107.0 520.0 107.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:4.3"/><text x="415.0" y="148.5" class="cb-edge-label">calls into</text><text x="415.0" y="162.5" class="cb-edge-sub">5 calls · 1 imports</text><path d="M310.0 206.0 C415.0 206.0 415.0 305.0 520.0 305.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:5.0"/><text x="415.0" y="247.5" class="cb-edge-label">calls into</text><text x="415.0" y="261.5" class="cb-edge-sub">9 calls · 1 imports</text><path d="M7030.0 107.0 C7080.0 107.0 6710.0 305.0 6760.0 305.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:4.8"/><text x="6895.0" y="198.0" class="cb-edge-label">calls into</text><text x="6895.0" y="212.0" class="cb-edge-sub">9 calls · 0 imports</text><path d="M7030.0 107.0 C7080.0 107.0 6230.0 206.0 6280.0 206.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:2.5"/><text x="6655.0" y="148.5" class="cb-edge-label">calls into</text><text x="6655.0" y="162.5" class="cb-edge-sub">1 calls · 0 imports</text><path d="M7030.0 305.0 C7080.0 305.0 6710.0 107.0 6760.0 107.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:2.5"/><text x="6895.0" y="198.0" class="cb-edge-label">depends on</text><text x="6895.0" y="212.0" class="cb-edge-sub">0 calls · 1 imports</text><path d="M6550.0 206.0 C6655.0 206.0 6655.0 305.0 6760.0 305.0" class="cb-edge" marker-end="url(#cb-diagram-arrow)" style="stroke-width:3.5"/><text x="6655.0" y="247.5" class="cb-edge-label">calls into</text><text x="6655.0" y="261.5" class="cb-edge-sub">3 calls · 0 imports</text><g class="cb-node linked" data-desc="core: ww_beacon groups 10 files (c, h) around WW_CRYPTO_H, ww_hex_decode, ww_b64_encode, ww_b64_decode, ww_xor_apply."><a href="#comp-1"><rect x="40.0" y="139.0" width="270" height="134" rx="10" stroke="#94a3b8" stroke-width="3"/><text x="54.0" y="163.0" class="cb-node-label">core: ww_beacon</text><text x="54.0" y="179.0" class="cb-node-sub">10 files · 88 symbols</text><circle cx="60.0" cy="191.0" r="4" fill="#94a3b8"/><text x="70.0" y="195.0" class="cb-node-layer">utility</text><text x="54.0" y="211.0" class="cb-node-sym">WW_CRYPTO_H</text><text x="54.0" y="225.0" class="cb-node-sym">ww_hex_decode</text><text x="54.0" y="239.0" class="cb-node-sym">ww_b64_encode</text><text x="54.0" y="253.0" class="cb-node-sub">+62 more</text></a></g><g class="cb-node linked hub" data-desc="ww: __init__ groups 9 files (py) around step, deco, find_step, _payload, _pack. Minimal stdlib BDD runner: Gherkin features + regex step registry."><a href="#comp-2"><rect x="6760.0" y="40.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="3"/><text x="6774.0" y="64.0" class="cb-node-label">ww: __init__</text><text x="6774.0" y="80.0" class="cb-node-sub">9 files · 64 symbols</text><circle cx="6780.0" cy="92.0" r="4" fill="#fb923c"/><text x="6790.0" y="96.0" class="cb-node-layer">testing</text><text x="6774.0" y="112.0" class="cb-node-sym">step</text><text x="6774.0" y="126.0" class="cb-node-sym">deco</text><text x="6774.0" y="140.0" class="cb-node-sym">find_step</text><text x="6774.0" y="154.0" class="cb-node-sub">+61 more</text><text x="7016.0" y="60.0" class="cb-node-hub">HUB</text></a></g><g class="cb-node" data-desc="core: ww_launch groups 7 files (c, h) around WW_LZSS_H, ww_lzss_encode, ww_lzss_decode, ww_lzss_scrub, WW_LOADER_H. ww_execveat: if defined(__GLIBC__) &amp;&amp; (__GLIBC__ &lt; 2 || (__GLIBC__ == 2 &amp;&amp;..."><a href="#comp-3"><rect x="520.0" y="40.0" width="270" height="134" rx="10" stroke="#94a3b8" stroke-width="2.5"/><text x="534.0" y="64.0" class="cb-node-label">core: ww_launch</text><text x="534.0" y="80.0" class="cb-node-sub">7 files · 102 symbols</text><circle cx="540.0" cy="92.0" r="4" fill="#94a3b8"/><text x="550.0" y="96.0" class="cb-node-layer">utility</text><text x="534.0" y="112.0" class="cb-node-sym">WW_LZSS_H</text><text x="534.0" y="126.0" class="cb-node-sym">ww_lzss_encode</text><text x="534.0" y="140.0" class="cb-node-sym">ww_lzss_decode</text><text x="534.0" y="154.0" class="cb-node-sub">+85 more</text></a></g><g class="cb-node" data-desc="ww: cli groups 4 files (py) around _cfb, encrypt, decrypt, load_key, _is_sealed. SDD checks: the specs in docs/ and the schema must match the implementation."><a href="#comp-4"><rect x="6760.0" y="238.0" width="270" height="134" rx="10" stroke="#94a3b8" stroke-width="2.5"/><text x="6774.0" y="262.0" class="cb-node-label">ww: cli</text><text x="6774.0" y="278.0" class="cb-node-sub">4 files · 45 symbols</text><circle cx="6780.0" cy="290.0" r="4" fill="#94a3b8"/><text x="6790.0" y="294.0" class="cb-node-layer">utility</text><text x="6774.0" y="310.0" class="cb-node-sym">_cfb</text><text x="6774.0" y="324.0" class="cb-node-sym">encrypt</text><text x="6774.0" y="338.0" class="cb-node-sym">decrypt</text><text x="6774.0" y="352.0" class="cb-node-sub">+40 more</text></a></g><g class="cb-node" data-desc="core: ww_slot groups 3 files (c, h) around WW_SLOT_H, WW_MAX_SLOTS, ww_slot, ww_slot_find, ww_slot_load."><a href="#comp-5"><rect x="520.0" y="238.0" width="270" height="134" rx="10" stroke="#94a3b8" stroke-width="2.5"/><text x="534.0" y="262.0" class="cb-node-label">core: ww_slot</text><text x="534.0" y="278.0" class="cb-node-sub">3 files · 31 symbols</text><circle cx="540.0" cy="290.0" r="4" fill="#94a3b8"/><text x="550.0" y="294.0" class="cb-node-layer">utility</text><text x="534.0" y="310.0" class="cb-node-sym">WW_SLOT_H</text><text x="534.0" y="324.0" class="cb-node-sym">WW_MAX_SLOTS</text><text x="534.0" y="338.0" class="cb-node-sym">ww_slot</text><text x="534.0" y="352.0" class="cb-node-sub">+21 more</text></a></g><g class="cb-node" data-desc="ww: hostctl groups 2 files (py) around CvmHostError, CvmHost, __init__, start, _read. Resident CVM host client."><a href="#comp-6"><rect x="6280.0" y="139.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="2.5"/><text x="6294.0" y="163.0" class="cb-node-label">ww: hostctl</text><text x="6294.0" y="179.0" class="cb-node-sub">2 files · 15 symbols</text><circle cx="6300.0" cy="191.0" r="4" fill="#fb923c"/><text x="6310.0" y="195.0" class="cb-node-layer">testing</text><text x="6294.0" y="211.0" class="cb-node-sym">CvmHostError</text><text x="6294.0" y="225.0" class="cb-node-sym">CvmHost</text><text x="6294.0" y="239.0" class="cb-node-sym">__init__</text><text x="6294.0" y="253.0" class="cb-node-sub">+12 more</text></a></g></svg></div>
 <h2>Details</h2>
-<p>Static architecture map of 57 files (c, h, py, sh) in 6 components: core: ww_beacon, core: ww_launch, ww: __init__, ww: cli, core: ww_slot, ww: hostctl. Structure is extracted statically without LLM calls; component prose may be enriched locally.</p>
+<p>Static architecture map of 61 files (S, c, h, py, sh) in 6 components: core: ww_beacon, ww: __init__, core: ww_launch, ww: cli, core: ww_slot, ww: hostctl. Structure is extracted statically without LLM calls; component prose may be enriched locally.</p>
 <h2>Relations</h2>
 <ul class="rellist">
 <li><b>core: ww_beacon</b> calls into <b>core: ww_launch</b> — 1 imports, 5 calls across the boundary
-<br><code>core/ww_beacon.c::op_bof@343 → core/ww_loader.h::ww_bof_load_file</code> · <code>core/ww_beacon.c::op_bof@348 → core/ww_loader.h::ww_bof_invoke</code> · <code>core/ww_beacon.c::op_bof@349 → core/ww_loader.h::ww_bof_release</code>
+<br><code>core/ww_beacon.c::op_bof@369 → core/ww_loader.h::ww_bof_load_file</code> · <code>core/ww_beacon.c::op_bof@374 → core/ww_loader.h::ww_bof_invoke</code> · <code>core/ww_beacon.c::op_bof@375 → core/ww_loader.h::ww_bof_release</code>
 </li>
 <li><b>core: ww_beacon</b> calls into <b>core: ww_slot</b> — 1 imports, 9 calls across the boundary
-<br><code>core/ww_beacon.c::op_execute@286 → core/ww_slot.h::ww_slot_load</code> · <code>core/ww_beacon.c::op_execute@293 → core/ww_slot.h::ww_slot_call</code> · <code>core/ww_beacon.c::op_execute@294 → core/ww_slot.h::ww_slot_drop</code>
+<br><code>core/ww_beacon.c::op_execute@292 → core/ww_slot.h::ww_slot_load</code> · <code>core/ww_beacon.c::op_execute@299 → core/ww_slot.h::ww_slot_call</code> · <code>core/ww_beacon.c::op_execute@300 → core/ww_slot.h::ww_slot_drop</code>
 </li>
-<li><b>ww: __init__</b> calls into <b>ww: cli</b> — 0 imports, 5 calls across the boundary
-<br><code>tests/test_lazyc2_link.py::test_envelope_roundtrip@17 → ww/lazyc2_link.py::encrypt</code> · <code>tests/test_lazyc2_link.py::test_envelope_roundtrip@18 → ww/lazyc2_link.py::decrypt</code> · <code>tests/test_lazyc2_link.py::test_envelope_matches_lazyc2_wire_format@25 → ww/lazyc2_link.py::encrypt</code>
+<li><b>ww: __init__</b> calls into <b>ww: cli</b> — 0 imports, 9 calls across the boundary
+<br><code>tests/test_lazyc2_link.py::test_envelope_roundtrip@17 → ww/lazyc2_link.py::encrypt</code> · <code>tests/test_lazyc2_link.py::test_envelope_roundtrip@18 → ww/lazyc2_link.py::decrypt</code> · <code>tests/test_lazyc2_link.py::test_envelope_matches_lazyc2_wire_format@30 → ww/lazyc2_link.py::encrypt</code>
 </li>
 <li><b>ww: __init__</b> calls into <b>ww: hostctl</b> — 0 imports, 1 calls across the boundary
-<br><code>tests/test_lazyc2_link.py::test_report_reaches_lazyc2_wire_protocol@66 → ww/hostctl.py::start</code>
+<br><code>tests/test_lazyc2_link.py::test_report_reaches_lazyc2_wire_protocol@71 → ww/hostctl.py::start</code>
 </li>
 <li><b>ww: cli</b> depends on <b>ww: __init__</b> — 1 imports, 0 calls across the boundary
 </li>
@@ -108,7 +108,7 @@ footer{color:var(--cb-muted);font-size:12px;margin:24px 0}
 <li><code>core/ww_crypto.h::ww_envelope_decrypt</code></li>
 </ul>
 <h4 id="comp-1-children">Sub-components</h4>
-<div class="cb-wrap"><svg id="cb-sub-comp-1" class="cb-diagram" viewBox="0 0 830 214" role="img" aria-label="Component diagram"><defs><marker id="cb-sub-comp-1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="cb-arrow"/></marker></defs><path d="M310.0 107.0 C415.0 107.0 415.0 107.0 520.0 107.0" class="cb-edge" marker-end="url(#cb-sub-comp-1-arrow)" style="stroke-width:4.1"/><text x="415.0" y="99.0" class="cb-edge-label">calls into</text><text x="415.0" y="113.0" class="cb-edge-sub">4 calls · 1 imports</text><g class="cb-node" data-desc="core groups 9 files (c, h) around WW_CRYPTO_H, ww_hex_decode, ww_b64_encode, ww_b64_decode, ww_xor_apply."><a href="#comp-1-1"><rect x="520.0" y="40.0" width="270" height="134" rx="10" stroke="#94a3b8" stroke-width="2.5"/><text x="534.0" y="64.0" class="cb-node-label">core</text><text x="534.0" y="80.0" class="cb-node-sub">9 files · 81 symbols</text><circle cx="540.0" cy="92.0" r="4" fill="#94a3b8"/><text x="550.0" y="96.0" class="cb-node-layer">utility</text><text x="534.0" y="112.0" class="cb-node-sym">WW_CRYPTO_H</text><text x="534.0" y="126.0" class="cb-node-sym">ww_hex_decode</text><text x="534.0" y="140.0" class="cb-node-sym">ww_b64_encode</text><text x="534.0" y="154.0" class="cb-node-sub">+57 more</text></a></g><g class="cb-node" data-desc="tools groups 1 files (c) around _GNU_SOURCE, MAX_COMMANDS, key_from_spec, read_request, respond."><a href="#comp-1-2"><rect x="40.0" y="40.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="2.5"/><text x="54.0" y="64.0" class="cb-node-label">tools</text><text x="54.0" y="80.0" class="cb-node-sub">1 files · 6 symbols</text><circle cx="60.0" cy="92.0" r="4" fill="#fb923c"/><text x="70.0" y="96.0" class="cb-node-layer">testing</text><text x="54.0" y="112.0" class="cb-node-sym">_GNU_SOURCE</text><text x="54.0" y="126.0" class="cb-node-sym">MAX_COMMANDS</text><text x="54.0" y="140.0" class="cb-node-sym">key_from_spec</text><text x="54.0" y="154.0" class="cb-node-sub">+3 more</text></a></g></svg></div>
+<div class="cb-wrap"><svg id="cb-sub-comp-1" class="cb-diagram" viewBox="0 0 830 214" role="img" aria-label="Component diagram"><defs><marker id="cb-sub-comp-1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="cb-arrow"/></marker></defs><path d="M310.0 107.0 C415.0 107.0 415.0 107.0 520.0 107.0" class="cb-edge" marker-end="url(#cb-sub-comp-1-arrow)" style="stroke-width:4.1"/><text x="415.0" y="99.0" class="cb-edge-label">calls into</text><text x="415.0" y="113.0" class="cb-edge-sub">4 calls · 1 imports</text><g class="cb-node" data-desc="core groups 9 files (c, h) around WW_CRYPTO_H, ww_hex_decode, ww_b64_encode, ww_b64_decode, ww_xor_apply."><a href="#comp-1-1"><rect x="520.0" y="40.0" width="270" height="134" rx="10" stroke="#94a3b8" stroke-width="2.5"/><text x="534.0" y="64.0" class="cb-node-label">core</text><text x="534.0" y="80.0" class="cb-node-sub">9 files · 82 symbols</text><circle cx="540.0" cy="92.0" r="4" fill="#94a3b8"/><text x="550.0" y="96.0" class="cb-node-layer">utility</text><text x="534.0" y="112.0" class="cb-node-sym">WW_CRYPTO_H</text><text x="534.0" y="126.0" class="cb-node-sym">ww_hex_decode</text><text x="534.0" y="140.0" class="cb-node-sym">ww_b64_encode</text><text x="534.0" y="154.0" class="cb-node-sub">+58 more</text></a></g><g class="cb-node" data-desc="tools groups 1 files (c) around _GNU_SOURCE, MAX_COMMANDS, key_from_spec, read_request, respond."><a href="#comp-1-2"><rect x="40.0" y="40.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="2.5"/><text x="54.0" y="64.0" class="cb-node-label">tools</text><text x="54.0" y="80.0" class="cb-node-sub">1 files · 6 symbols</text><circle cx="60.0" cy="92.0" r="4" fill="#fb923c"/><text x="70.0" y="96.0" class="cb-node-layer">testing</text><text x="54.0" y="112.0" class="cb-node-sym">_GNU_SOURCE</text><text x="54.0" y="126.0" class="cb-node-sym">MAX_COMMANDS</text><text x="54.0" y="140.0" class="cb-node-sym">key_from_spec</text><text x="54.0" y="154.0" class="cb-node-sub">+3 more</text></a></g></svg></div>
 <h5 id="comp-1-1">core (1.1)</h5>
 <p>core groups 9 files (c, h) around WW_CRYPTO_H, ww_hex_decode, ww_b64_encode, ww_b64_decode, ww_xor_apply.</p>
 <h5 id="comp-1-2">tools (1.2)</h5>
@@ -128,7 +128,42 @@ footer{color:var(--cb-muted);font-size:12px;margin:24px 0}
 </ul>
 </section>
 <section class="component" id="comp-2">
-<h3>core: ww_launch (2)
+<h3>ww: __init__ (2)
+ <a href="#comp-2-children">[Expand]</a>
+</h3>
+<p>ww: __init__ groups 9 files (py) around step, deco, find_step, _payload, _pack. Minimal stdlib BDD runner: Gherkin features + regex step registry.</p>
+<h4>Related Classes/Methods:</h4>
+<ul class="references">
+<li><code>tests/bdd.py::step</code></li>
+<li><code>tests/bdd.py::deco#L27-L33</code></li>
+<li><code>tests/bdd.py::find_step#L34-L44</code></li>
+<li><code>tests/bdd.py::_payload#L45-L50</code></li>
+<li><code>tests/bdd.py::_pack#L51-L55</code></li>
+<li><code>tests/bdd.py::_pack_nokey#L56-L64</code></li>
+<li><code>tests/bdd.py::_unpack_same#L65-L69</code></li>
+<li><code>tests/bdd.py::_pack_failed#L70-L75</code></li>
+</ul>
+<h4 id="comp-2-children">Sub-components</h4>
+<div class="cb-wrap"><svg id="cb-sub-comp-2" class="cb-diagram" viewBox="0 0 830 214" role="img" aria-label="Component diagram"><defs><marker id="cb-sub-comp-2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="cb-arrow"/></marker></defs><path d="M310.0 107.0 C415.0 107.0 415.0 107.0 520.0 107.0" class="cb-edge" marker-end="url(#cb-sub-comp-2-arrow)" style="stroke-width:4.7"/><text x="415.0" y="99.0" class="cb-edge-label">depends on</text><text x="415.0" y="113.0" class="cb-edge-sub">0 calls · 8 imports</text><g class="cb-node" data-desc="tests groups 8 files (py) around step, deco, find_step, _payload, _pack. Minimal stdlib BDD runner: Gherkin features + regex step registry."><a href="#comp-2-1"><rect x="40.0" y="40.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="2.5"/><text x="54.0" y="64.0" class="cb-node-label">tests</text><text x="54.0" y="80.0" class="cb-node-sub">8 files · 64 symbols</text><circle cx="60.0" cy="92.0" r="4" fill="#fb923c"/><text x="70.0" y="96.0" class="cb-node-layer">testing</text><text x="54.0" y="112.0" class="cb-node-sym">step</text><text x="54.0" y="126.0" class="cb-node-sym">deco</text><text x="54.0" y="140.0" class="cb-node-sym">find_step</text><text x="54.0" y="154.0" class="cb-node-sub">+61 more</text></a></g><g class="cb-node" data-desc="ww groups 1 files (py). WhiteWraith: differential-detection research harness."><a href="#comp-2-2"><rect x="520.0" y="40.0" width="270" height="134" rx="10" stroke="#94a3b8" stroke-width="2.5"/><text x="534.0" y="64.0" class="cb-node-label">ww</text><text x="534.0" y="80.0" class="cb-node-sub">1 files · 0 symbols</text><circle cx="540.0" cy="92.0" r="4" fill="#94a3b8"/><text x="550.0" y="96.0" class="cb-node-layer">utility</text></a></g></svg></div>
+<h5 id="comp-2-1">tests (2.1)</h5>
+<p>tests groups 8 files (py) around step, deco, find_step, _payload, _pack. Minimal stdlib BDD runner: Gherkin features + regex step registry.</p>
+<h5 id="comp-2-2">ww (2.2)</h5>
+<p>ww groups 1 files (py). WhiteWraith: differential-detection research harness.</p>
+<h4>Files</h4>
+<ul class="references">
+<li><code>tests/bdd.py</code></li>
+<li><code>tests/test_collector.py</code></li>
+<li><code>tests/test_lazyc2_link.py</code></li>
+<li><code>tests/test_manifest.py</code></li>
+<li><code>tests/test_report.py</code></li>
+<li><code>tests/test_runner.py</code></li>
+<li><code>tests/test_tasking.py</code></li>
+<li><code>tests/test_validate.py</code></li>
+<li><code>ww/__init__.py</code></li>
+</ul>
+</section>
+<section class="component" id="comp-3">
+<h3>core: ww_launch (3)
 </h3>
 <p>core: ww_launch groups 7 files (c, h) around WW_LZSS_H, ww_lzss_encode, ww_lzss_decode, ww_lzss_scrub, WW_LOADER_H. ww_execveat: if defined(__GLIBC__) &amp;&amp; (__GLIBC__ &lt; 2 || (__GLIBC__ == 2 &amp;&amp;...</p>
 <h4>Related Classes/Methods:</h4>
@@ -153,53 +188,20 @@ footer{color:var(--cb-muted);font-size:12px;margin:24px 0}
 <li><code>core/ww_tasking.h</code></li>
 </ul>
 </section>
-<section class="component" id="comp-3">
-<h3>ww: __init__ (3)
- <a href="#comp-3-children">[Expand]</a>
-</h3>
-<p>ww: __init__ groups 7 files (py) around step, deco, find_step, _payload, _pack. Minimal stdlib BDD runner: Gherkin features + regex step registry.</p>
-<h4>Related Classes/Methods:</h4>
-<ul class="references">
-<li><code>tests/bdd.py::step</code></li>
-<li><code>tests/bdd.py::deco#L27-L33</code></li>
-<li><code>tests/bdd.py::find_step#L34-L44</code></li>
-<li><code>tests/bdd.py::_payload#L45-L50</code></li>
-<li><code>tests/bdd.py::_pack#L51-L55</code></li>
-<li><code>tests/bdd.py::_pack_nokey#L56-L64</code></li>
-<li><code>tests/bdd.py::_unpack_same#L65-L69</code></li>
-<li><code>tests/bdd.py::_pack_failed#L70-L75</code></li>
-</ul>
-<h4 id="comp-3-children">Sub-components</h4>
-<div class="cb-wrap"><svg id="cb-sub-comp-3" class="cb-diagram" viewBox="0 0 830 214" role="img" aria-label="Component diagram"><defs><marker id="cb-sub-comp-3-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="cb-arrow"/></marker></defs><path d="M310.0 107.0 C415.0 107.0 415.0 107.0 520.0 107.0" class="cb-edge" marker-end="url(#cb-sub-comp-3-arrow)" style="stroke-width:4.3"/><text x="415.0" y="99.0" class="cb-edge-label">depends on</text><text x="415.0" y="113.0" class="cb-edge-sub">0 calls · 6 imports</text><g class="cb-node" data-desc="tests groups 6 files (py) around step, deco, find_step, _payload, _pack. Minimal stdlib BDD runner: Gherkin features + regex step registry."><a href="#comp-3-1"><rect x="40.0" y="40.0" width="270" height="134" rx="10" stroke="#fb923c" stroke-width="2.5"/><text x="54.0" y="64.0" class="cb-node-label">tests</text><text x="54.0" y="80.0" class="cb-node-sub">6 files · 49 symbols</text><circle cx="60.0" cy="92.0" r="4" fill="#fb923c"/><text x="70.0" y="96.0" class="cb-node-layer">testing</text><text x="54.0" y="112.0" class="cb-node-sym">step</text><text x="54.0" y="126.0" class="cb-node-sym">deco</text><text x="54.0" y="140.0" class="cb-node-sym">find_step</text><text x="54.0" y="154.0" class="cb-node-sub">+46 more</text></a></g><g class="cb-node" data-desc="ww groups 1 files (py). WhiteWraith: differential-detection research harness."><a href="#comp-3-2"><rect x="520.0" y="40.0" width="270" height="134" rx="10" stroke="#94a3b8" stroke-width="2.5"/><text x="534.0" y="64.0" class="cb-node-label">ww</text><text x="534.0" y="80.0" class="cb-node-sub">1 files · 0 symbols</text><circle cx="540.0" cy="92.0" r="4" fill="#94a3b8"/><text x="550.0" y="96.0" class="cb-node-layer">utility</text></a></g></svg></div>
-<h5 id="comp-3-1">tests (3.1)</h5>
-<p>tests groups 6 files (py) around step, deco, find_step, _payload, _pack. Minimal stdlib BDD runner: Gherkin features + regex step registry.</p>
-<h5 id="comp-3-2">ww (3.2)</h5>
-<p>ww groups 1 files (py). WhiteWraith: differential-detection research harness.</p>
-<h4>Files</h4>
-<ul class="references">
-<li><code>tests/bdd.py</code></li>
-<li><code>tests/test_collector.py</code></li>
-<li><code>tests/test_lazyc2_link.py</code></li>
-<li><code>tests/test_manifest.py</code></li>
-<li><code>tests/test_report.py</code></li>
-<li><code>tests/test_tasking.py</code></li>
-<li><code>ww/__init__.py</code></li>
-</ul>
-</section>
 <section class="component" id="comp-4">
 <h3>ww: cli (4)
 </h3>
-<p>ww: cli groups 4 files (py) around encrypt, decrypt, load_key, _is_sealed, _load_payload_rat_key. SDD checks: the specs in docs/ and the schema must match the implementation.</p>
+<p>ww: cli groups 4 files (py) around _cfb, encrypt, decrypt, load_key, _is_sealed. SDD checks: the specs in docs/ and the schema must match the implementation.</p>
 <h4>Related Classes/Methods:</h4>
 <ul class="references">
-<li><code>ww/lazyc2_link.py::encrypt#L26-L33</code></li>
-<li><code>ww/lazyc2_link.py::decrypt#L34-L42</code></li>
-<li><code>ww/lazyc2_link.py::load_key#L43-L56</code></li>
-<li><code>ww/lazyc2_link.py::_is_sealed#L57-L60</code></li>
-<li><code>ww/lazyc2_link.py::_load_payload_rat_key#L61-L91</code></li>
-<li><code>ww/lazyc2_link.py::load_rat_key#L92-L115</code></li>
-<li><code>ww/lazyc2_link.py::_local_ips#L116-L128</code></li>
-<li><code>ww/lazyc2_link.py::LazyC2Link</code></li>
+<li><code>ww/lazyc2_link.py::_cfb#L26-L33</code></li>
+<li><code>ww/lazyc2_link.py::encrypt#L34-L41</code></li>
+<li><code>ww/lazyc2_link.py::decrypt#L42-L50</code></li>
+<li><code>ww/lazyc2_link.py::load_key#L51-L64</code></li>
+<li><code>ww/lazyc2_link.py::_is_sealed#L65-L68</code></li>
+<li><code>ww/lazyc2_link.py::_load_payload_rat_key#L69-L99</code></li>
+<li><code>ww/lazyc2_link.py::load_rat_key#L100-L123</code></li>
+<li><code>ww/lazyc2_link.py::_local_ips#L124-L136</code></li>
 </ul>
 <h4>Files</h4>
 <ul class="references">
@@ -252,7 +254,7 @@ footer{color:var(--cb-muted);font-size:12px;margin:24px 0}
 <li><code>ww/hostctl.py</code></li>
 </ul>
 </section>
-<footer>Generated offline from static analysis &middot; 4d3fc44f7ac4</footer>
+<footer>Generated offline from static analysis &middot; 115b19019759</footer>
 </main>
 <div id="cb-tip" role="tooltip"></div>
 <script>

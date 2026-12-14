@@ -53,8 +53,12 @@ class Report:
                 agg["fn"] += 1
         for agg in by_rule.values():
             denom_p = agg["tp"] + agg["fp"]
+            denom_all = agg["tp"] + agg["fp"] + agg["known_fp"]
             denom_r = agg["tp"] + agg["fn"]
             agg["precision"] = round(agg["tp"] / denom_p, 3) if denom_p else None
+            agg["precision_incl_known_fp"] = (
+                round(agg["tp"] / denom_all, 3) if denom_all else None
+            )
             agg["recall"] = round(agg["tp"] / denom_r, 3) if denom_r else None
         return by_rule
 
@@ -68,11 +72,15 @@ class Report:
                 f"| {r.engine} | {r.rule} | {r.profile} | {r.expected} | {r.fired} | {r.status} | {r.detail} |"
             )
         summary = self.summary()
-        lines += ["", "| rule | tp | fp | fn | skip | known_fp | precision | recall |", "|---|---|---|---|---|---|---|---|"]
+        lines += [
+            "",
+            "| rule | tp | fp | fn | skip | known_fp | precision | precision_incl_known_fp | recall |",
+            "|---|---|---|---|---|---|---|---|---|",
+        ]
         for key, agg in sorted(summary.items()):
             lines.append(
                 f"| {key} | {agg['tp']} | {agg['fp']} | {agg['fn']} | {agg['skip']} | {agg['known_fp']} | "
-                f"{agg['precision']} | {agg['recall']} |"
+                f"{agg['precision']} | {agg['precision_incl_known_fp']} | {agg['recall']} |"
             )
         return "\n".join(lines) + "\n"
 
@@ -145,12 +153,15 @@ def validate_yara(manifests: list[dict], report: Report, rules_dir: Path) -> Non
                             hits.setdefault(m.rule, set()).add(addr)
                     except yara.Error:
                         continue
+            benign = man.get("profile") == "N"
             for rn in rule_names or [f.stem]:
                 expected = _expected(man, "yara", rn)
                 addrs = hits.get(rn, set())
                 fired_payload = bool(addrs - vdso_addrs) if vdso_addrs else bool(addrs)
                 fired = bool(addrs)
-                if expected and fired_payload:
+                if benign:
+                    status = "FP" if fired_payload else ("KNOWN-FP" if fired and known_fp == "vdso" else "PASS")
+                elif expected and fired_payload:
                     status = "PASS"
                 elif not expected and fired_payload:
                     status = "FAIL"
@@ -263,7 +274,10 @@ def validate_sigma(manifests: list[dict], report: Report, rules_dir: Path) -> No
                 sel = selections.get(condition.split()[0], {})
                 fired = any(_event_matches(e, sel) for e in events)
             expected = _expected(man, "sigma", f.stem)
-            status = "PASS" if fired == expected else "FAIL"
+            if man.get("profile") == "N":
+                status = "FP" if fired else "PASS"
+            else:
+                status = "PASS" if fired == expected else "FAIL"
             report.add(RuleResult("sigma", f.stem, man["profile"], expected, fired, status, str(rule.get("title", ""))[:100]))
 
 
@@ -318,7 +332,10 @@ def validate_suricata(manifests: list[dict], report: Report, rules_dir: Path) ->
                     fired = True
                     break
             expected = _expected(man, "suricata", name)
-            status = "PASS" if fired == expected else "FAIL"
+            if man.get("profile") == "N":
+                status = "FP" if fired else "PASS"
+            else:
+                status = "PASS" if fired == expected else "FAIL"
             report.add(
                 RuleResult(
                     "suricata",
@@ -363,6 +380,10 @@ def validate_canary_contract(manifests: list[dict], report: Report) -> None:
     from oracle import canary as canary_mod
 
     for man in manifests:
+        if man.get("profile") == "N":
+            report.add(RuleResult("contract", "canary", man["profile"], False, False, "SKIP",
+                                  "benign profile: no canary by design"))
+            continue
         ok_shape = all(canary_mod.validate(c["id"]) for c in man.get("canaries", []))
         ok_hit = all(c.get("hits") for c in man.get("canaries", []))
         status = "PASS" if ok_shape and ok_hit else "FAIL"
@@ -375,6 +396,61 @@ def validate_canary_contract(manifests: list[dict], report: Report) -> None:
                 ok_hit,
                 status,
                 "shape ok, memory hit" if status == "PASS" else f"shape={ok_shape} hit={ok_hit}",
+            )
+        )
+
+
+SIGNAL_RULES = {
+    "canary_in_memory": ["yara:WW_Canary"],
+    "cvm_magic": ["yara:WW_CVM_Module"],
+    "elf_magic_non_vdso": ["yara:WW_InMemory_ELF", "yara:WW_InMemory_ELF_WW"],
+    "memfd_exec_regions": ["sigma:ww_memfd_exec"],
+    "exec_from_memfd": ["sigma:ww_memfd_exec"],
+}
+
+
+def validate_expectations(manifests: list[dict], report: Report) -> None:
+    """Cross-check hand-authored expected_detections against measured signals."""
+    from . import report as report_mod
+
+    for man in manifests:
+        if man.get("profile") in ("H", "N"):
+            continue
+        declared = set(man.get("expected_detections") or [])
+        sig = report_mod.signals(man)
+        derived: set[str] = set()
+        for name, rules in SIGNAL_RULES.items():
+            if sig.get(name):
+                derived.update(rules)
+        if man.get("tasking", {}).get("sha256"):
+            derived.add("suricata:sid1000001")
+        for ev in man.get("events", []):
+            if ev.get("type") == "proc.exec" and "/proc/self/fd/" in (
+                ev.get("path", "") + " " + " ".join(ev.get("argv", []))
+            ):
+                derived.add("sigma:ww_compile_on_victim")
+        problems = [f"declared without signal: {d}" for d in sorted(declared - derived)]
+        problems += [f"signal without declaration: {d}" for d in sorted(derived - declared)]
+        if problems:
+            report.add(RuleResult("contract", "expectations", man["profile"], True, False,
+                                  "WARN", "; ".join(problems)[:200]))
+        else:
+            report.add(RuleResult("contract", "expectations", man["profile"], True, True,
+                                  "PASS", "declared expectations match measured signals"))
+
+
+def validate_pack(manifests: list[dict], report: Report) -> None:
+    for man in manifests:
+        errors = manifest_mod.verify_pack(man, Path(man["_dir"]))
+        report.add(
+            RuleResult(
+                "contract",
+                "pack-integrity",
+                man["profile"],
+                True,
+                not errors,
+                "PASS" if not errors else "FAIL",
+                "; ".join(errors)[:160] or "all raw evidence hash-bound",
             )
         )
 
@@ -404,7 +480,9 @@ def run_validation(
     manifests = _load_manifests(run_dir, scenario_id)
     report = Report()
     validate_schema(manifests, report)
+    validate_pack(manifests, report)
     validate_canary_contract(manifests, report)
+    validate_expectations(manifests, report)
     validate_yara(manifests, report, rules_dir / "yara")
     validate_sigma(manifests, report, rules_dir / "sigma")
     validate_suricata(manifests, report, rules_dir / "suricata")

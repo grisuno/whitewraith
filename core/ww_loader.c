@@ -24,6 +24,11 @@ static unsigned long ww_now_ns(void)
     return (unsigned long)ts.tv_sec * 1000000000ul + (unsigned long)ts.tv_nsec;
 }
 
+static int range_ok(size_t off, size_t size, size_t len)
+{
+    return off <= len && size <= len - off;
+}
+
 static uint8_t *read_fd_all(int fd, size_t *out_len)
 {
     struct stat st;
@@ -138,7 +143,7 @@ int ww_bof_load(uint8_t *img, size_t len, struct ww_bof_ctx *ctx)
         eh->e_ident[EI_CLASS] != ELFCLASS64 || eh->e_machine != EM_X86_64 ||
         eh->e_type != ET_REL || eh->e_shoff == 0 || eh->e_shnum == 0 ||
         eh->e_shentsize < sizeof(Elf64_Shdr) ||
-        eh->e_shoff + (size_t)eh->e_shnum * eh->e_shentsize > len)
+        !range_ok(eh->e_shoff, (size_t)eh->e_shnum * eh->e_shentsize, len))
         return -10;
     sh = (Elf64_Shdr *)(img + eh->e_shoff);
     ctx->sec_off = calloc(eh->e_shnum, sizeof(size_t));
@@ -151,11 +156,17 @@ int ww_bof_load(uint8_t *img, size_t len, struct ww_bof_ctx *ctx)
         if (sh[i].sh_flags & SHF_EXECINSTR)
             off = (off + 0xfff) & ~(size_t)0xfff;
         a = sh[i].sh_addralign ? sh[i].sh_addralign : 1;
+        if (a & (a - 1))
+            return -13;
         off = (off + a - 1) & ~(a - 1);
         ctx->sec_off[i] = off;
+        if (sh[i].sh_size > SIZE_MAX - off)
+            return -13;
         off += sh[i].sh_size;
         if (sh[i].sh_flags & SHF_EXECINSTR)
             off = (off + 0xfff) & ~(size_t)0xfff;
+        if (off > SIZE_MAX / 2)
+            return -13;
     }
     tramp_off = (off + 0xfff) & ~(size_t)0xfff;
     off = tramp_off + 16 * 16;
@@ -170,7 +181,7 @@ int ww_bof_load(uint8_t *img, size_t len, struct ww_bof_ctx *ctx)
     for (int i = 0; i < eh->e_shnum; i++) {
         if (!(sh[i].sh_flags & SHF_ALLOC) || sh[i].sh_type == SHT_NOBITS || !sh[i].sh_size)
             continue;
-        if (sh[i].sh_offset + sh[i].sh_size > len)
+        if (!range_ok(sh[i].sh_offset, sh[i].sh_size, len))
             return -13;
         memcpy(ctx->map + ctx->sec_off[i], img + sh[i].sh_offset, sh[i].sh_size);
     }
@@ -181,6 +192,9 @@ int ww_bof_load(uint8_t *img, size_t len, struct ww_bof_ctx *ctx)
         }
     if (symtab_sec < 0 || sh[symtab_sec].sh_link >= eh->e_shnum)
         return -14;
+    if (!range_ok(sh[symtab_sec].sh_offset, sh[symtab_sec].sh_size, len) ||
+        !range_ok(sh[sh[symtab_sec].sh_link].sh_offset, sh[sh[symtab_sec].sh_link].sh_size, len))
+        return -14;
     strtab = (const char *)img + sh[sh[symtab_sec].sh_link].sh_offset;
     strsz = sh[sh[symtab_sec].sh_link].sh_size;
     {
@@ -190,7 +204,10 @@ int ww_bof_load(uint8_t *img, size_t len, struct ww_bof_ctx *ctx)
             const char *name;
             uintptr_t addr;
             if (sym[k].st_name >= strsz || sym[k].st_shndx == SHN_UNDEF ||
-                sym[k].st_shndx >= SHN_LORESERVE || ELF64_ST_TYPE(sym[k].st_info) != STT_FUNC)
+                sym[k].st_shndx >= eh->e_shnum || ELF64_ST_TYPE(sym[k].st_info) != STT_FUNC)
+                continue;
+            if (!(sh[sym[k].st_shndx].sh_flags & SHF_ALLOC) ||
+                sym[k].st_value >= sh[sym[k].st_shndx].sh_size)
                 continue;
             name = strtab + sym[k].st_name;
             addr = (uintptr_t)(ctx->map + ctx->sec_off[sym[k].st_shndx] + sym[k].st_value);
@@ -214,7 +231,12 @@ int ww_bof_load(uint8_t *img, size_t len, struct ww_bof_ctx *ctx)
         const char *rel_strtab;
         size_t rel_strsz;
         if (sh[i].sh_type != SHT_RELA || sh[i].sh_info >= eh->e_shnum ||
-            sh[i].sh_link >= eh->e_shnum || sh[i].sh_offset + sh[i].sh_size > len)
+            sh[i].sh_link >= eh->e_shnum || !range_ok(sh[i].sh_offset, sh[i].sh_size, len))
+            continue;
+        if (!range_ok(sh[sh[i].sh_link].sh_offset, sh[sh[i].sh_link].sh_size, len) ||
+            sh[sh[i].sh_link].sh_link >= eh->e_shnum ||
+            !range_ok(sh[sh[sh[i].sh_link].sh_link].sh_offset,
+                      sh[sh[sh[i].sh_link].sh_link].sh_size, len))
             continue;
         rel = (Elf64_Rela *)(img + sh[i].sh_offset);
         nrel = sh[i].sh_size / sizeof(Elf64_Rela);
@@ -228,7 +250,10 @@ int ww_bof_load(uint8_t *img, size_t len, struct ww_bof_ctx *ctx)
             uintptr_t place;
             uintptr_t symaddr = 0;
             size_t width = rt == R_X86_64_64 ? 8 : 4;
-            if (si >= nsym || rel[k].r_offset + width > sh[sh[i].sh_info].sh_size)
+            if (si >= nsym || rel[k].r_offset > sh[sh[i].sh_info].sh_size ||
+                width > sh[sh[i].sh_info].sh_size - rel[k].r_offset)
+                return -17;
+            if (!(sh[sh[i].sh_info].sh_flags & SHF_ALLOC))
                 return -17;
             place = (uintptr_t)(ctx->map + ctx->sec_off[sh[i].sh_info] + rel[k].r_offset);
             if (si) {
@@ -241,8 +266,13 @@ int ww_bof_load(uint8_t *img, size_t len, struct ww_bof_ctx *ctx)
                                 rel_strtab + sym[si].st_name);
                         return -16;
                     }
-                } else if (sym[si].st_shndx < SHN_LORESERVE) {
+                } else if (sym[si].st_shndx < eh->e_shnum) {
+                    if (!(sh[sym[si].st_shndx].sh_flags & SHF_ALLOC) ||
+                        sym[si].st_value > sh[sym[si].st_shndx].sh_size)
+                        return -17;
                     symaddr = (uintptr_t)(ctx->map + ctx->sec_off[sym[si].st_shndx] + sym[si].st_value);
+                } else if (sym[si].st_shndx < SHN_LORESERVE) {
+                    return -17;
                 } else {
                     symaddr = (uintptr_t)sym[si].st_value;
                 }
@@ -369,6 +399,8 @@ int ww_elf_load(int fd, uintptr_t *entry_out, uintptr_t *sp_out)
     uint8_t *stack;
     uintptr_t sp, top, load_base;
 
+    if (!img)
+        ELF_FAIL("alloc-failed");
     if (len < sizeof(Elf64_Ehdr) || memcmp(img, "\x7f" "ELF", 4) != 0) {
         fprintf(stderr, "ww_launch: reflect: not ELF\n");
         ELF_FAIL("not-elf");
@@ -377,15 +409,23 @@ int ww_elf_load(int fd, uintptr_t *entry_out, uintptr_t *sp_out)
     if (eh->e_ident[EI_CLASS] != ELFCLASS64 || eh->e_machine != EM_X86_64)
         ELF_FAIL("bad-elf-class");
     if (eh->e_phentsize < sizeof(Elf64_Phdr) ||
-        eh->e_phoff + (size_t)eh->e_phnum * eh->e_phentsize > len)
+        !range_ok(eh->e_phoff, (size_t)eh->e_phnum * eh->e_phentsize, len))
         ELF_FAIL("phdr-bounds");
     is_exec = eh->e_type == ET_EXEC;
     if (!is_exec) {
         for (i = 0; i < eh->e_phnum; i++) {
             Elf64_Phdr *ph = (Elf64_Phdr *)(img + eh->e_phoff + (size_t)i * eh->e_phentsize);
-            if (ph->p_type == PT_LOAD && ph->p_vaddr + ph->p_memsz > span)
+            if (ph->p_type != PT_LOAD)
+                continue;
+            if (ph->p_filesz > ph->p_memsz)
+                ELF_FAIL("segment-bounds");
+            if (ph->p_memsz > UINTPTR_MAX - ph->p_vaddr)
+                ELF_FAIL("segment-bounds");
+            if (ph->p_vaddr + ph->p_memsz > span)
                 span = ph->p_vaddr + ph->p_memsz;
         }
+        if (span > UINTPTR_MAX - 0xfff)
+            ELF_FAIL("segment-bounds");
         span = (span + 0xfff) & ~(uintptr_t)0xfff;
         if (!span)
             ELF_FAIL("load-failed");
@@ -399,6 +439,9 @@ int ww_elf_load(int fd, uintptr_t *entry_out, uintptr_t *sp_out)
         int flags;
         if (ph->p_type != PT_LOAD || !ph->p_memsz)
             continue;
+        if (ph->p_filesz > ph->p_memsz || ph->p_vaddr > UINTPTR_MAX - (is_exec ? 0 : base) ||
+            ph->p_memsz > UINTPTR_MAX - (ph->p_vaddr & 0xfff) - 0xfff)
+            ELF_FAIL("segment-bounds");
         seg = (is_exec ? 0 : base) + (ph->p_vaddr & ~(uintptr_t)0xfff);
         seglen = (ph->p_memsz + (ph->p_vaddr & 0xfff) + 0xfff) & ~(uintptr_t)0xfff;
         flags = MAP_PRIVATE | MAP_ANONYMOUS | (is_exec ? MAP_FIXED_NOREPLACE : MAP_FIXED);
@@ -413,8 +456,10 @@ int ww_elf_load(int fd, uintptr_t *entry_out, uintptr_t *sp_out)
             continue;
         seg = (is_exec ? 0 : base) + (ph->p_vaddr & ~(uintptr_t)0xfff);
         seglen = (ph->p_memsz + (ph->p_vaddr & 0xfff) + 0xfff) & ~(uintptr_t)0xfff;
+        if (ph->p_filesz > ph->p_memsz)
+            ELF_FAIL("segment-bounds");
         if (ph->p_filesz) {
-            if ((size_t)ph->p_offset + ph->p_filesz > len)
+            if (!range_ok(ph->p_offset, ph->p_filesz, len))
                 ELF_FAIL("segment-bounds");
             memcpy((void *)((is_exec ? 0 : base) + ph->p_vaddr), img + ph->p_offset, ph->p_filesz);
         }
@@ -433,22 +478,29 @@ int ww_elf_load(int fd, uintptr_t *entry_out, uintptr_t *sp_out)
         for (i = 0; i < eh->e_phnum; i++) {
             Elf64_Phdr *ph = (Elf64_Phdr *)(img + eh->e_phoff + (size_t)i * eh->e_phentsize);
             if (ph->p_type == PT_LOAD && (uint64_t)eh->e_phoff >= ph->p_offset &&
-                (uint64_t)eh->e_phoff < ph->p_offset + ph->p_filesz) {
+                (uint64_t)eh->e_phoff - ph->p_offset < ph->p_filesz) {
                 phdr_addr = load_base + ph->p_vaddr + (uintptr_t)(eh->e_phoff - ph->p_offset);
                 break;
             }
         }
-        phdr_addr = phdr_addr;
     }
     if (!is_exec) {
         for (i = 0; i < eh->e_phnum; i++) {
             Elf64_Phdr *ph = (Elf64_Phdr *)(img + eh->e_phoff + (size_t)i * eh->e_phentsize);
-            if (ph->p_type != PT_DYNAMIC)
+            if (ph->p_type != PT_DYNAMIC || ph->p_filesz > ph->p_memsz ||
+                !range_ok(ph->p_offset, ph->p_filesz, len))
                 continue;
             Elf64_Dyn *dyn = (Elf64_Dyn *)(load_base + ph->p_vaddr);
             Elf64_Rela *rela = NULL;
             size_t relasz = 0, relaent = sizeof(Elf64_Rela);
-            for (Elf64_Dyn *d = dyn; d->d_tag != DT_NULL; d++) {
+            size_t maxdyn = ph->p_memsz / sizeof(Elf64_Dyn);
+            int terminated = 0;
+            for (size_t di = 0; di < maxdyn; di++) {
+                Elf64_Dyn *d = &dyn[di];
+                if (d->d_tag == DT_NULL) {
+                    terminated = 1;
+                    break;
+                }
                 if (d->d_tag == DT_RELA)
                     rela = (Elf64_Rela *)(load_base + d->d_un.d_ptr);
                 else if (d->d_tag == DT_RELASZ)
@@ -456,14 +508,20 @@ int ww_elf_load(int fd, uintptr_t *entry_out, uintptr_t *sp_out)
                 else if (d->d_tag == DT_RELAENT && d->d_un.d_val)
                     relaent = (size_t)d->d_un.d_val;
             }
-            if (rela && relaent == sizeof(Elf64_Rela))
+            if (!terminated)
+                ELF_FAIL("dynamic-unbounded");
+            if (rela && relaent == sizeof(Elf64_Rela) &&
+                (uintptr_t)rela >= base && (uintptr_t)rela - base <= span &&
+                relasz <= span - ((uintptr_t)rela - base))
                 for (size_t o = 0; o + relaent <= relasz; o += relaent) {
                     Elf64_Rela *r = (Elf64_Rela *)((uint8_t *)rela + o);
-                    if (ELF64_R_TYPE(r->r_info) == R_X86_64_RELATIVE)
+                    if (ELF64_R_TYPE(r->r_info) == R_X86_64_RELATIVE && r->r_offset < span)
                         *(uint64_t *)(load_base + r->r_offset) = (uint64_t)(load_base + r->r_addend);
                 }
         }
     }
+    if (!is_exec && eh->e_entry >= span)
+        ELF_FAIL("entry-bounds");
     *entry_out = load_base + eh->e_entry;
     {
         uint16_t phentsize = eh->e_phentsize;
@@ -509,12 +567,5 @@ int ww_elf_load(int fd, uintptr_t *entry_out, uintptr_t *sp_out)
     }
     *sp_out = sp;
     return 0;
-}
-
-void ww_elf_jump(uintptr_t entry, uintptr_t sp)
-{
-    __asm__ volatile("movq %0, %%rsp\n\txorq %%rbp, %%rbp\n\tjmpq *%1" ::"r"(sp), "r"(entry)
-                     : "memory", "rbp");
-    __builtin_unreachable();
 }
 

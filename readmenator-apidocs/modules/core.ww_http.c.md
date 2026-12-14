@@ -39,7 +39,7 @@ struct url
 
 ### `ww_http_request`
 
-`function` | [core/ww_http.c:103](../../core/ww_http.c#L103)
+`function` | [core/ww_http.c:119](../../core/ww_http.c#L119)
 
 ```c
 int ww_http_request(const char *url_str, const char *method, const uint8_t *body, size_t blen, const char *rat_key, int verify_tls, struct ww_http_resp *out)

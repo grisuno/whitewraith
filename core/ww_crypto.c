@@ -7,7 +7,6 @@
 #include <openssl/evp.h>
 #include <openssl/hmac.h>
 #include <openssl/rand.h>
-#include <openssl/rand.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -131,11 +130,11 @@ int ww_key_load(const char *path, uint8_t key[32])
                     key[i] = (uint8_t)v;
                 }
             }
-            memset(hex, 0, len + 1);
+            explicit_bzero(hex, len + 1);
             free(hex);
         }
     }
-    memset(buf, 0, len);
+    explicit_bzero(buf, len);
     free(buf);
     return rc;
 }
@@ -191,7 +190,9 @@ int ww_hmac_sha256_hex(const char *key, const uint8_t *data, size_t len, char *o
     unsigned int mdlen = 0;
     if (!key || outlen < 65)
         return -1;
-    HMAC(EVP_sha256(), key, (int)strlen(key), data ? data : (const uint8_t *)"", len, md, &mdlen);
+    if (!HMAC(EVP_sha256(), key, (int)strlen(key), data ? data : (const uint8_t *)"", len, md,
+              &mdlen))
+        return -1;
     for (unsigned i = 0; i < mdlen; i++)
         sprintf(out + i * 2, "%02x", md[i]);
     out[mdlen * 2] = 0;
@@ -309,8 +310,9 @@ int ww_rat_key_resolve(const char *spec, const char *aes_key_file, char *out, si
         memset(raw, 0, rawlen);
         free(raw);
         snprintf(out, outlen, "%s", (char *)plain);
-        memset(plain, 0, plain_len);
+        explicit_bzero(plain, plain_len);
         free(plain);
+        explicit_bzero(key, sizeof(key));
         return 0;
     }
 }

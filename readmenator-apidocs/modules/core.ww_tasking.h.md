@@ -13,10 +13,10 @@
 
 ### `ww_tasking_unpack`
 
-`function` | [core/ww_tasking.h:17](../../core/ww_tasking.h#L17)
+`function` | [core/ww_tasking.h:18](../../core/ww_tasking.h#L18)
 
 ```c
-size_t ww_tasking_unpack(const uint8_t *frame, size_t flen, const uint8_t *key, uint8_t *out, size_t outcap);
+ssize_t ww_tasking_unpack(const uint8_t *frame, size_t flen, const uint8_t *key, uint8_t *out, size_t outcap);
 ```
 
 **Parameters**
@@ -29,7 +29,7 @@ size_t ww_tasking_unpack(const uint8_t *frame, size_t flen, const uint8_t *key, 
 | `out` | `uint8_t *` |  |  |
 | `outcap` | `size_t` |  |  |
 
-**Returns:** `size_t`
+**Returns:** `ssize_t`
 
 *Called by:* [`main`](core.ww_launch.c.md#main)
 
@@ -39,7 +39,7 @@ size_t ww_tasking_unpack(const uint8_t *frame, size_t flen, const uint8_t *key, 
 
 ### `ww_tasking_pack`
 
-`function` | [core/ww_tasking.h:19](../../core/ww_tasking.h#L19)
+`function` | [core/ww_tasking.h:20](../../core/ww_tasking.h#L20)
 
 ```c
 size_t ww_tasking_pack(uint8_t mode, const uint8_t *in, size_t inlen, const uint8_t *key, uint8_t *out, size_t outcap);
@@ -68,7 +68,7 @@ size_t ww_tasking_pack(uint8_t mode, const uint8_t *in, size_t inlen, const uint
 
 ### `WW_TASKING_MAGIC`
 
-`macro` | [core/ww_tasking.h:7](../../core/ww_tasking.h#L7)
+`macro` | [core/ww_tasking.h:8](../../core/ww_tasking.h#L8)
 
 ```c
 #define WW_TASKING_MAGIC
@@ -80,7 +80,7 @@ size_t ww_tasking_pack(uint8_t mode, const uint8_t *in, size_t inlen, const uint
 
 ### `WW_TASKING_HDR`
 
-`macro` | [core/ww_tasking.h:8](../../core/ww_tasking.h#L8)
+`macro` | [core/ww_tasking.h:9](../../core/ww_tasking.h#L9)
 
 ```c
 #define WW_TASKING_HDR
@@ -92,7 +92,7 @@ size_t ww_tasking_pack(uint8_t mode, const uint8_t *in, size_t inlen, const uint
 
 ### `WW_TASKING_VERSION`
 
-`macro` | [core/ww_tasking.h:9](../../core/ww_tasking.h#L9)
+`macro` | [core/ww_tasking.h:10](../../core/ww_tasking.h#L10)
 
 ```c
 #define WW_TASKING_VERSION

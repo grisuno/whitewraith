@@ -2,36 +2,37 @@
  "schema_version": 1,
  "format": "jsonl",
  "meta": {
-  "modules": 42,
-  "entities": 330,
+  "modules": 44,
+  "entities": 343,
   "languages": {
+   "S": 1,
    "c": 16,
    "h": 8,
-   "py": 15,
+   "py": 16,
    "sh": 3
   },
   "kinds": {
-   "attribute": 27,
+   "attribute": 28,
    "class": 7,
    "classmethod": 1,
-   "constant": 49,
+   "constant": 52,
    "constructor": 2,
    "exception": 1,
-   "function": 135,
+   "function": 142,
    "macro": 35,
    "method": 18,
-   "module": 42,
+   "module": 44,
    "struct": 13
   },
   "truncated": false,
-  "skipped_files": 15,
+  "skipped_files": 17,
   "privacy_mode": false
  },
  "coverage": {
   "overall": {
-   "documented": 31,
-   "total": 254,
-   "percent": 12.2
+   "documented": 37,
+   "total": 263,
+   "percent": 14.1
   },
   "by_kind": {
    "class": {
@@ -55,9 +56,9 @@
     "percent": 0.0
    },
    "function": {
-    "documented": 11,
-    "total": 135,
-    "percent": 8.1
+    "documented": 16,
+    "total": 142,
+    "percent": 11.3
    },
    "macro": {
     "documented": 0,
@@ -70,9 +71,9 @@
     "percent": 11.1
    },
    "module": {
-    "documented": 16,
-    "total": 42,
-    "percent": 38.1
+    "documented": 17,
+    "total": 44,
+    "percent": 38.6
    },
    "struct": {
     "documented": 0,
@@ -126,6 +127,11 @@
     "total": 5,
     "percent": 0.0
    },
+   "core/ww_jump.S": {
+    "documented": 0,
+    "total": 2,
+    "percent": 0.0
+   },
    "core/ww_launch.c": {
     "documented": 0,
     "total": 16,
@@ -133,7 +139,7 @@
    },
    "core/ww_loader.c": {
     "documented": 0,
-    "total": 11,
+    "total": 10,
     "percent": 0.0
    },
    "core/ww_loader.h": {
@@ -221,6 +227,11 @@
     "total": 1,
     "percent": 100.0
    },
+   "scenarios/S10_benign_jit/driver.py": {
+    "documented": 1,
+    "total": 1,
+    "percent": 100.0
+   },
    "scenarios/_template/payload.c": {
     "documented": 0,
     "total": 2,
@@ -267,9 +278,9 @@
     "percent": 40.0
    },
    "ww/manifest.py": {
-    "documented": 5,
-    "total": 9,
-    "percent": 55.6
+    "documented": 8,
+    "total": 13,
+    "percent": 61.5
    },
    "ww/report.py": {
     "documented": 1,
@@ -277,9 +288,9 @@
     "percent": 25.0
    },
    "ww/runner.py": {
-    "documented": 1,
-    "total": 10,
-    "percent": 10.0
+    "documented": 2,
+    "total": 11,
+    "percent": 18.2
    },
    "ww/tasking.py": {
     "documented": 1,
@@ -287,9 +298,9 @@
     "percent": 20.0
    },
    "ww/validate.py": {
-    "documented": 1,
-    "total": 15,
-    "percent": 6.7
+    "documented": 2,
+    "total": 17,
+    "percent": 11.8
    }
   }
  },
@@ -340,6 +351,11 @@
    "entities": 5
   },
   {
+   "uid": "core/ww_jump.S",
+   "path": "modules/core.ww_jump.S.jsonl",
+   "entities": 2
+  },
+  {
    "uid": "core/ww_launch.c",
    "path": "modules/core.ww_launch.c.jsonl",
    "entities": 16
@@ -347,7 +363,7 @@
   {
    "uid": "core/ww_loader.c",
    "path": "modules/core.ww_loader.c.jsonl",
-   "entities": 11
+   "entities": 10
   },
   {
    "uid": "core/ww_loader.h",
@@ -435,6 +451,11 @@
    "entities": 2
   },
   {
+   "uid": "scenarios/S10_benign_jit/driver.py",
+   "path": "modules/scenarios.S10_benign_jit.driver.py.jsonl",
+   "entities": 2
+  },
+  {
    "uid": "scenarios/_template/payload.c",
    "path": "modules/scenarios._template.payload.c.jsonl",
    "entities": 2
@@ -482,7 +503,7 @@
   {
    "uid": "ww/manifest.py",
    "path": "modules/ww.manifest.py.jsonl",
-   "entities": 13
+   "entities": 18
   },
   {
    "uid": "ww/report.py",
@@ -492,7 +513,7 @@
   {
    "uid": "ww/runner.py",
    "path": "modules/ww.runner.py.jsonl",
-   "entities": 26
+   "entities": 28
   },
   {
    "uid": "ww/tasking.py",
@@ -502,12 +523,12 @@
   {
    "uid": "ww/validate.py",
    "path": "modules/ww.validate.py.jsonl",
-   "entities": 25
+   "entities": 28
   }
  ],
  "warnings": {
   "path": "warnings.jsonl",
-  "total": 222
+  "total": 225
  },
  "usage": [
   "grep -h '\"name\":\"<Name>\"' readmenator-apidocs/api/modules/*.jsonl",

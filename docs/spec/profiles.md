@@ -40,6 +40,10 @@ are mapped anonymously, written, then `mprotect`ed to their final protection
 
 - No `execve`, no memfd image: `anon` RX region with ELF magic and canary,
   one W->X `mprotect`.
+- Caveat: W->X is only observable through syscall tracing (strace, eBPF,
+  auditd). The region sampler runs every 5 ms and sees the final RX state, so a
+  fast RW -> RX transition can be missed in `mem.region` events; the
+  `mem.mprotect` event in `strace.log` is the authoritative signal.
 - Detection surface: anonymous executable ELF + mprotect W->X, YARA memory,
   Volatility anon-exec scan.
 

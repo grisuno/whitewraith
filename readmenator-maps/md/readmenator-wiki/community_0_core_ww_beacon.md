@@ -4,13 +4,13 @@
 
 ## Definition
 
-This community groups 10 file(s) rooted at `core` with dominant language c (cohesion 0.86). Central symbols: `MAX_COMMANDS`, `WW_CRYPTO_H`, `WW_HTTP_H`, `WW_IO_H`, `WW_MAX_C2`, `WW_MAX_SETTINGS`, `WW_OUT_MAX`, `WW_PIPELINE_H`. Core file: `core/ww_beacon.c` (26 symbols).
+This community groups 10 file(s) rooted at `core` with dominant language c (cohesion 0.86). Central symbols: `MAX_COMMANDS`, `WW_CRYPTO_H`, `WW_HTTP_H`, `WW_IO_H`, `WW_MAX_C2`, `WW_MAX_SETTINGS`, `WW_OUT_MAX`, `WW_PIPELINE_H`. Core file: `core/ww_beacon.c` (27 symbols).
 
 ## Files
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
-| `core/ww_beacon.c` | c | utility | 26 | no |
+| `core/ww_beacon.c` | c | utility | 27 | no |
 | `core/ww_crypto.c` | c | utility | 14 | no |
 | `core/ww_crypto.h` | h | utility | 11 | no |
 | `core/ww_http.c` | c | presentation | 7 | no |
@@ -35,24 +35,24 @@ This community groups 10 file(s) rooted at `core` with dominant language c (cohe
 - `xor_apply` (function, `core/ww_beacon.c:103`) `static void xor_apply(uint8_t *buf, size_t len)`
 - `c2_poll` (function, `core/ww_beacon.c:110`) `static int c2_poll(char **cmd_out)`
 - `local_ips` (function, `core/ww_beacon.c:150`) `static char *local_ips(void)`
-- `c2_report` (function, `core/ww_beacon.c:172`) `static int c2_report(const char *command, const char *output, const char *status`
-- `outbuf` (struct, `core/ww_beacon.c:235`)
-- `out_printf` (function, `core/ww_beacon.c:241`) `static void out_printf(struct outbuf *o, const char *fmt, ...)`
-- `compile_source` (function, `core/ww_beacon.c:260`) `static int compile_source(const uint8_t *src, size_t len, uint8_t **cvm_out, siz`
-- `op_execute` (function, `core/ww_beacon.c:275`) `static int op_execute(const uint8_t *src, size_t len, struct outbuf *o)`
-- `op_load` (function, `core/ww_beacon.c:303`) `static int op_load(const char *slot, const uint8_t *src, size_t len, struct outb`
-- `op_bof` (function, `core/ww_beacon.c:324`) `static int op_bof(const uint8_t *data, size_t len, struct outbuf *o)`
-- `op_elf` (function, `core/ww_beacon.c:367`) `static int op_elf(const uint8_t *data, size_t len, struct outbuf *o)`
-- `setting_get` (function, `core/ww_beacon.c:400`) `static const char *setting_get(const char *key)`
-- `setting_set` (function, `core/ww_beacon.c:408`) `static void setting_set(const char *key, const char *value)`
-- `c2_add` (function, `core/ww_beacon.c:422`) `static int c2_add(const char *url)`
-- `dispatch` (function, `core/ww_beacon.c:431`) `static int dispatch(const char *cmd, struct outbuf *o)`
-- `usage` (function, `core/ww_beacon.c:613`) `static void usage(const char *argv0)`
-- `main` (function, `core/ww_beacon.c:622`) `int main(int argc, char **argv)`
+- `c2_report` (function, `core/ww_beacon.c:178`) `static int c2_report(const char *command, const char *output, const char *status`
+- `outbuf` (struct, `core/ww_beacon.c:241`)
+- `out_printf` (function, `core/ww_beacon.c:247`) `static void out_printf(struct outbuf *o, const char *fmt, ...)`
+- `compile_source` (function, `core/ww_beacon.c:266`) `static int compile_source(const uint8_t *src, size_t len, uint8_t **cvm_out, siz`
+- `op_execute` (function, `core/ww_beacon.c:281`) `static int op_execute(const uint8_t *src, size_t len, struct outbuf *o)`
+- `op_load` (function, `core/ww_beacon.c:309`) `static int op_load(const char *slot, const uint8_t *src, size_t len, struct outb`
+- `capture_output` (function, `core/ww_beacon.c:330`) `static void capture_output(FILE *cap, struct outbuf *o)`
+- `op_bof` (function, `core/ww_beacon.c:344`) `static int op_bof(const uint8_t *data, size_t len, struct outbuf *o)`
+- `op_elf` (function, `core/ww_beacon.c:396`) `static int op_elf(const uint8_t *data, size_t len, struct outbuf *o)`
+- `setting_get` (function, `core/ww_beacon.c:438`) `static const char *setting_get(const char *key)`
+- `setting_set` (function, `core/ww_beacon.c:446`) `static void setting_set(const char *key, const char *value)`
+- `c2_add` (function, `core/ww_beacon.c:460`) `static int c2_add(const char *url)`
+- `dispatch` (function, `core/ww_beacon.c:469`) `static int dispatch(const char *cmd, struct outbuf *o)`
+- `usage` (function, `core/ww_beacon.c:651`) `static void usage(const char *argv0)`
+- `main` (function, `core/ww_beacon.c:660`) `int main(int argc, char **argv)`
 - `_GNU_SOURCE` (macro, `core/ww_crypto.c:2`) `#define _GNU_SOURCE`
-- `hexval` (function, `core/ww_crypto.c:18`) `static int hexval(int c)`
-- `ww_hex_decode` (function, `core/ww_crypto.c:29`) `uint8_t *ww_hex_decode(const char *hex, size_t *out_len)`
-- `ww_b64_encode` (function, `core/ww_crypto.c:50`) `char *ww_b64_encode(const uint8_t *in, size_t len)`
+- `hexval` (function, `core/ww_crypto.c:17`) `static int hexval(int c)`
+- `ww_hex_decode` (function, `core/ww_crypto.c:28`) `uint8_t *ww_hex_decode(const char *hex, size_t *out_len)`
 
 ## Internal vs External Edges
 
@@ -61,13 +61,13 @@ This community groups 10 file(s) rooted at `core` with dominant language c (cohe
 
 ## Connections
 
-- [EXTRACTED] depends_on community 0 <-> 1 (strength 0.9): Extracted import edge crosses communities: core/ww_beacon.c imports core/ww_loader.h.
+- [EXTRACTED] depends_on community 0 <-> 2 (strength 0.9): Extracted import edge crosses communities: core/ww_beacon.c imports core/ww_loader.h.
 - [EXTRACTED] depends_on community 0 <-> 4 (strength 0.9): Extracted import edge crosses communities: core/ww_beacon.c imports core/ww_slot.h.
 - [INFERRED] shares_context community 0 <-> 3 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (core: ww_beacon) and community 3 (ww: cli).
 - [INFERRED] shares_context community 0 <-> 5 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (core: ww_beacon) and community 5 (ww: hostctl).
 - [INFERRED] shares_context community 0 <-> 6 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (core: ww_beacon) and community 6 (orphans).
-- [INFERRED] bridges community 0 <-> 1 (strength 0.4): Inferred cross-community bridge: core/ww_crypto.c reaches core/ww_lzss.c in 6 hops.
-- [INFERRED] bridges community 0 <-> 1 (strength 0.4): Inferred cross-community bridge: core/ww_crypto.c reaches core/ww_tasking.c in 6 hops.
+- [INFERRED] bridges community 0 <-> 2 (strength 0.4): Inferred cross-community bridge: core/ww_crypto.c reaches core/ww_lzss.c in 6 hops.
+- [INFERRED] bridges community 0 <-> 2 (strength 0.4): Inferred cross-community bridge: core/ww_crypto.c reaches core/ww_tasking.c in 6 hops.
 
 ## Risks
 

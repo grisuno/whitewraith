@@ -1,1 +1,9 @@
-
+# No mandatory Python dependencies.
+#
+# Optional extras (features degrade to SKIP without them):
+#   pip install pyyaml jsonschema yara-python cryptography
+#
+# pyyaml        rich scenario.yaml parsing (built-in fallback otherwise)
+# jsonschema    manifest schema validation
+# yara-python   yara rule validation in `ww validate`
+# cryptography  AES-CFB tasking modes and the lazyc2 envelope

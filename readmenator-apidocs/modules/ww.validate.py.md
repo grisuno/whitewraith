@@ -1,14 +1,14 @@
 # `ww.validate`
 
-> Source: [ww/validate.py:1](../../ww/validate.py#L1) | language `py` | coverage 6.7% | [API index](../index.md)
+> Source: [ww/validate.py:1](../../ww/validate.py#L1) | language `py` | coverage 11.8% | [API index](../index.md)
 
 Rule pack validation: YARA, Sigma (subset), Suricata content, plus engine skips.
 
 ## Contents
 
 - **Classes:** [`RuleResult`](#ruleresult), [`Report`](#report)
-- **Functions:** [`validate_yara`](#validate_yara), [`validate_sigma`](#validate_sigma), [`validate_suricata`](#validate_suricata), [`validate_other`](#validate_other), [`validate_canary_contract`](#validate_canary_contract), [`validate_schema`](#validate_schema), [`run_validation`](#run_validation)
-- **Constants:** [`ROOT`](#root), [`RULES`](#rules)
+- **Functions:** [`validate_yara`](#validate_yara), [`validate_sigma`](#validate_sigma), [`validate_suricata`](#validate_suricata), [`validate_other`](#validate_other), [`validate_canary_contract`](#validate_canary_contract), [`validate_expectations`](#validate_expectations), [`validate_pack`](#validate_pack), [`validate_schema`](#validate_schema), [`run_validation`](#run_validation)
+- **Constants:** [`ROOT`](#root), [`RULES`](#rules), [`SIGNAL_RULES`](#signal_rules)
 
 ## Type Diagram
 
@@ -47,6 +47,8 @@ flowchart LR
     n_ww_validate_py__validate_suricata(["validate_suricata"])
     n_ww_validate_py__validate_other(["validate_other"])
     n_ww_validate_py__validate_canary_contract(["validate_canary_contract"])
+    n_ww_validate_py__validate_expectations(["validate_expectations"])
+    n_ww_validate_py__validate_pack(["validate_pack"])
     n_ww_validate_py__validate_schema(["validate_schema"])
     n_ww_validate_py__run_validation(["run_validation"])
     n_ww_validate_py__Report(["Report"])
@@ -61,15 +63,19 @@ flowchart LR
     n_ww_validate_py__validate_other --> n_ww_validate_py__RuleResult
     n_ww_validate_py__validate_canary_contract --> n_ww_validate_py__Report_add
     n_ww_validate_py__validate_canary_contract --> n_ww_validate_py__RuleResult
+    n_ww_validate_py__validate_expectations --> n_ww_validate_py__Report_add
+    n_ww_validate_py__validate_expectations --> n_ww_validate_py__RuleResult
+    n_ww_validate_py__validate_pack --> n_ww_validate_py__Report_add
+    n_ww_validate_py__validate_pack --> n_ww_validate_py__RuleResult
     n_ww_validate_py__validate_schema --> n_ww_validate_py__Report_add
     n_ww_validate_py__validate_schema --> n_ww_validate_py__RuleResult
     n_ww_validate_py__run_validation --> n_ww_validate_py__Report
     n_ww_validate_py__run_validation --> n_ww_validate_py__validate_canary_contract
+    n_ww_validate_py__run_validation --> n_ww_validate_py__validate_expectations
     n_ww_validate_py__run_validation --> n_ww_validate_py__validate_other
+    n_ww_validate_py__run_validation --> n_ww_validate_py__validate_pack
     n_ww_validate_py__run_validation --> n_ww_validate_py__validate_schema
     n_ww_validate_py__run_validation --> n_ww_validate_py__validate_sigma
-    n_ww_validate_py__run_validation --> n_ww_validate_py__validate_suricata
-    n_ww_validate_py__run_validation --> n_ww_validate_py__validate_yara
 ```
 
 ## Classes
@@ -161,7 +167,7 @@ def add(self, r: RuleResult) -> None
 |---|---|---|---|
 | `r` | `RuleResult` |  |  |
 
-*Called by:* [`validate_canary_contract`](#validate_canary_contract), [`validate_other`](#validate_other), [`validate_schema`](#validate_schema), [`validate_sigma`](#validate_sigma), [`validate_suricata`](#validate_suricata), [`validate_yara`](#validate_yara)
+*Called by:* [`validate_canary_contract`](#validate_canary_contract), [`validate_expectations`](#validate_expectations), [`validate_other`](#validate_other), [`validate_pack`](#validate_pack), [`validate_schema`](#validate_schema), [`validate_sigma`](#validate_sigma), [`validate_suricata`](#validate_suricata), [`validate_yara`](#validate_yara)
 
 <a id="report-summary"></a>
 
@@ -181,7 +187,7 @@ def summary(self) -> dict[str, Any]
 
 #### `Report.failed`
 
-`method` | [ww/validate.py:61](../../ww/validate.py#L61)
+`method` | [ww/validate.py:65](../../ww/validate.py#L65)
 
 ```python
 def failed(self) -> list[RuleResult]
@@ -193,7 +199,7 @@ def failed(self) -> list[RuleResult]
 
 #### `Report.to_markdown`
 
-`method` | [ww/validate.py:64](../../ww/validate.py#L64)
+`method` | [ww/validate.py:68](../../ww/validate.py#L68)
 
 ```python
 def to_markdown(self) -> str
@@ -211,7 +217,7 @@ def to_markdown(self) -> str
 
 ### `validate_yara`
 
-`function` | [ww/validate.py:97](../../ww/validate.py#L97)
+`function` | [ww/validate.py:105](../../ww/validate.py#L105)
 
 ```python
 def validate_yara(manifests: list[dict], report: Report, rules_dir: Path) -> None
@@ -235,7 +241,7 @@ def validate_yara(manifests: list[dict], report: Report, rules_dir: Path) -> Non
 
 ### `validate_sigma`
 
-`function` | [ww/validate.py:234](../../ww/validate.py#L234)
+`function` | [ww/validate.py:245](../../ww/validate.py#L245)
 
 ```python
 def validate_sigma(manifests: list[dict], report: Report, rules_dir: Path) -> None
@@ -259,7 +265,7 @@ def validate_sigma(manifests: list[dict], report: Report, rules_dir: Path) -> No
 
 ### `validate_suricata`
 
-`function` | [ww/validate.py:293](../../ww/validate.py#L293)
+`function` | [ww/validate.py:307](../../ww/validate.py#L307)
 
 ```python
 def validate_suricata(manifests: list[dict], report: Report, rules_dir: Path) -> None
@@ -283,7 +289,7 @@ def validate_suricata(manifests: list[dict], report: Report, rules_dir: Path) ->
 
 ### `validate_other`
 
-`function` | [ww/validate.py:335](../../ww/validate.py#L335)
+`function` | [ww/validate.py:352](../../ww/validate.py#L352)
 
 ```python
 def validate_other(manifests: list[dict], report: Report, rules_dir: Path) -> None
@@ -307,10 +313,58 @@ def validate_other(manifests: list[dict], report: Report, rules_dir: Path) -> No
 
 ### `validate_canary_contract`
 
-`function` | [ww/validate.py:362](../../ww/validate.py#L362)
+`function` | [ww/validate.py:379](../../ww/validate.py#L379)
 
 ```python
 def validate_canary_contract(manifests: list[dict], report: Report) -> None
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `manifests` | `list[dict]` |  |  |
+| `report` | `Report` |  |  |
+
+*Calls:* [`Report.add`](#report-add), [`RuleResult`](#ruleresult)
+
+*Called by:* [`run_validation`](#run_validation)
+
+---
+
+<a id="validate_expectations"></a>
+
+### `validate_expectations`
+
+`function` | [ww/validate.py:412](../../ww/validate.py#L412)
+
+```python
+def validate_expectations(manifests: list[dict], report: Report) -> None
+```
+
+Cross-check hand-authored expected_detections against measured signals.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `manifests` | `list[dict]` |  |  |
+| `report` | `Report` |  |  |
+
+*Calls:* [`Report.add`](#report-add), [`RuleResult`](#ruleresult)
+
+*Called by:* [`run_validation`](#run_validation)
+
+---
+
+<a id="validate_pack"></a>
+
+### `validate_pack`
+
+`function` | [ww/validate.py:442](../../ww/validate.py#L442)
+
+```python
+def validate_pack(manifests: list[dict], report: Report) -> None
 ```
 
 **Parameters**
@@ -330,7 +384,7 @@ def validate_canary_contract(manifests: list[dict], report: Report) -> None
 
 ### `validate_schema`
 
-`function` | [ww/validate.py:382](../../ww/validate.py#L382)
+`function` | [ww/validate.py:458](../../ww/validate.py#L458)
 
 ```python
 def validate_schema(manifests: list[dict], report: Report) -> None
@@ -353,7 +407,7 @@ def validate_schema(manifests: list[dict], report: Report) -> None
 
 ### `run_validation`
 
-`function` | [ww/validate.py:399](../../ww/validate.py#L399)
+`function` | [ww/validate.py:475](../../ww/validate.py#L475)
 
 ```python
 def run_validation(run_dir: Path | None = None, scenario_id: str | None = None, rules_dir: Path = RULES) -> Report
@@ -369,7 +423,7 @@ def run_validation(run_dir: Path | None = None, scenario_id: str | None = None, 
 
 **Returns:** `Report`
 
-*Calls:* [`Report`](#report), [`validate_canary_contract`](#validate_canary_contract), [`validate_other`](#validate_other), [`validate_schema`](#validate_schema), [`validate_sigma`](#validate_sigma), [`validate_suricata`](#validate_suricata), [`validate_yara`](#validate_yara)
+*Calls:* [`Report`](#report), [`validate_canary_contract`](#validate_canary_contract), [`validate_expectations`](#validate_expectations), [`validate_other`](#validate_other), [`validate_pack`](#validate_pack), [`validate_schema`](#validate_schema), [`validate_sigma`](#validate_sigma), [`validate_suricata`](#validate_suricata), [`validate_yara`](#validate_yara)
 
 *Called by:* [`cmd_validate`](ww.cli.py.md#cmd_validate)
 
@@ -397,6 +451,18 @@ ROOT = Path(__file__).resolve().parent.parent
 
 ```python
 RULES = ROOT / 'rules'
+```
+
+---
+
+<a id="signal_rules"></a>
+
+### `SIGNAL_RULES`
+
+`constant` | [ww/validate.py:403](../../ww/validate.py#L403)
+
+```python
+SIGNAL_RULES
 ```
 
 ---

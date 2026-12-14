@@ -52,7 +52,7 @@ struct opts
 
 ### `seen`
 
-`struct` | [core/ww_launch.c:343](../../core/ww_launch.c#L343)
+`struct` | [core/ww_launch.c:352](../../core/ww_launch.c#L352)
 
 ```c
 struct seen
@@ -66,7 +66,7 @@ struct seen
 
 ### `main`
 
-`function` | [core/ww_launch.c:849](../../core/ww_launch.c#L849)
+`function` | [core/ww_launch.c:891](../../core/ww_launch.c#L891)
 
 ```c
 int main(int argc, char **argv)

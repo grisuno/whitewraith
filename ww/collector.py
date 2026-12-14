@@ -85,7 +85,7 @@ def parse_strace(text: str, t0_ns: int, run_dir: Path | None = None) -> list[dic
         mm = RE_MMAP.search(rest)
         if mm:
             addr, length, prot, flags, fd, ret = mm.groups()
-            if ret.startswith("0x") and flags.strip() != "PROT_NONE":
+            if ret.startswith("0x") and prot.strip() != "PROT_NONE":
                 events.append(
                     {
                         "t_mono_ns": ts,

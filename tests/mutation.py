@@ -59,10 +59,10 @@ MUTANTS = [
     {
         "name": "canary-nonce-check-c",
         "file": "core/ww_launch.c",
-        "old": "if (strlen(last + 1) != 8)",
-        "new": "if (strlen(last + 1) != 7)",
+        "old": "    p += 8;\n    return *p == 0;",
+        "new": "    p += 7;\n    return *p == 0;",
         "build": ["make", "-s"],
-        "run": ["python3", "tests/t_ww.py"],
+        "run": ["python3", "-m", "unittest", "tests.test_canary"],
     },
 ]
 

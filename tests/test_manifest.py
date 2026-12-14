@@ -34,6 +34,28 @@ class ManifestTests(unittest.TestCase):
         bad = {k: v for k, v in MINIMAL.items() if k != "canaries"}
         self.assertNotEqual(manifest.validate(bad), [])
 
+    def test_merkle_root_is_order_independent(self):
+        a, b = "0" * 64, "1" * 64
+        self.assertEqual(manifest.merkle_root([a, b]), manifest.merkle_root([b, a]))
+        self.assertNotEqual(manifest.merkle_root([a]), manifest.merkle_root([b]))
+
+    def test_pack_binding_detects_tamper(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            (td / "strace.log").write_text("trace")
+            (td / "dump").mkdir()
+            (td / "dump" / "mem_1_0x1.bin").write_bytes(b"\x01")
+            binding = manifest.pack_binding(td)
+            man = dict(MINIMAL, pack=binding)
+            self.assertEqual(manifest.validate(man), [])
+            self.assertEqual(manifest.verify_pack(man, td), [])
+            (td / "dump" / "mem_1_0x1.bin").write_bytes(b"\x02")
+            self.assertTrue(any("modified" in e for e in manifest.verify_pack(man, td)))
+            (td / "extra.bin").write_bytes(b"x")
+            self.assertTrue(any("unbound" in e for e in manifest.verify_pack(man, td)))
+
     def test_sign_verify_when_available(self):
         if not manifest.have_ssh_keygen():
             self.skipTest("ssh-keygen missing")

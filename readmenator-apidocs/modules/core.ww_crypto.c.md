@@ -34,7 +34,7 @@ flowchart LR
 
 ### `ww_hex_decode`
 
-`function` | [core/ww_crypto.c:29](../../core/ww_crypto.c#L29)
+`function` | [core/ww_crypto.c:28](../../core/ww_crypto.c#L28)
 
 ```c
 uint8_t *ww_hex_decode(const char *hex, size_t *out_len)
@@ -55,7 +55,7 @@ uint8_t *ww_hex_decode(const char *hex, size_t *out_len)
 
 ### `ww_b64_encode`
 
-`function` | [core/ww_crypto.c:50](../../core/ww_crypto.c#L50)
+`function` | [core/ww_crypto.c:49](../../core/ww_crypto.c#L49)
 
 ```c
 char *ww_b64_encode(const uint8_t *in, size_t len)
@@ -78,7 +78,7 @@ char *ww_b64_encode(const uint8_t *in, size_t len)
 
 ### `ww_b64_decode`
 
-`function` | [core/ww_crypto.c:66](../../core/ww_crypto.c#L66)
+`function` | [core/ww_crypto.c:65](../../core/ww_crypto.c#L65)
 
 ```c
 uint8_t *ww_b64_decode(const char *in, size_t *out_len)
@@ -101,7 +101,7 @@ uint8_t *ww_b64_decode(const char *in, size_t *out_len)
 
 ### `ww_xor_apply`
 
-`function` | [core/ww_crypto.c:92](../../core/ww_crypto.c#L92)
+`function` | [core/ww_crypto.c:91](../../core/ww_crypto.c#L91)
 
 ```c
 void ww_xor_apply(uint8_t *buf, size_t len, const uint8_t *key, size_t keylen)
@@ -122,7 +122,7 @@ void ww_xor_apply(uint8_t *buf, size_t len, const uint8_t *key, size_t keylen)
 
 ### `ww_key_load`
 
-`function` | [core/ww_crypto.c:100](../../core/ww_crypto.c#L100)
+`function` | [core/ww_crypto.c:99](../../core/ww_crypto.c#L99)
 
 ```c
 int ww_key_load(const char *path, uint8_t key[32])
@@ -147,7 +147,7 @@ int ww_key_load(const char *path, uint8_t key[32])
 
 ### `ww_envelope_encrypt`
 
-`function` | [core/ww_crypto.c:143](../../core/ww_crypto.c#L143)
+`function` | [core/ww_crypto.c:142](../../core/ww_crypto.c#L142)
 
 ```c
 char *ww_envelope_encrypt(const uint8_t key[32], const uint8_t *plain, size_t len)
@@ -171,7 +171,7 @@ char *ww_envelope_encrypt(const uint8_t key[32], const uint8_t *plain, size_t le
 
 ### `ww_envelope_decrypt`
 
-`function` | [core/ww_crypto.c:168](../../core/ww_crypto.c#L168)
+`function` | [core/ww_crypto.c:167](../../core/ww_crypto.c#L167)
 
 ```c
 uint8_t *ww_envelope_decrypt(const uint8_t key[32], const char *b64, size_t *out_len)
@@ -195,7 +195,7 @@ uint8_t *ww_envelope_decrypt(const uint8_t key[32], const char *b64, size_t *out
 
 ### `ww_hmac_sha256_hex`
 
-`function` | [core/ww_crypto.c:187](../../core/ww_crypto.c#L187)
+`function` | [core/ww_crypto.c:186](../../core/ww_crypto.c#L186)
 
 ```c
 int ww_hmac_sha256_hex(const char *key, const uint8_t *data, size_t len, char *out, size_t outlen)
@@ -219,7 +219,7 @@ int ww_hmac_sha256_hex(const char *key, const uint8_t *data, size_t len, char *o
 
 ### `ww_rat_key_resolve`
 
-`function` | [core/ww_crypto.c:265](../../core/ww_crypto.c#L265)
+`function` | [core/ww_crypto.c:266](../../core/ww_crypto.c#L266)
 
 ```c
 int ww_rat_key_resolve(const char *spec, const char *aes_key_file, char *out, size_t outlen)
@@ -244,7 +244,7 @@ int ww_rat_key_resolve(const char *spec, const char *aes_key_file, char *out, si
 
 ### `ww_json_escape`
 
-`function` | [core/ww_crypto.c:318](../../core/ww_crypto.c#L318)
+`function` | [core/ww_crypto.c:320](../../core/ww_crypto.c#L320)
 
 ```c
 void ww_json_escape(const char *in, char *out, size_t outlen)

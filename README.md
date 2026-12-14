@@ -4,8 +4,8 @@
 
 WhiteWraith is an open research harness for the *compile-on-victim* class of
 in-memory execution: C source is delivered, compiled and linked entirely in
-memory, and executed through three profiles that expose three different
-detection surfaces. Every run produces a signed oracle manifest plus a raw
+memory, and executed through four substrates (profiles A, B, C-exec and
+C-reflect) that expose different detection surfaces. Every run produces a signed oracle manifest plus a raw
 artifact pack (syscall trace, memory region dumps, optional pcap), so blue
 teamers can write and test detections **without running an implant at all**.
 
@@ -38,7 +38,7 @@ class on Linux: compile-on-victim with module reuse, several execution
 substrates, and a signed ground-truth manifest that lets defenders validate
 detections against it.
 
-## The three profiles
+## The profiles
 
 | Profile | Mechanism | Signature surface |
 |---|---|---|
@@ -66,6 +66,11 @@ CVM: [grisuno/cvm](https://github.com/grisuno/cvm) · compiler: [grisuno/miniGCC
 
 ## Quickstart
 
+Needs Linux, `gcc`/`make` and Python 3.11+. No pip install is required: optional
+extras enable extra checks but degrade to SKIP when missing
+(`pip install pyyaml jsonschema yara-python cryptography`, see
+`requirements.txt`).
+
 ```sh
 make tools            # builds minigcc, ld, cvm from sibling repos
 make                  # builds the ww_launch C core (no toolchain needed)
@@ -85,7 +90,8 @@ build/bin/ww_host    # protocol: load/call/list/drop, see docs/spec/beacon.md
 build/bin/ww_launch --bof /tmp/bof.o --bof-args "one two"
 ```
 
-Sibling repos are expected at `~/src_note/c/boot/repo` (`TOOLS=` overrides).
+Sibling repos are expected at `../boot/repo` (historically
+`~/src_note/c/boot/repo`; `TOOLS=` overrides).
 Artifacts land in `artifacts/<scenario>/<timestamp>/<profile>/`:
 `manifest.json` (+ `.sig`), `strace.log`, `launcher_events.jsonl`,
 `tasking.bin`, `dump/` with `payload.{c,s,cvm,elf}` and `mem_*.bin` regions.
@@ -108,6 +114,11 @@ Rule consequences measured by `ww validate`:
 - `WW_InMemory_ELF_WW` (ELF + canary refinement): precision 1.0.
 - `WW_CVM_Module`: only fires on A/B. `sigma:ww_memfd_exec`: only fires on C-exec.
 - `suricata:sid1000001` (WWT1 in body) fires on every profile.
+
+Sigma, Suricata and Falco rules are validated against **oracle-normalized
+events** (or content matching), not a live SIEM/IDS/Falco backend: a PASS means
+the rule logic matches the oracle's normalized view. Treat them as reference
+rules until wired to real telemetry (auditd/eBPF, a running Suricata, Falco).
 
 ## Layout
 

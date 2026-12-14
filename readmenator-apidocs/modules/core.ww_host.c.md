@@ -28,7 +28,7 @@ flowchart LR
 
 ### `main`
 
-`function` | [core/ww_host.c:120](../../core/ww_host.c#L120)
+`function` | [core/ww_host.c:124](../../core/ww_host.c#L124)
 
 ```c
 int main(void)

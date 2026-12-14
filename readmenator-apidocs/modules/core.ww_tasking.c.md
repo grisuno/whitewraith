@@ -29,7 +29,7 @@ flowchart LR
 `function` | [core/ww_tasking.c:23](../../core/ww_tasking.c#L23)
 
 ```c
-size_t ww_tasking_unpack(const uint8_t *frame, size_t flen, const uint8_t *key, uint8_t *out, size_t outcap)
+ssize_t ww_tasking_unpack(const uint8_t *frame, size_t flen, const uint8_t *key, uint8_t *out, size_t outcap)
 ```
 
 **Parameters**
@@ -42,7 +42,7 @@ size_t ww_tasking_unpack(const uint8_t *frame, size_t flen, const uint8_t *key, 
 | `out` | `uint8_t *` |  |  |
 | `outcap` | `size_t` |  |  |
 
-**Returns:** `size_t`
+**Returns:** `ssize_t`
 
 *Calls:* [`ww_lzss_decode`](core.ww_lzss.h.md#ww_lzss_decode)
 

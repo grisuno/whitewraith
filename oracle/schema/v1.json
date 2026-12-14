@@ -9,13 +9,31 @@
     "scenario",
     "profile",
     "profile_kind",
-    "tasking",
     "artifacts",
     "events",
     "canaries",
     "expected_detections"
   ],
   "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "N"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "else": {
+        "required": [
+          "tasking"
+        ]
+      }
+    }
+  ],
   "properties": {
     "schema": {
       "const": "whitewraith.oracle/v1"
@@ -33,7 +51,8 @@
         "A",
         "B",
         "C",
-        "H"
+        "H",
+        "N"
       ]
     },
     "profile_kind": {
@@ -42,7 +61,8 @@
         "cvm-jit",
         "elf-exec",
         "elf-reflect",
-        "host-multiproc"
+        "host-multiproc",
+        "benign-sample"
       ]
     },
     "started_at": {
@@ -120,6 +140,27 @@
             "string",
             "null"
           ]
+        }
+      }
+    },
+    "pack": {
+      "type": "object",
+      "required": [
+        "merkle_root",
+        "files"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "merkle_root": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "files": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
         }
       }
     },

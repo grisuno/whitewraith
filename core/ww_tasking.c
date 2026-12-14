@@ -20,8 +20,8 @@ static void wr32(uint8_t *p, uint32_t v)
     p[3] = (uint8_t)(v >> 24);
 }
 
-size_t ww_tasking_unpack(const uint8_t *frame, size_t flen, const uint8_t *key,
-                         uint8_t *out, size_t outcap)
+ssize_t ww_tasking_unpack(const uint8_t *frame, size_t flen, const uint8_t *key,
+                          uint8_t *out, size_t outcap)
 {
     uint8_t mode, ver;
     uint32_t plen, orig;
@@ -30,51 +30,51 @@ size_t ww_tasking_unpack(const uint8_t *frame, size_t flen, const uint8_t *key,
     size_t n;
 
     if (flen < WW_TASKING_HDR || memcmp(frame, WW_TASKING_MAGIC, 4) != 0)
-        return 0;
+        return -1;
     mode = frame[4];
     ver = frame[5];
     if (ver != WW_TASKING_VERSION)
-        return 0;
+        return -1;
     plen = rd32(frame + 8);
     orig = rd32(frame + 12);
     if ((uint64_t)WW_TASKING_HDR + plen > flen)
-        return 0;
+        return -1;
     p = frame + WW_TASKING_HDR;
     if (mode == WW_MODE_AES || mode == WW_MODE_AES_LZSS) {
         int olen = 0;
         if (!key || plen < 16)
-            return 0;
+            return -1;
         tmp = aes256_cfb_decrypt(key, p, p + 16, plen - 16, &olen);
         if (!tmp || olen < 0)
-            return 0;
+            return -1;
         p = tmp;
         plen = (size_t)olen;
     }
     if (mode == WW_MODE_LZSS || mode == WW_MODE_AES_LZSS) {
         n = ww_lzss_decode(p, plen, out, outcap);
-        if (orig && n != orig) {
+        if (n != orig) {
             if (tmp) {
                 memset(tmp, 0, plen);
                 free(tmp);
             }
-            return 0;
+            return -1;
         }
     } else if (mode == WW_MODE_AES) {
         if (plen > outcap) {
             free(tmp);
-            return 0;
+            return -1;
         }
         memcpy(out, p, plen);
         n = plen;
     } else {
         free(tmp);
-        return 0;
+        return -1;
     }
     if (tmp) {
         memset(tmp, 0, plen);
         free(tmp);
     }
-    return n;
+    return (ssize_t)n;
 }
 
 size_t ww_tasking_pack(uint8_t mode, const uint8_t *in, size_t inlen, const uint8_t *key,
@@ -96,8 +96,8 @@ size_t ww_tasking_pack(uint8_t mode, const uint8_t *in, size_t inlen, const uint
             free(payload);
             return 0;
         }
-        lzlen = ww_lzss_encode(in, inlen, lz, cap);
-        if (!lzlen) {
+        lzlen = inlen ? ww_lzss_encode(in, inlen, lz, cap) : 0;
+        if (inlen && !lzlen) {
             free(lz);
             free(payload);
             return 0;

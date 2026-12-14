@@ -79,7 +79,7 @@ def jline(**kw) -> bytes
 
 ### `main`
 
-`function` | [scenarios/S09_frosty_bridge/component.py:41](../../scenarios/S09_frosty_bridge/component.py#L41)
+`function` | [scenarios/S09_frosty_bridge/component.py:46](../../scenarios/S09_frosty_bridge/component.py#L46)
 
 ```python
 def main(role: str, name: str, guid: str) -> int

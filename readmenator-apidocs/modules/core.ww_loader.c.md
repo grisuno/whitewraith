@@ -5,7 +5,7 @@
 ## Contents
 
 - **Structs:** [`ww_bof_sym`](#ww_bof_sym)
-- **Functions:** [`ww_bof_release`](#ww_bof_release), [`ww_bof_load`](#ww_bof_load), [`ww_bof_load_file`](#ww_bof_load_file), [`ww_bof_invoke`](#ww_bof_invoke), [`ww_elf_last_error`](#ww_elf_last_error), [`ww_elf_load`](#ww_elf_load), [`ww_elf_jump`](#ww_elf_jump)
+- **Functions:** [`ww_bof_release`](#ww_bof_release), [`ww_bof_load`](#ww_bof_load), [`ww_bof_load_file`](#ww_bof_load_file), [`ww_bof_invoke`](#ww_bof_invoke), [`ww_elf_last_error`](#ww_elf_last_error), [`ww_elf_load`](#ww_elf_load)
 - **Macros:** [`_GNU_SOURCE`](#_gnu_source), [`ELF_FAIL`](#elf_fail)
 
 ## Call Graph
@@ -30,7 +30,7 @@ flowchart LR
 
 ### `ww_bof_sym`
 
-`struct` | [core/ww_loader.c:90](../../core/ww_loader.c#L90)
+`struct` | [core/ww_loader.c:95](../../core/ww_loader.c#L95)
 
 ```c
 struct ww_bof_sym
@@ -44,7 +44,7 @@ struct ww_bof_sym
 
 ### `ww_bof_release`
 
-`function` | [core/ww_loader.c:111](../../core/ww_loader.c#L111)
+`function` | [core/ww_loader.c:116](../../core/ww_loader.c#L116)
 
 ```c
 void ww_bof_release(struct ww_bof_ctx *ctx)
@@ -64,7 +64,7 @@ void ww_bof_release(struct ww_bof_ctx *ctx)
 
 ### `ww_bof_load`
 
-`function` | [core/ww_loader.c:123](../../core/ww_loader.c#L123)
+`function` | [core/ww_loader.c:128](../../core/ww_loader.c#L128)
 
 ```c
 int ww_bof_load(uint8_t *img, size_t len, struct ww_bof_ctx *ctx)
@@ -88,7 +88,7 @@ int ww_bof_load(uint8_t *img, size_t len, struct ww_bof_ctx *ctx)
 
 ### `ww_bof_load_file`
 
-`function` | [core/ww_loader.c:324](../../core/ww_loader.c#L324)
+`function` | [core/ww_loader.c:354](../../core/ww_loader.c#L354)
 
 ```c
 int ww_bof_load_file(const char *path, struct ww_bof_ctx *ctx)
@@ -111,7 +111,7 @@ int ww_bof_load_file(const char *path, struct ww_bof_ctx *ctx)
 
 ### `ww_bof_invoke`
 
-`function` | [core/ww_loader.c:340](../../core/ww_loader.c#L340)
+`function` | [core/ww_loader.c:370](../../core/ww_loader.c#L370)
 
 ```c
 int ww_bof_invoke(struct ww_bof_ctx *ctx, int argc, char **argv)
@@ -133,7 +133,7 @@ int ww_bof_invoke(struct ww_bof_ctx *ctx, int argc, char **argv)
 
 ### `ww_elf_last_error`
 
-`function` `const` | [core/ww_loader.c:354](../../core/ww_loader.c#L354)
+`function` `const` | [core/ww_loader.c:384](../../core/ww_loader.c#L384)
 
 ```c
 const char *ww_elf_last_error(void)
@@ -147,7 +147,7 @@ const char *ww_elf_last_error(void)
 
 ### `ww_elf_load`
 
-`function` | [core/ww_loader.c:361](../../core/ww_loader.c#L361)
+`function` | [core/ww_loader.c:391](../../core/ww_loader.c#L391)
 
 ```c
 int ww_elf_load(int fd, uintptr_t *entry_out, uintptr_t *sp_out)
@@ -164,25 +164,6 @@ int ww_elf_load(int fd, uintptr_t *entry_out, uintptr_t *sp_out)
 **Returns:** `int`
 
 *Calls:* [`ELF_FAIL`](#elf_fail)
-
----
-
-<a id="ww_elf_jump"></a>
-
-### `ww_elf_jump`
-
-`function` | [core/ww_loader.c:514](../../core/ww_loader.c#L514)
-
-```c
-void ww_elf_jump(uintptr_t entry, uintptr_t sp)
-```
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `entry` | `uintptr_t` |  |  |
-| `sp` | `uintptr_t` |  |  |
 
 ---
 
@@ -204,7 +185,7 @@ void ww_elf_jump(uintptr_t entry, uintptr_t sp)
 
 ### `ELF_FAIL`
 
-`macro` | [core/ww_loader.c:359](../../core/ww_loader.c#L359)
+`macro` | [core/ww_loader.c:389](../../core/ww_loader.c#L389)
 
 ```c
 #define ELF_FAIL(why)

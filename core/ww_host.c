@@ -73,8 +73,12 @@ static void cmd_load(char *args)
     free(buf);
     {
         struct ww_slot *s = ww_slot_find(g_slots, WW_MAX_SLOTS, name);
-        printf("ok load %s funcs=%zu entry=%s\n", name, s->vm->num_funcs,
-               s->vm->string_pool + s->vm->funcs[s->vm->entry_func].name_off);
+        const char *entry = "?";
+        if (s && s->vm && s->vm->funcs && s->vm->string_pool &&
+            s->vm->entry_func < s->vm->num_funcs &&
+            s->vm->funcs[s->vm->entry_func].name_off < s->vm->string_pool_size)
+            entry = s->vm->string_pool + s->vm->funcs[s->vm->entry_func].name_off;
+        printf("ok load %s funcs=%zu entry=%s\n", name, s ? s->vm->num_funcs : 0, entry);
     }
 }
 

@@ -15,10 +15,11 @@
         "tests/test_collector.py",
         "ww/cli.py",
         "ww/collector.py",
+        "ww/manifest.py",
         "ww/runner.py",
         "ww/validate.py"
       ],
-      "mentions": 24,
+      "mentions": 27,
       "confidence": "EXTRACTED"
     },
     {
@@ -80,6 +81,23 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "pack",
+      "files": [
+        "core/ww_tasking.c",
+        "core/ww_tasking.h",
+        "tests/bdd.py",
+        "tests/test_manifest.py",
+        "tests/test_rules.py",
+        "ww/cli.py",
+        "ww/manifest.py",
+        "ww/runner.py",
+        "ww/tasking.py",
+        "ww/validate.py"
+      ],
+      "mentions": 17,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "gnu",
       "files": [
         "core/ww_beacon.c",
@@ -113,6 +131,21 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "payload",
+      "files": [
+        "scenarios/S01_compile_on_victim/payload.c",
+        "scenarios/S02_encrypted_tasking/payload.c",
+        "scenarios/S09_frosty_bridge/component.py",
+        "scenarios/_template/payload.c",
+        "tests/bdd.py",
+        "tests/test_native_beacon.py",
+        "tests/test_tasking.py",
+        "ww/lazyc2_link.py"
+      ],
+      "mentions": 15,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "all",
       "files": [
         "core/ww_io.c",
@@ -143,34 +176,6 @@
       "confidence": "EXTRACTED"
     },
     {
-      "name": "payload",
-      "files": [
-        "scenarios/S01_compile_on_victim/payload.c",
-        "scenarios/S02_encrypted_tasking/payload.c",
-        "scenarios/S09_frosty_bridge/component.py",
-        "scenarios/_template/payload.c",
-        "tests/bdd.py",
-        "tests/test_native_beacon.py",
-        "ww/lazyc2_link.py"
-      ],
-      "mentions": 14,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "pack",
-      "files": [
-        "core/ww_tasking.c",
-        "core/ww_tasking.h",
-        "tests/bdd.py",
-        "tests/test_rules.py",
-        "ww/cli.py",
-        "ww/tasking.py",
-        "ww/validate.py"
-      ],
-      "mentions": 10,
-      "confidence": "EXTRACTED"
-    },
-    {
       "name": "file",
       "files": [
         "core/ww_io.c",
@@ -181,7 +186,21 @@
         "tests/mutation.py",
         "ww/manifest.py"
       ],
-      "mentions": 9,
+      "mentions": 10,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "scenarios",
+      "files": [
+        "scenarios/S01_compile_on_victim/payload.c",
+        "scenarios/S02_encrypted_tasking/payload.c",
+        "scenarios/S09_frosty_bridge/component.py",
+        "scenarios/S09_frosty_bridge/driver.py",
+        "scenarios/S10_benign_jit/driver.py",
+        "scenarios/_template/payload.c",
+        "tests/test_runner.py"
+      ],
+      "mentions": 7,
       "confidence": "EXTRACTED"
     },
     {
@@ -194,7 +213,7 @@
         "tests/test_canary.py",
         "ww/validate.py"
       ],
-      "mentions": 21,
+      "mentions": 22,
       "confidence": "EXTRACTED"
     },
     {
@@ -224,6 +243,19 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "profile",
+      "files": [
+        "core/ww_launch.c",
+        "oracle/canary.py",
+        "scenarios/S10_benign_jit/driver.py",
+        "tests/test_manifest.py",
+        "tests/test_validate.py",
+        "ww/runner.py"
+      ],
+      "mentions": 9,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "decode",
       "files": [
         "core/ww_crypto.c",
@@ -250,6 +282,19 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "when",
+      "files": [
+        "tests/test_manifest.py",
+        "tests/test_tasking.py",
+        "tests/test_validate.py",
+        "ww/lazyc2_link.py",
+        "ww/manifest.py",
+        "ww/runner.py"
+      ],
+      "mentions": 7,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "write",
       "files": [
         "core/ww_http.c",
@@ -263,6 +308,18 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "validate",
+      "files": [
+        "oracle/canary.py",
+        "tests/test_validate.py",
+        "ww/cli.py",
+        "ww/manifest.py",
+        "ww/validate.py"
+      ],
+      "mentions": 17,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "bof",
       "files": [
         "core/ww_beacon.c",
@@ -272,6 +329,18 @@
         "tests/t_ww.py"
       ],
       "mentions": 15,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "check",
+      "files": [
+        "oracle/canary.py",
+        "tests/spec_check.py",
+        "tests/t_ww.py",
+        "tests/test_validate.py",
+        "ww/validate.py"
+      ],
+      "mentions": 8,
       "confidence": "EXTRACTED"
     },
     {
@@ -299,6 +368,18 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "hex",
+      "files": [
+        "core/ww_crypto.c",
+        "core/ww_crypto.h",
+        "core/ww_host.c",
+        "oracle/canary.py",
+        "ww/manifest.py"
+      ],
+      "mentions": 7,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "json",
       "files": [
         "core/ww_crypto.c",
@@ -318,6 +399,18 @@
         "rules/volatility/ww_cvm_scan.py",
         "tests/test_rules.py",
         "tests/test_tasking.py"
+      ],
+      "mentions": 6,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "unpack",
+      "files": [
+        "core/ww_tasking.c",
+        "core/ww_tasking.h",
+        "tests/bdd.py",
+        "tests/test_tasking.py",
+        "ww/tasking.py"
       ],
       "mentions": 6,
       "confidence": "EXTRACTED"
@@ -359,18 +452,6 @@
       "confidence": "EXTRACTED"
     },
     {
-      "name": "scenarios",
-      "files": [
-        "scenarios/S01_compile_on_victim/payload.c",
-        "scenarios/S02_encrypted_tasking/payload.c",
-        "scenarios/S09_frosty_bridge/component.py",
-        "scenarios/S09_frosty_bridge/driver.py",
-        "scenarios/_template/payload.c"
-      ],
-      "mentions": 5,
-      "confidence": "EXTRACTED"
-    },
-    {
       "name": "set",
       "files": [
         "core/ww_beacon.c",
@@ -394,17 +475,6 @@
       "confidence": "EXTRACTED"
     },
     {
-      "name": "validate",
-      "files": [
-        "oracle/canary.py",
-        "ww/cli.py",
-        "ww/manifest.py",
-        "ww/validate.py"
-      ],
-      "mentions": 13,
-      "confidence": "EXTRACTED"
-    },
-    {
       "name": "lazyc2",
       "files": [
         "tests/test_lazyc2_link.py",
@@ -413,6 +483,17 @@
         "ww/lazyc2_link.py"
       ],
       "mentions": 12,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "manifest",
+      "files": [
+        "tests/test_manifest.py",
+        "ww/lazyc2_link.py",
+        "ww/manifest.py",
+        "ww/runner.py"
+      ],
+      "mentions": 11,
       "confidence": "EXTRACTED"
     },
     {
@@ -438,17 +519,6 @@
       "confidence": "EXTRACTED"
     },
     {
-      "name": "manifest",
-      "files": [
-        "tests/test_manifest.py",
-        "ww/lazyc2_link.py",
-        "ww/manifest.py",
-        "ww/runner.py"
-      ],
-      "mentions": 10,
-      "confidence": "EXTRACTED"
-    },
-    {
       "name": "rat",
       "files": [
         "core/ww_crypto.c",
@@ -460,12 +530,34 @@
       "confidence": "EXTRACTED"
     },
     {
+      "name": "elf",
+      "files": [
+        "core/ww_beacon.c",
+        "core/ww_jump.S",
+        "core/ww_loader.c",
+        "core/ww_loader.h"
+      ],
+      "mentions": 9,
+      "confidence": "EXTRACTED"
+    },
+    {
       "name": "max",
       "files": [
         "core/ww_beacon.c",
         "core/ww_launch.c",
         "core/ww_slot.h",
         "tools/ww_mock_c2.c"
+      ],
+      "mentions": 8,
+      "confidence": "EXTRACTED"
+    },
+    {
+      "name": "yaml",
+      "files": [
+        "tests/test_rules.py",
+        "tests/test_runner.py",
+        "tests/test_validate.py",
+        "ww/runner.py"
       ],
       "mentions": 8,
       "confidence": "EXTRACTED"
@@ -493,11 +585,11 @@
       "confidence": "EXTRACTED"
     },
     {
-      "name": "profile",
+      "name": "loader",
       "files": [
-        "core/ww_launch.c",
-        "oracle/canary.py",
-        "tests/test_manifest.py",
+        "core/ww_loader.c",
+        "core/ww_loader.h",
+        "tests/test_runner.py",
         "ww/runner.py"
       ],
       "mentions": 7,
@@ -521,17 +613,6 @@
         "core/ww_crypto.h",
         "ww/lazyc2_link.py",
         "ww/tasking.py"
-      ],
-      "mentions": 6,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "hex",
-      "files": [
-        "core/ww_crypto.c",
-        "core/ww_crypto.h",
-        "core/ww_host.c",
-        "oracle/canary.py"
       ],
       "mentions": 6,
       "confidence": "EXTRACTED"
@@ -567,72 +648,6 @@
         "tests/bdd.py"
       ],
       "mentions": 5,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "memory",
-      "files": [
-        "rules/volatility/ww_cvm_scan.py",
-        "tests/test_c_beacon.py",
-        "ww/collector.py",
-        "ww/hostctl.py"
-      ],
-      "mentions": 5,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "module",
-      "files": [
-        "rules/volatility/ww_cvm_scan.py",
-        "tests/test_c_beacon.py",
-        "tests/test_host.py",
-        "ww/hostctl.py"
-      ],
-      "mentions": 5,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "unpack",
-      "files": [
-        "core/ww_tasking.c",
-        "core/ww_tasking.h",
-        "tests/bdd.py",
-        "ww/tasking.py"
-      ],
-      "mentions": 5,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "encrypt",
-      "files": [
-        "core/ww_crypto.c",
-        "core/ww_crypto.h",
-        "ww/lazyc2_link.py",
-        "ww/tasking.py"
-      ],
-      "mentions": 4,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "free",
-      "files": [
-        "core/ww_pipeline.c",
-        "core/ww_pipeline.h",
-        "core/ww_slot.c",
-        "tests/test_native_beacon.py"
-      ],
-      "mentions": 4,
-      "confidence": "EXTRACTED"
-    },
-    {
-      "name": "hmac",
-      "files": [
-        "core/ww_crypto.c",
-        "core/ww_crypto.h",
-        "tests/test_native_beacon.py",
-        "ww/lazyc2_link.py"
-      ],
-      "mentions": 4,
       "confidence": "EXTRACTED"
     }
   ],
@@ -892,21 +907,21 @@
       ]
     },
     {
-      "source": "gnu",
-      "target": "decrypt",
+      "source": "elf",
+      "target": "load",
       "verb": "depends_on",
       "strength": 0.4,
       "confidence": "INFERRED",
       "evidence": [
         "core/ww_beacon.c->core/ww_crypto.h",
-        "core/ww_crypto.c->core/ww_crypto.h",
-        "core/ww_http.c->core/ww_crypto.h",
-        "tools/ww_mock_c2.c->core/ww_crypto.h"
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_beacon.c->core/ww_slot.h",
+        "core/ww_loader.c->core/ww_loader.h"
       ]
     },
     {
       "source": "gnu",
-      "target": "encrypt",
+      "target": "decrypt",
       "verb": "depends_on",
       "strength": 0.4,
       "confidence": "INFERRED",
@@ -933,19 +948,6 @@
     {
       "source": "gnu",
       "target": "hex",
-      "verb": "depends_on",
-      "strength": 0.4,
-      "confidence": "INFERRED",
-      "evidence": [
-        "core/ww_beacon.c->core/ww_crypto.h",
-        "core/ww_crypto.c->core/ww_crypto.h",
-        "core/ww_http.c->core/ww_crypto.h",
-        "tools/ww_mock_c2.c->core/ww_crypto.h"
-      ]
-    },
-    {
-      "source": "gnu",
-      "target": "hmac",
       "verb": "depends_on",
       "strength": 0.4,
       "confidence": "INFERRED",
@@ -1062,33 +1064,7 @@
     },
     {
       "source": "key",
-      "target": "encrypt",
-      "verb": "depends_on",
-      "strength": 0.4,
-      "confidence": "INFERRED",
-      "evidence": [
-        "core/ww_crypto.c->core/ww_crypto.h",
-        "tools/ww_mock_c2.c->core/ww_crypto.h",
-        "ww/cli.py->ww/lazyc2_link.py",
-        "ww/runner.py->ww/lazyc2_link.py"
-      ]
-    },
-    {
-      "source": "key",
       "target": "envelope",
-      "verb": "depends_on",
-      "strength": 0.4,
-      "confidence": "INFERRED",
-      "evidence": [
-        "core/ww_crypto.c->core/ww_crypto.h",
-        "tools/ww_mock_c2.c->core/ww_crypto.h",
-        "ww/cli.py->ww/lazyc2_link.py",
-        "ww/runner.py->ww/lazyc2_link.py"
-      ]
-    },
-    {
-      "source": "key",
-      "target": "hmac",
       "verb": "depends_on",
       "strength": 0.4,
       "confidence": "INFERRED",
@@ -1192,19 +1168,6 @@
     },
     {
       "source": "source",
-      "target": "encrypt",
-      "verb": "depends_on",
-      "strength": 0.4,
-      "confidence": "INFERRED",
-      "evidence": [
-        "core/ww_beacon.c->core/ww_crypto.h",
-        "core/ww_crypto.c->core/ww_crypto.h",
-        "core/ww_http.c->core/ww_crypto.h",
-        "tools/ww_mock_c2.c->core/ww_crypto.h"
-      ]
-    },
-    {
-      "source": "source",
       "target": "envelope",
       "verb": "depends_on",
       "strength": 0.4,
@@ -1219,19 +1182,6 @@
     {
       "source": "source",
       "target": "hex",
-      "verb": "depends_on",
-      "strength": 0.4,
-      "confidence": "INFERRED",
-      "evidence": [
-        "core/ww_beacon.c->core/ww_crypto.h",
-        "core/ww_crypto.c->core/ww_crypto.h",
-        "core/ww_http.c->core/ww_crypto.h",
-        "tools/ww_mock_c2.c->core/ww_crypto.h"
-      ]
-    },
-    {
-      "source": "source",
-      "target": "hmac",
       "verb": "depends_on",
       "strength": 0.4,
       "confidence": "INFERRED",
@@ -1371,6 +1321,30 @@
     },
     {
       "source": "bof",
+      "target": "elf",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
+      ]
+    },
+    {
+      "source": "bof",
+      "target": "loader",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
+      ]
+    },
+    {
+      "source": "bof",
       "target": "release",
       "verb": "depends_on",
       "strength": 0.3,
@@ -1430,6 +1404,18 @@
       ]
     },
     {
+      "source": "elf",
+      "target": "file",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_io.h",
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
+      ]
+    },
+    {
       "source": "gnu",
       "target": "bof",
       "verb": "depends_on",
@@ -1455,6 +1441,18 @@
     },
     {
       "source": "gnu",
+      "target": "elf",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
+      ]
+    },
+    {
+      "source": "gnu",
       "target": "find",
       "verb": "depends_on",
       "strength": 0.3,
@@ -1463,6 +1461,18 @@
         "core/ww_beacon.c->core/ww_slot.h",
         "core/ww_host.c->core/ww_slot.h",
         "core/ww_slot.c->core/ww_slot.h"
+      ]
+    },
+    {
+      "source": "gnu",
+      "target": "loader",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
       ]
     },
     {
@@ -1575,6 +1585,18 @@
     },
     {
       "source": "load",
+      "target": "elf",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
+      ]
+    },
+    {
+      "source": "load",
       "target": "encode",
       "verb": "depends_on",
       "strength": 0.3,
@@ -1583,18 +1605,6 @@
         "core/ww_beacon.c->core/ww_crypto.h",
         "core/ww_crypto.c->core/ww_crypto.h",
         "core/ww_launch.c->core/ww_lzss.h"
-      ]
-    },
-    {
-      "source": "load",
-      "target": "encrypt",
-      "verb": "depends_on",
-      "strength": 0.3,
-      "confidence": "INFERRED",
-      "evidence": [
-        "core/ww_beacon.c->core/ww_crypto.h",
-        "core/ww_crypto.c->core/ww_crypto.h",
-        "ww/runner.py->ww/lazyc2_link.py"
       ]
     },
     {
@@ -1623,18 +1633,6 @@
     },
     {
       "source": "load",
-      "target": "hmac",
-      "verb": "depends_on",
-      "strength": 0.3,
-      "confidence": "INFERRED",
-      "evidence": [
-        "core/ww_beacon.c->core/ww_crypto.h",
-        "core/ww_crypto.c->core/ww_crypto.h",
-        "ww/runner.py->ww/lazyc2_link.py"
-      ]
-    },
-    {
-      "source": "load",
       "target": "json",
       "verb": "depends_on",
       "strength": 0.3,
@@ -1655,6 +1653,18 @@
         "core/ww_beacon.c->core/ww_crypto.h",
         "core/ww_crypto.c->core/ww_crypto.h",
         "ww/runner.py->ww/lazyc2_link.py"
+      ]
+    },
+    {
+      "source": "load",
+      "target": "loader",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
       ]
     },
     {
@@ -1827,6 +1837,18 @@
     },
     {
       "source": "source",
+      "target": "elf",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
+      ]
+    },
+    {
+      "source": "source",
       "target": "find",
       "verb": "depends_on",
       "strength": 0.3,
@@ -1835,6 +1857,18 @@
         "core/ww_beacon.c->core/ww_slot.h",
         "core/ww_host.c->core/ww_slot.h",
         "core/ww_slot.c->core/ww_slot.h"
+      ]
+    },
+    {
+      "source": "source",
+      "target": "loader",
+      "verb": "depends_on",
+      "strength": 0.3,
+      "confidence": "INFERRED",
+      "evidence": [
+        "core/ww_beacon.c->core/ww_loader.h",
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
       ]
     },
     {
@@ -1874,7 +1908,7 @@
     },
     {
       "source": "all",
-      "target": "release",
+      "target": "elf",
       "verb": "depends_on",
       "strength": 0.2,
       "confidence": "INFERRED",
@@ -1884,49 +1918,27 @@
       ]
     },
     {
-      "source": "beacon",
-      "target": "all",
+      "source": "all",
+      "target": "loader",
       "verb": "depends_on",
       "strength": 0.2,
       "confidence": "INFERRED",
       "evidence": [
-        "core/ww_beacon.c->core/ww_io.h",
-        "core/ww_beacon.c->core/ww_slot.h"
-      ]
-    },
-    {
-      "source": "beacon",
-      "target": "file",
-      "verb": "depends_on",
-      "strength": 0.2,
-      "confidence": "INFERRED",
-      "evidence": [
-        "core/ww_beacon.c->core/ww_io.h",
-        "core/ww_beacon.c->core/ww_loader.h"
-      ]
-    },
-    {
-      "source": "bof",
-      "target": "all",
-      "verb": "depends_on",
-      "strength": 0.2,
-      "confidence": "INFERRED",
-      "evidence": [
-        "core/ww_beacon.c->core/ww_io.h",
-        "core/ww_beacon.c->core/ww_slot.h"
+        "core/ww_launch.c->core/ww_loader.h",
+        "core/ww_loader.c->core/ww_loader.h"
       ]
     }
   ],
   "dialectic": [
     "Thesis: `aes` centralizes 4 files; Antithesis: `decrypt` pulls 4 files with 3 shared (Jaccard 0.60); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `aes` centralizes 4 files; Antithesis: `encrypt` pulls 4 files with 3 shared (Jaccard 0.60); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
     "Thesis: `aes` centralizes 4 files; Antithesis: `envelope` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `aes` centralizes 4 files; Antithesis: `hmac` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
     "Thesis: `aes` centralizes 4 files; Antithesis: `lzss` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
     "Thesis: `aes` centralizes 4 files; Antithesis: `rat` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
     "Thesis: `aes` centralizes 4 files; Antithesis: `resolve` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
     "Thesis: `all` centralizes 8 files; Antithesis: `file` pulls 7 files with 4 shared (Jaccard 0.36); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?",
     "Thesis: `all` centralizes 8 files; Antithesis: `find` pulls 4 files with 3 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
-    "Thesis: `all` centralizes 8 files; Antithesis: `memfd` pulls 5 files with 3 shared (Jaccard 0.30); Synthesis: should they merge, split by layer, or keep `bridges` explicit?"
+    "Thesis: `all` centralizes 8 files; Antithesis: `memfd` pulls 5 files with 3 shared (Jaccard 0.30); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `all` centralizes 8 files; Antithesis: `read` pulls 8 files with 4 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?",
+    "Thesis: `beacon` centralizes 4 files; Antithesis: `lazyc2` pulls 4 files with 2 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `bridges` explicit?"
   ]
 }

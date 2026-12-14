@@ -211,7 +211,7 @@ def cmd_verify(args: argparse.Namespace) -> int
 
 ### `cmd_collect`
 
-`function` | [ww/cli.py:123](../../ww/cli.py#L123)
+`function` | [ww/cli.py:130](../../ww/cli.py#L130)
 
 ```python
 def cmd_collect(args: argparse.Namespace) -> int
@@ -231,7 +231,7 @@ def cmd_collect(args: argparse.Namespace) -> int
 
 ### `cmd_lazyc2`
 
-`function` | [ww/cli.py:132](../../ww/cli.py#L132)
+`function` | [ww/cli.py:139](../../ww/cli.py#L139)
 
 ```python
 def cmd_lazyc2(args: argparse.Namespace) -> int
@@ -253,7 +253,7 @@ def cmd_lazyc2(args: argparse.Namespace) -> int
 
 ### `cmd_ratkey`
 
-`function` | [ww/cli.py:142](../../ww/cli.py#L142)
+`function` | [ww/cli.py:149](../../ww/cli.py#L149)
 
 ```python
 def cmd_ratkey(args: argparse.Namespace) -> int
@@ -279,7 +279,7 @@ def cmd_ratkey(args: argparse.Namespace) -> int
 
 ### `cmd_cbeacon`
 
-`function` | [ww/cli.py:152](../../ww/cli.py#L152)
+`function` | [ww/cli.py:159](../../ww/cli.py#L159)
 
 ```python
 def cmd_cbeacon(argv: list[str]) -> int
@@ -307,7 +307,7 @@ def cmd_cbeacon(argv: list[str]) -> int
 
 ### `build_parser`
 
-`function` | [ww/cli.py:169](../../ww/cli.py#L169)
+`function` | [ww/cli.py:176](../../ww/cli.py#L176)
 
 ```python
 def build_parser() -> argparse.ArgumentParser
@@ -323,7 +323,7 @@ def build_parser() -> argparse.ArgumentParser
 
 ### `main`
 
-`function` | [ww/cli.py:244](../../ww/cli.py#L244)
+`function` | [ww/cli.py:251](../../ww/cli.py#L251)
 
 ```python
 def main(argv: list[str] | None = None) -> int

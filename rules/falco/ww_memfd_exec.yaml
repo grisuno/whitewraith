@@ -1,6 +1,7 @@
+# Oracle-normalized: validated against ww_launch events, not a live Falco backend.
 - rule: WhiteWraith memfd execution
   desc: A process was executed from a memfd-backed file (fileless ELF).
-  condition: evt.type = execve and fd.name contains memfd
+  condition: evt.type in (execve, execveat) and fd.name contains memfd
   output: Fileless exec from memfd (user=%user.name command=%proc.cmdline file=%fd.name)
   priority: WARNING
   tags: [host, mitre_execution, T1620]

@@ -266,6 +266,31 @@ class Harness:
             f"ids={ids} rejected={len(rejected)}",
         )
 
+    def t10_sample_mode(self) -> None:
+        nap = self.work / "nap.sh"
+        nap.write_text("#!/bin/sh\nsleep 0.5\n")
+        nap.chmod(0o755)
+        outdir = self.work / "T10"
+        outdir.mkdir(exist_ok=True)
+        events_path = outdir / "events.jsonl"
+        proc = subprocess.run(
+            [str(LAUNCHER), "--sample-exec", str(nap), "--sample-ms", "300",
+             "--events", str(events_path), "--dump-dir", str(outdir / "dump")],
+            timeout=30,
+            capture_output=True,
+        )
+        parsed = [json.loads(line) for line in events_path.read_text().splitlines()]
+        types = [e["type"] for e in parsed]
+        regions = [e for e in parsed if e["type"] == "mem.region"]
+        self.check(
+            "T10 benign sampler: profile N, regions captured, clean exit",
+            proc.returncode == 0
+            and any(e.get("profile") == "N" for e in parsed if e["type"] == "profile")
+            and len(regions) > 0
+            and "profile.exit" in types,
+            f"rc={proc.returncode} types={sorted(set(types))} regions={len(regions)}",
+        )
+
     def report(self) -> int:
         failed = 0
         for name, status, detail in self.results:
@@ -290,6 +315,7 @@ def main() -> int:
         h.t7_bof_gate_phase()
         h.t8_bof_data_write()
         h.t9_canary_contract()
+        h.t10_sample_mode()
         return h.report()
     finally:
         h.cleanup()

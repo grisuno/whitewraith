@@ -179,6 +179,7 @@
 - [`MAX_COMMANDS`](modules/tools.ww_mock_c2.c.md#max_commands) macro in `tools/ww_mock_c2.c`
 - [`MAX_SEEN`](modules/core.ww_launch.c.md#max_seen) macro in `core/ww_launch.c`
 - [`merged`](modules/ww.collector.py.md#collectresult-merged) method of `CollectResult` in `ww.collector`
+- [`merkle_root`](modules/ww.manifest.py.md#merkle_root) function in `ww.manifest`
 - [`MODE_AES`](modules/ww.tasking.py.md#mode_aes) constant in `ww.tasking`
 - [`MODE_AES_LZSS`](modules/ww.tasking.py.md#mode_aes_lzss) constant in `ww.tasking`
 - [`MODE_LZSS`](modules/ww.tasking.py.md#mode_lzss) constant in `ww.tasking`
@@ -209,6 +210,10 @@
 - [`P`](modules/core.ww_lzss.c.md#p) macro in `core/ww_lzss.c`
 - [`P`](modules/ww.tasking.py.md#p) constant in `ww.tasking`
 - [`pack`](modules/ww.tasking.py.md#pack) function in `ww.tasking`
+- [`pack_binding`](modules/ww.manifest.py.md#pack_binding) function in `ww.manifest`
+- [`PACK_EXCLUDE`](modules/ww.manifest.py.md#pack_exclude) constant in `ww.manifest`
+- [`pack_files`](modules/ww.manifest.py.md#pack_files) function in `ww.manifest`
+- [`PAGE`](modules/scenarios.S10_benign_jit.driver.py.md#page) constant in `scenarios.S10_benign_jit.driver`
 - [`PAGES`](modules/scenarios.S09_frosty_bridge.component.py.md#pages) constant in `scenarios.S09_frosty_bridge.component`
 - [`parse_strace`](modules/ww.collector.py.md#parse_strace) function in `ww.collector`
 - [`payload`](modules/ww.runner.py.md#scenario-payload) attribute of `Scenario` in `ww.runner`
@@ -249,6 +254,7 @@
 - [`RULES`](modules/ww.validate.py.md#rules) constant in `ww.validate`
 - [`run`](modules/rules.volatility.ww_cvm_scan.py.md#wwcvmscan-run) method of `WWCvmScan` in `rules.volatility.ww_cvm_scan`
 - [`run`](modules/ww.collector.py.md#run) function in `ww.collector`
+- [`run_benign_scenario`](modules/ww.runner.py.md#run_benign_scenario) function in `ww.runner`
 - [`run_host_scenario`](modules/ww.runner.py.md#run_host_scenario) function in `ww.runner`
 - [`run_profile`](modules/ww.runner.py.md#run_profile) function in `ww.runner`
 - [`run_scenario`](modules/ww.runner.py.md#run_scenario) function in `ww.runner`
@@ -259,6 +265,7 @@
 ## S
 
 - [`SAMPLE_BYTE_CAP`](modules/core.ww_launch.c.md#sample_byte_cap) macro in `core/ww_launch.c`
+- [`sample_ms`](modules/ww.runner.py.md#scenario-sample_ms) attribute of `Scenario` in `ww.runner`
 - [`SAMPLE_SLEEP_US`](modules/core.ww_launch.c.md#sample_sleep_us) macro in `core/ww_launch.c`
 - [`SCAN_TRIES`](modules/core.ww_launch.c.md#scan_tries) macro in `core/ww_launch.c`
 - [`SCAN_WINDOW`](modules/core.ww_launch.c.md#scan_window) macro in `core/ww_launch.c`
@@ -270,6 +277,7 @@
 - [`sha256_file`](modules/ww.manifest.py.md#sha256_file) function in `ww.manifest`
 - [`sign`](modules/ww.manifest.py.md#sign) function in `ww.manifest`
 - [`SIGN_NAMESPACE`](modules/ww.manifest.py.md#sign_namespace) constant in `ww.manifest`
+- [`SIGNAL_RULES`](modules/ww.validate.py.md#signal_rules) constant in `ww.validate`
 - [`SIGNALS`](modules/ww.report.py.md#signals) constant in `ww.report`
 - [`signals`](modules/ww.report.py.md#signals) function in `ww.report`
 - [`start`](modules/ww.hostctl.py.md#cvmhost-start) method of `CvmHost` in `ww.hostctl`
@@ -302,13 +310,16 @@
 - [`validate`](modules/oracle.canary.py.md#validate) function in `oracle.canary`
 - [`validate`](modules/ww.manifest.py.md#validate) function in `ww.manifest`
 - [`validate_canary_contract`](modules/ww.validate.py.md#validate_canary_contract) function in `ww.validate`
+- [`validate_expectations`](modules/ww.validate.py.md#validate_expectations) function in `ww.validate`
 - [`validate_other`](modules/ww.validate.py.md#validate_other) function in `ww.validate`
+- [`validate_pack`](modules/ww.validate.py.md#validate_pack) function in `ww.validate`
 - [`validate_schema`](modules/ww.validate.py.md#validate_schema) function in `ww.validate`
 - [`validate_sigma`](modules/ww.validate.py.md#validate_sigma) function in `ww.validate`
 - [`validate_suricata`](modules/ww.validate.py.md#validate_suricata) function in `ww.validate`
 - [`validate_yara`](modules/ww.validate.py.md#validate_yara) function in `ww.validate`
 - [`VAULT_MARKER`](modules/ww.lazyc2_link.py.md#vault_marker) constant in `ww.lazyc2_link`
 - [`verify`](modules/ww.manifest.py.md#verify) function in `ww.manifest`
+- [`verify_pack`](modules/ww.manifest.py.md#verify_pack) function in `ww.manifest`
 - [`VERSION`](modules/ww.tasking.py.md#version) constant in `ww.tasking`
 
 <a id="w"></a>
@@ -333,7 +344,7 @@
 - [`ww_compile`](modules/core.ww_pipeline.h.md#ww_compile) struct in `core/ww_pipeline.h`
 - [`ww_compile_free`](modules/core.ww_pipeline.c.md#ww_compile_free) function in `core/ww_pipeline.c`
 - [`ww_compile_free`](modules/core.ww_pipeline.h.md#ww_compile_free) function in `core/ww_pipeline.h`
-- [`ww_elf_jump`](modules/core.ww_loader.c.md#ww_elf_jump) function in `core/ww_loader.c`
+- [`ww_elf_jump`](modules/core.ww_jump.S.md#ww_elf_jump) function in `core/ww_jump.S`
 - [`ww_elf_jump`](modules/core.ww_loader.h.md#ww_elf_jump) function in `core/ww_loader.h`
 - [`ww_elf_last_error`](modules/core.ww_loader.c.md#ww_elf_last_error) function in `core/ww_loader.c`
 - [`ww_elf_last_error`](modules/core.ww_loader.h.md#ww_elf_last_error) function in `core/ww_loader.h`

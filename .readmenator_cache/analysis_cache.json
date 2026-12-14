@@ -2,16 +2,16 @@
   "analysis_v2": {
     "god_nodes": [
       [
-        "core/ww_beacon.c",
-        14.6
+        "ww/__init__.py",
+        18.0
       ],
       [
-        "ww/__init__.py",
-        14.0
+        "core/ww_beacon.c",
+        14.7
       ],
       [
         "core/ww_launch.c",
-        10.600000000000001
+        10.8
       ],
       [
         "core/ww_crypto.h",
@@ -39,7 +39,7 @@
       ],
       [
         "ww/lazyc2_link.py",
-        5.3
+        5.4
       ]
     ],
     "communities": [
@@ -47,58 +47,60 @@
         "id": 0,
         "label": "core: ww_beacon",
         "file_ids": [
-          "core/ww_crypto.c",
-          "core/ww_http.c",
-          "core/ww_io.c",
           "tools/ww_mock_c2.c",
-          "core/ww_io.h",
-          "core/ww_pipeline.h",
+          "core/ww_http.c",
+          "core/ww_pipeline.c",
+          "core/ww_crypto.c",
           "core/ww_crypto.h",
-          "core/ww_beacon.c",
+          "core/ww_pipeline.h",
           "core/ww_http.h",
-          "core/ww_pipeline.c"
+          "core/ww_io.c",
+          "core/ww_beacon.c",
+          "core/ww_io.h"
         ],
         "cohesion": 0.8571428571428571,
         "size": 10
       },
       {
         "id": 1,
-        "label": "core: ww_launch",
+        "label": "ww: __init__",
         "file_ids": [
-          "core/ww_lzss.h",
-          "core/ww_loader.h",
-          "core/ww_launch.c",
-          "core/ww_lzss.c",
-          "core/ww_tasking.h",
-          "core/ww_loader.c",
-          "core/ww_tasking.c"
+          "tests/test_report.py",
+          "tests/test_tasking.py",
+          "tests/test_runner.py",
+          "tests/test_manifest.py",
+          "ww/__init__.py",
+          "tests/bdd.py",
+          "tests/test_validate.py",
+          "tests/test_collector.py",
+          "tests/test_lazyc2_link.py"
         ],
-        "cohesion": 0.875,
-        "size": 7
+        "cohesion": 0.8888888888888888,
+        "size": 9
       },
       {
         "id": 2,
-        "label": "ww: __init__",
+        "label": "core: ww_launch",
         "file_ids": [
-          "tests/bdd.py",
-          "tests/test_manifest.py",
-          "tests/test_lazyc2_link.py",
-          "tests/test_report.py",
-          "tests/test_collector.py",
-          "ww/__init__.py",
-          "tests/test_tasking.py"
+          "core/ww_loader.h",
+          "core/ww_tasking.c",
+          "core/ww_launch.c",
+          "core/ww_lzss.c",
+          "core/ww_loader.c",
+          "core/ww_lzss.h",
+          "core/ww_tasking.h"
         ],
-        "cohesion": 0.8571428571428571,
+        "cohesion": 0.875,
         "size": 7
       },
       {
         "id": 3,
         "label": "ww: cli",
         "file_ids": [
+          "ww/runner.py",
           "ww/lazyc2_link.py",
           "ww/cli.py",
-          "tests/spec_check.py",
-          "ww/runner.py"
+          "tests/spec_check.py"
         ],
         "cohesion": 0.75,
         "size": 4
@@ -107,8 +109,8 @@
         "id": 4,
         "label": "core: ww_slot",
         "file_ids": [
-          "core/ww_slot.c",
           "core/ww_slot.h",
+          "core/ww_slot.c",
           "core/ww_host.c"
         ],
         "cohesion": 0.6666666666666666,
@@ -130,36 +132,36 @@
         "core/ww_crypto.c",
         "core/ww_lzss.c",
         6,
-        "{0, 1}"
+        "{0, 2}"
       ],
       [
         "core/ww_crypto.c",
         "core/ww_tasking.c",
         6,
-        "{0, 1}"
+        "{0, 2}"
       ],
       [
         "core/ww_host.c",
         "core/ww_lzss.c",
         6,
-        "{0, 1, 4}"
+        "{0, 2, 4}"
       ],
       [
         "core/ww_host.c",
         "core/ww_tasking.c",
         6,
-        "{0, 1, 4}"
+        "{0, 2, 4}"
       ],
       [
         "core/ww_http.c",
         "core/ww_lzss.c",
         6,
-        "{0, 1}"
+        "{0, 2}"
       ]
     ],
     "suggested_questions": [
+      "What does __init__.py depend on, and what depends on it? (9 connections)",
       "What does ww_beacon.c depend on, and what depends on it? (6 connections)",
-      "What does __init__.py depend on, and what depends on it? (7 connections)",
       "What does ww_launch.c depend on, and what depends on it? (3 connections)",
       "How are the 10 files in 'core: ww_beacon' related to each other?",
       "Why are ww_crypto.c and ww_lzss.c connected through 6 hops across 2 communities?"
@@ -175,6 +177,7 @@
     "core/ww_http.h": "presentation",
     "core/ww_io.c": "utility",
     "core/ww_io.h": "utility",
+    "core/ww_jump.S": "utility",
     "core/ww_launch.c": "utility",
     "core/ww_loader.c": "utility",
     "core/ww_loader.h": "utility",
@@ -194,6 +197,7 @@
     "scenarios/S02_encrypted_tasking/payload.c": "utility",
     "scenarios/S09_frosty_bridge/component.py": "presentation",
     "scenarios/S09_frosty_bridge/driver.py": "infrastructure",
+    "scenarios/S10_benign_jit/driver.py": "infrastructure",
     "scenarios/_template/payload.c": "presentation",
     "scripts/release.sh": "utility",
     "tests/bdd.py": "testing",
@@ -210,7 +214,9 @@
     "tests/test_native_beacon.py": "testing",
     "tests/test_report.py": "testing",
     "tests/test_rules.py": "testing",
+    "tests/test_runner.py": "testing",
     "tests/test_tasking.py": "testing",
+    "tests/test_validate.py": "testing",
     "tools/ww_mock_c2.c": "testing",
     "tools/ww_morph.c": "utility",
     "ww/__init__.py": "utility",

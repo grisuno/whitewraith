@@ -42,7 +42,7 @@ flowchart LR
 
 ### `LazyC2Link`
 
-`class` | [ww/lazyc2_link.py:129](../../ww/lazyc2_link.py#L129)
+`class` | [ww/lazyc2_link.py:137](../../ww/lazyc2_link.py#L137)
 
 ```python
 class LazyC2Link
@@ -61,7 +61,7 @@ class LazyC2Link
 
 #### `LazyC2Link.__init__`
 
-`constructor` | [ww/lazyc2_link.py:130](../../ww/lazyc2_link.py#L130)
+`constructor` | [ww/lazyc2_link.py:138](../../ww/lazyc2_link.py#L138)
 
 ```python
 def __init__(self, url: str, client_id: str, key: bytes | None = None, key_path: Path | str | None = None, rat_key: str | None = None, verify_tls: bool = False, timeout: float = 10.0) -> None
@@ -81,13 +81,13 @@ def __init__(self, url: str, client_id: str, key: bytes | None = None, key_path:
 
 *Calls:* [`load_key`](#load_key), [`load_rat_key`](#load_rat_key)
 
-*Called by:* [`cmd_lazyc2`](ww.cli.py.md#cmd_lazyc2), [`run_host_scenario`](ww.runner.py.md#run_host_scenario), [`run_profile`](ww.runner.py.md#run_profile)
+*Called by:* [`cmd_lazyc2`](ww.cli.py.md#cmd_lazyc2), [`run_benign_scenario`](ww.runner.py.md#run_benign_scenario), [`run_host_scenario`](ww.runner.py.md#run_host_scenario), [`run_profile`](ww.runner.py.md#run_profile)
 
 <a id="lazyc2link-poll"></a>
 
 #### `LazyC2Link.poll`
 
-`method` | [ww/lazyc2_link.py:162](../../ww/lazyc2_link.py#L162)
+`method` | [ww/lazyc2_link.py:170](../../ww/lazyc2_link.py#L170)
 
 ```python
 def poll(self) -> bytes | None
@@ -105,7 +105,7 @@ Fetch and decrypt the next queued command, if any.
 
 #### `LazyC2Link.report`
 
-`method` | [ww/lazyc2_link.py:172](../../ww/lazyc2_link.py#L172)
+`method` | [ww/lazyc2_link.py:180](../../ww/lazyc2_link.py#L180)
 
 ```python
 def report(self, command: str, output: str, extra: dict[str, Any] | None = None) -> bytes
@@ -131,7 +131,7 @@ Send one report through the classic beacon channel.
 
 #### `LazyC2Link.report_manifest`
 
-`method` | [ww/lazyc2_link.py:191](../../ww/lazyc2_link.py#L191)
+`method` | [ww/lazyc2_link.py:199](../../ww/lazyc2_link.py#L199)
 
 ```python
 def report_manifest(self, manifest_path: Path, command: str = 'whitewraith:oracle') -> bytes
@@ -148,7 +148,7 @@ def report_manifest(self, manifest_path: Path, command: str = 'whitewraith:oracl
 
 *Calls:* [`LazyC2Link.report`](#lazyc2link-report)
 
-*Called by:* [`cmd_lazyc2`](ww.cli.py.md#cmd_lazyc2), [`run_host_scenario`](ww.runner.py.md#run_host_scenario), [`run_profile`](ww.runner.py.md#run_profile)
+*Called by:* [`cmd_lazyc2`](ww.cli.py.md#cmd_lazyc2), [`run_benign_scenario`](ww.runner.py.md#run_benign_scenario), [`run_host_scenario`](ww.runner.py.md#run_host_scenario), [`run_profile`](ww.runner.py.md#run_profile)
 
 ---
 
@@ -158,7 +158,7 @@ def report_manifest(self, manifest_path: Path, command: str = 'whitewraith:oracl
 
 ### `encrypt`
 
-`function` | [ww/lazyc2_link.py:26](../../ww/lazyc2_link.py#L26)
+`function` | [ww/lazyc2_link.py:34](../../ww/lazyc2_link.py#L34)
 
 ```python
 def encrypt(data: bytes, key: bytes) -> bytes
@@ -181,7 +181,7 @@ def encrypt(data: bytes, key: bytes) -> bytes
 
 ### `decrypt`
 
-`function` | [ww/lazyc2_link.py:34](../../ww/lazyc2_link.py#L34)
+`function` | [ww/lazyc2_link.py:42](../../ww/lazyc2_link.py#L42)
 
 ```python
 def decrypt(body: bytes, key: bytes) -> bytes
@@ -204,7 +204,7 @@ def decrypt(body: bytes, key: bytes) -> bytes
 
 ### `load_key`
 
-`function` | [ww/lazyc2_link.py:43](../../ww/lazyc2_link.py#L43)
+`function` | [ww/lazyc2_link.py:51](../../ww/lazyc2_link.py#L51)
 
 ```python
 def load_key(path: Path | str | None = None) -> bytes
@@ -230,7 +230,7 @@ def load_key(path: Path | str | None = None) -> bytes
 
 ### `load_rat_key`
 
-`function` | [ww/lazyc2_link.py:92](../../ww/lazyc2_link.py#L92)
+`function` | [ww/lazyc2_link.py:100](../../ww/lazyc2_link.py#L100)
 
 ```python
 def load_rat_key(spec: str | None) -> str | None
@@ -276,7 +276,7 @@ DEFAULT_KEY = Path.home() / 'LazyOwn' / 'sessions' / 'key.aes'
 
 ### `VAULT_MARKER`
 
-`constant` | [ww/lazyc2_link.py:54](../../ww/lazyc2_link.py#L54)
+`constant` | [ww/lazyc2_link.py:62](../../ww/lazyc2_link.py#L62)
 
 ```python
 VAULT_MARKER = 'TEFaWU9XTl9WQVVMVF9WMTo='

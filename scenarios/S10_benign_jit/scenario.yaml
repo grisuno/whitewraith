@@ -1,0 +1,11 @@
+id: S10
+name: benign JIT corpus
+description: >-
+  Negative corpus: a legitimate JIT-style workload (RWX code page, Python heap)
+  is sampled with the same sampler used for the implants. Any rule that fires
+  here is a false positive on benign memory.
+kind: benign
+driver: driver.py
+sample_ms: 1200
+expected_exit: 0
+expected_detections: {}

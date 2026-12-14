@@ -32,7 +32,9 @@
 - `tests/test_lazyc2_link.py` -> `ww/__init__.py`
 - `tests/test_manifest.py` -> `ww/__init__.py`
 - `tests/test_report.py` -> `ww/__init__.py`
+- `tests/test_runner.py` -> `ww/__init__.py`
 - `tests/test_tasking.py` -> `ww/__init__.py`
+- `tests/test_validate.py` -> `ww/__init__.py`
 - `tools/ww_mock_c2.c` -> `core/ww_crypto.h`
 - `ww/cli.py` -> `ww/lazyc2_link.py`
 - `ww/runner.py` -> `ww/lazyc2_link.py`
@@ -57,33 +59,36 @@
 - `core/ww_slot.c` -> cvm_jit.h, stdlib.h, string.h
 - `core/ww_slot.h` -> cvm.h, stddef.h, stdint.h, stdio.h
 - `core/ww_tasking.c` -> aes_cfb.h, stdlib.h, string.h, sys/random.h
-- `core/ww_tasking.h` -> stddef.h, stdint.h
+- `core/ww_tasking.h` -> stddef.h, stdint.h, sys/types.h
 - `oracle/canary.py` -> __future__, re, secrets
 - `rules/volatility/ww_cvm_scan.py` -> __future__, typing, volatility3.framework, volatility3.framework.configuration, volatility3.framework.renderers, volatility3.framework.symbols, volatility3.plugins.windows
 - `scenarios/S09_frosty_bridge/component.py` -> __future__, json, os, socket, sqlite3, time
 - `scenarios/S09_frosty_bridge/driver.py` -> os, pathlib, shutil, subprocess, sys, time
+- `scenarios/S10_benign_jit/driver.py` -> ctypes, mmap, os, time
 - `tests/bdd.py` -> __future__, oracle, os, pathlib, random, re, subprocess, sys, unittest
 - `tests/mutation.py` -> __future__, pathlib, subprocess, sys
 - `tests/spec_check.py` -> __future__, json, oracle, pathlib, re, sys
 - `tests/t_ww.py` -> __future__, json, os, pathlib, shutil, subprocess, sys, tempfile
 - `tests/test_c_beacon.py` -> os, pathlib, socket, subprocess, tempfile, time, unittest
-- `tests/test_canary.py` -> oracle, pathlib, sys, unittest
+- `tests/test_canary.py` -> oracle, pathlib, subprocess, sys, unittest
 - `tests/test_collector.py` -> pathlib, sys, unittest
 - `tests/test_host.py` -> pathlib, sys, tempfile, unittest
-- `tests/test_lazyc2_link.py` -> base64, cryptography.hazmat.primitives.ciphers, http.server, json, os, pathlib, sys, threading, unittest
+- `tests/test_lazyc2_link.py` -> base64, cryptography.hazmat.decrepit.ciphers.modes, cryptography.hazmat.primitives.ciphers, cryptography.hazmat.primitives.ciphers.modes, http.server, json, os, pathlib, sys, threading, unittest
 - `tests/test_manifest.py` -> pathlib, sys, tempfile, unittest
 - `tests/test_native_beacon.py` -> os, pathlib, socket, subprocess, tempfile, unittest
 - `tests/test_report.py` -> pathlib, sys, unittest
 - `tests/test_rules.py` -> json, pathlib, py_compile, sys, unittest, yaml, yara
+- `tests/test_runner.py` -> pathlib, sys, unittest
 - `tests/test_tasking.py` -> os, pathlib, random, subprocess, sys, tempfile, unittest
+- `tests/test_validate.py` -> pathlib, sys, unittest, yaml
 - `tools/ww_mock_c2.c` -> arpa/inet.h, netinet/in.h, signal.h, stdio.h, stdlib.h, string.h, sys/socket.h, unistd.h
 - `tools/ww_morph.c` -> stdio.h, string.h
 - `ww/cli.py` -> __future__, argparse, json, os, pathlib, secrets, subprocess, sys
 - `ww/collector.py` -> __future__, dataclasses, json, pathlib, re, struct, subprocess, time
 - `ww/hostctl.py` -> __future__, os, pathlib, subprocess
-- `ww/lazyc2_link.py` -> __future__, base64, cryptography.hazmat.primitives.ciphers, hashlib, hmac, json, os, pathlib, socket, ssl, subprocess, sys, typing, urllib.parse, urllib.request
+- `ww/lazyc2_link.py` -> __future__, base64, cryptography.hazmat.decrepit.ciphers.modes, cryptography.hazmat.primitives.ciphers, cryptography.hazmat.primitives.ciphers.modes, hashlib, hmac, json, os, pathlib, socket, ssl, subprocess, sys, typing, urllib.parse, urllib.request
 - `ww/manifest.py` -> __future__, hashlib, json, jsonschema, pathlib, shutil, subprocess, typing
 - `ww/report.py` -> __future__, json, pathlib, typing
 - `ww/runner.py` -> __future__, dataclasses, datetime, json, oracle, os, pathlib, platform, secrets, subprocess, sys, typing, yaml
-- `ww/tasking.py` -> __future__, cryptography.hazmat.primitives.ciphers, os, struct
+- `ww/tasking.py` -> __future__, cryptography.hazmat.decrepit.ciphers.modes, cryptography.hazmat.primitives.ciphers, cryptography.hazmat.primitives.ciphers.modes, os, struct
 - `ww/validate.py` -> __future__, dataclasses, json, oracle, pathlib, py_compile, re, typing, yaml, yara

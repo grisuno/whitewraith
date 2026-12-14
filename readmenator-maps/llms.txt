@@ -1,26 +1,26 @@
 # whitewraith
 
-> Static analysis knowledge base for whitewraith: 6 communities, 57 files, 332 imports, 4 languages, 441 symbols.
+> Static analysis knowledge base for whitewraith: 6 communities, 61 files, 356 imports, 5 languages, 474 symbols.
 
 Generated offline by readmenator (zero LLM tokens). Start with the wiki index for the big picture, then the agent INDEX for file lookup.
 
 ## Wiki
 
-- [readmenator-wiki/index.md](md/readmenator-wiki/index.md): The codebase centres on wwbeacon.c, init.py, wwlaunch.c. Architecturally it is 5 layers, dominant utility (35 files) across 7 import-based communities....
+- [readmenator-wiki/index.md](md/readmenator-wiki/index.md): The codebase centres on init.py, wwbeacon.c, wwlaunch.c. Architecturally it is 5 layers, dominant utility (36 files) across 7 import-based communities....
 - [readmenator-wiki/REPORT.md](md/readmenator-wiki/REPORT.md): Project: whitewraith | 2026-12-13 | offline, deterministic
 - [readmenator-wiki/community_0_core_ww_beacon.md](md/readmenator-wiki/community_0_core_ww_beacon.md): Community 0 | 10 files | cohesion 0.86
-- [readmenator-wiki/community_1_core_ww_launch.md](md/readmenator-wiki/community_1_core_ww_launch.md): Community 1 | 7 files | cohesion 0.88
-- [readmenator-wiki/community_2_ww_init.md](md/readmenator-wiki/community_2_ww_init.md): Community 2 | 7 files | cohesion 0.86
+- [readmenator-wiki/community_1_ww_init.md](md/readmenator-wiki/community_1_ww_init.md): Community 1 | 9 files | cohesion 0.89
+- [readmenator-wiki/community_2_core_ww_launch.md](md/readmenator-wiki/community_2_core_ww_launch.md): Community 2 | 7 files | cohesion 0.88
 - [readmenator-wiki/community_3_ww_cli.md](md/readmenator-wiki/community_3_ww_cli.md): Community 3 | 4 files | cohesion 0.75
 - [readmenator-wiki/community_4_core_ww_slot.md](md/readmenator-wiki/community_4_core_ww_slot.md): Community 4 | 3 files | cohesion 0.67
 - [readmenator-wiki/community_5_ww_hostctl.md](md/readmenator-wiki/community_5_ww_hostctl.md): Community 5 | 2 files | cohesion 1.00
-- [readmenator-wiki/community_6_orphans.md](md/readmenator-wiki/community_6_orphans.md): Community 6 | 24 files | cohesion 0.00
+- [readmenator-wiki/community_6_orphans.md](md/readmenator-wiki/community_6_orphans.md): Community 6 | 26 files | cohesion 0.00
 - [readmenator-wiki/concepts.md](md/readmenator-wiki/concepts.md): Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges (INFERRED).
 - [readmenator-wiki/queries.md](md/readmenator-wiki/queries.md): Log each answered question here so the wiki compounds. Format: question, answer, cited files.
 
 ## GraphRAG
 
-- [readmenator-graphrag/REPORTS.md](md/readmenator-graphrag/REPORTS.md): Entities: 620 | Relationships: 1413 | Communities: 7 | Themes: 4 | Text units: 462
+- [readmenator-graphrag/REPORTS.md](md/readmenator-graphrag/REPORTS.md): Entities: 661 | Relationships: 1542 | Communities: 7 | Themes: 4 | Text units: 496
 
 ## Agent Docs
 
@@ -36,11 +36,11 @@ Generated offline by readmenator (zero LLM tokens). Start with the wiki index fo
 - [readmenator-agent/KB_tests.md](md/readmenator-agent/KB_tests.md): Doc: Minimal stdlib BDD runner: Gherkin features + regex step registry.
 - [readmenator-agent/KB_tools.md](md/readmenator-agent/KB_tools.md): keyfromspec (function, line 24) static int keyfromspec(const char spec, uint8t key[32])
 - [readmenator-agent/KB_ww.md](md/readmenator-agent/KB_ww.md): Doc: WhiteWraith: differential-detection research harness.
-- [readmenator-agent/MEMORY.md](md/readmenator-agent/MEMORY.md): Generated from 57 files at commit be421b06d9fd. Read this first, then readmenator-wiki/index.md, then readmenator . ask "<question>" for anything specific.
+- [readmenator-agent/MEMORY.md](md/readmenator-agent/MEMORY.md): Generated from 61 files at commit 7e6da841832f. Read this first, then readmenator-wiki/index.md, then readmenator . ask "<question>" for anything specific.
 - [readmenator-agent/SECURITY.md](md/readmenator-agent/SECURITY.md)
 - [readmenator-agent/SYMBOLS.md](md/readmenator-agent/SYMBOLS.md)
 - [readmenator-agent/recipes/add-function.md](md/readmenator-agent/recipes/add-function.md): Find the target file by purpose: grep -in '<topic>' readmenator-agent/INDEX.md
-- [readmenator-agent/recipes/change-impact.md](md/readmenator-agent/recipes/change-impact.md): Riskiest file: ww/init.py (7 dependents)
+- [readmenator-agent/recipes/change-impact.md](md/readmenator-agent/recipes/change-impact.md): Riskiest file: ww/init.py (9 dependents)
 - [readmenator-agent/recipes/fix-cycle.md](md/readmenator-agent/recipes/fix-cycle.md): Read cycles: grep -A5 'Dependency Cycles' readmenator-agent/GOTCHAS.md
 - [readmenator-agent/recipes/fix-security.md](md/readmenator-agent/recipes/fix-security.md): Read findings: grep -n '<file>' readmenator-agent/SECURITY.md
 - [readmenator-agent/recipes/reduce-complexity.md](md/readmenator-agent/recipes/reduce-complexity.md): Target hotspot: core/wwlaunch.c
@@ -52,8 +52,8 @@ Generated offline by readmenator (zero LLM tokens). Start with the wiki index fo
 - [README.md](md/README.md): The wraith that wants to be caught.
 - [SECURITY.md](md/SECURITY.md): A defensive research harness: it reproduces a known offensive pattern in a
 - [readmenator-diagrams/core_ww_beacon.md](md/readmenator-diagrams/core_ww_beacon.md): core: wwbeacon groups 10 files (c, h) around WWCRYPTOH, wwhexdecode, wwb64encode, wwb64decode, wwxorapply.
-- [readmenator-diagrams/overview.md](md/readmenator-diagrams/overview.md): Static architecture map of 57 files (c, h, py, sh) in 6 components: core: wwbeacon, core: wwlaunch, ww: init, ww: cli, core: wwslot, ww: hostctl. Structure is...
-- [readmenator-diagrams/ww___init__.md](md/readmenator-diagrams/ww___init__.md): ww: init groups 7 files (py) around step, deco, findstep, payload, pack. Minimal stdlib BDD runner: Gherkin features + regex step registry.
+- [readmenator-diagrams/overview.md](md/readmenator-diagrams/overview.md): Static architecture map of 61 files (S, c, h, py, sh) in 6 components: core: wwbeacon, ww: init, core: wwlaunch, ww: cli, core: wwslot, ww: hostctl. Structure...
+- [readmenator-diagrams/ww___init__.md](md/readmenator-diagrams/ww___init__.md): ww: init groups 9 files (py) around step, deco, findstep, payload, pack. Minimal stdlib BDD runner: Gherkin features + regex step registry.
 
 ## Optional
 

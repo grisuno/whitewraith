@@ -32,6 +32,11 @@
 - Symbols:
   - `main` (function, line 4) `int main(void)`
 
+## scenarios/S10_benign_jit/driver.py
+- Doc: Benign JIT-like workload for the negative corpus (profile N).
+- Layer: infrastructure
+- Language: py
+
 ## scenarios/_template/payload.c
 - Layer: presentation
 - Language: c

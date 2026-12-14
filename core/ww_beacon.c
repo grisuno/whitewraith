@@ -160,9 +160,15 @@ static char *local_ips(void)
             if (!p->ifa_addr || p->ifa_addr->sa_family != AF_INET)
                 continue;
             inet_ntop(AF_INET, &((struct sockaddr_in *)p->ifa_addr)->sin_addr, ip, sizeof(ip));
+            int n;
+            size_t left;
             if (!strcmp(ip, "127.0.0.1"))
                 continue;
-            used += (size_t)snprintf(out + used, 1024 - used, "%s%s", used ? "," : "", ip);
+            left = 1024 - used;
+            n = snprintf(out + used, left, "%s%s", used ? "," : "", ip);
+            if (n < 0 || (size_t)n >= left)
+                break;
+            used += (size_t)n;
         }
         freeifaddrs(ifa);
     }
@@ -321,17 +327,33 @@ static int op_load(const char *slot, const uint8_t *src, size_t len, struct outb
     return 0;
 }
 
+static void capture_output(FILE *cap, struct outbuf *o)
+{
+    char buf[1024];
+    size_t n;
+    if (!cap)
+        return;
+    rewind(cap);
+    while ((n = fread(buf, 1, sizeof(buf) - 1, cap)) > 0) {
+        buf[n] = 0;
+        out_printf(o, "%s", buf);
+    }
+    fclose(cap);
+}
+
 static int op_bof(const uint8_t *data, size_t len, struct outbuf *o)
 {
     int fd = ww_memfd_new("ww-bof");
     pid_t pid;
     int st = 0;
+    FILE *cap;
     if (fd < 0 || ww_write_all(fd, data, len) != 0) {
         if (fd >= 0)
             close(fd);
         out_printf(o, "bof staging failed");
         return -1;
     }
+    cap = tmpfile();
     printf("bof memfd=/proc/self/fd/%d\n", fd);
     pid = fork();
     if (pid == 0) {
@@ -339,6 +361,10 @@ static int op_bof(const uint8_t *data, size_t len, struct outbuf *o)
         char path[64];
         char *argv[2];
         int rc;
+        if (cap) {
+            dup2(fileno(cap), 1);
+            dup2(fileno(cap), 2);
+        }
         snprintf(path, sizeof(path), "/proc/self/fd/%d", fd);
         rc = ww_bof_load_file(path, &ctx);
         if (rc < 0)
@@ -351,10 +377,13 @@ static int op_bof(const uint8_t *data, size_t len, struct outbuf *o)
     }
     close(fd);
     if (pid < 0) {
+        if (cap)
+            fclose(cap);
         out_printf(o, "bof fork failed");
         return -1;
     }
     waitpid(pid, &st, 0);
+    capture_output(cap, o);
     if (WIFEXITED(st) && WEXITSTATUS(st) == 0) {
         out_printf(o, "bof ok");
         return 0;
@@ -369,25 +398,34 @@ static int op_elf(const uint8_t *data, size_t len, struct outbuf *o)
     int fd = ww_memfd_new("ww-elf");
     pid_t pid;
     int st = 0;
+    FILE *cap;
     if (fd < 0 || ww_write_all(fd, data, len) != 0) {
         if (fd >= 0)
             close(fd);
         out_printf(o, "elf staging failed");
         return -1;
     }
+    cap = tmpfile();
     pid = fork();
     if (pid == 0) {
         uintptr_t entry = 0, sp = 0;
+        if (cap) {
+            dup2(fileno(cap), 1);
+            dup2(fileno(cap), 2);
+        }
         if (ww_elf_load(fd, &entry, &sp) < 0)
             _exit(3);
         ww_elf_jump(entry, sp);
     }
     close(fd);
     if (pid < 0) {
+        if (cap)
+            fclose(cap);
         out_printf(o, "elf fork failed");
         return -1;
     }
     waitpid(pid, &st, 0);
+    capture_output(cap, o);
     if (WIFEXITED(st) && WEXITSTATUS(st) == 0) {
         out_printf(o, "elf ok");
         return 0;

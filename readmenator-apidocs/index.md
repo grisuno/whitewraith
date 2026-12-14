@@ -1,10 +1,10 @@
 # whitewraith API Reference
 
-> Generated offline by readmenator: 42 modules, 330 documented entities, documentation coverage 12.2% (31/254 public items). Deterministic, zero tokens: signatures from source, docs parsed from Google, NumPy, reST, Javadoc/JSDoc/Doxygen, C# XML, and Rustdoc comments.
+> Generated offline by readmenator: 44 modules, 343 documented entities, documentation coverage 14.1% (37/263 public items). Deterministic, zero tokens: signatures from source, docs parsed from Google, NumPy, reST, Javadoc/JSDoc/Doxygen, C# XML, and Rustdoc comments.
 
 Navigate: [Interactive architecture and flows](flows.html) | [Architecture and flows (Mermaid)](architecture.md) | [Class hierarchy](classes.md) | [General index](genindex.md) | [Coverage and warnings](COVERAGE.md) | [`api/index.json`](api/index.json) | [HTML browser](index.html)
 
-Languages: c (16), h (8), py (15), sh (3)
+Languages: S (1), c (16), h (8), py (16), sh (3)
 
 ## Modules
 
@@ -28,8 +28,9 @@ Languages: c (16), h (8), py (15), sh (3)
 | [`core/ww_http.h`](modules/core.ww_http.h.md) |  | 1 | 1 | 0.0% |
 | [`core/ww_io.c`](modules/core.ww_io.c.md) |  | 0 | 5 | 0.0% |
 | [`core/ww_io.h`](modules/core.ww_io.h.md) |  | 0 | 4 | 0.0% |
+| [`core/ww_jump.S`](modules/core.ww_jump.S.md) |  | 0 | 1 | 0.0% |
 | [`core/ww_launch.c`](modules/core.ww_launch.c.md) |  | 2 | 13 | 0.0% |
-| [`core/ww_loader.c`](modules/core.ww_loader.c.md) |  | 1 | 9 | 0.0% |
+| [`core/ww_loader.c`](modules/core.ww_loader.c.md) |  | 1 | 8 | 0.0% |
 | [`core/ww_loader.h`](modules/core.ww_loader.h.md) |  | 1 | 7 | 0.0% |
 | [`core/ww_lzss.c`](modules/core.ww_lzss.c.md) |  | 2 | 8 | 0.0% |
 | [`core/ww_lzss.h`](modules/core.ww_lzss.h.md) |  | 0 | 3 | 0.0% |
@@ -71,6 +72,12 @@ Languages: c (16), h (8), py (15), sh (3)
 | [`scenarios.S09_frosty_bridge.component`](modules/scenarios.S09_frosty_bridge.component.py.md) | One FrostyStash-style component: net, bridge or system. | 0 | 3 | 25.0% |
 | [`scenarios.S09_frosty_bridge.driver`](modules/scenarios.S09_frosty_bridge.driver.py.md) | FrostyStash-style decomposition driver: net + bridge + system over SQLite. | 0 | 0 | 100.0% |
 
+### `scenarios/S10_benign_jit`
+
+| Module | Summary | Types | Callables | Coverage |
+|---|---|---|---|---|
+| [`scenarios.S10_benign_jit.driver`](modules/scenarios.S10_benign_jit.driver.py.md) | Benign JIT-like workload for the negative corpus (profile N). | 0 | 0 | 100.0% |
+
 ### `scenarios/_template`
 
 | Module | Summary | Types | Callables | Coverage |
@@ -99,8 +106,8 @@ Languages: c (16), h (8), py (15), sh (3)
 | [`ww.collector`](modules/ww.collector.py.md) | Ground-truth collector: strace syscall trace + launcher memory events (+ optional pcap). | 1 | 3 | 40.0% |
 | [`ww.hostctl`](modules/ww.hostctl.py.md) | Resident CVM host client. | 2 | 10 | 23.1% |
 | [`ww.lazyc2_link`](modules/ww.lazyc2_link.py.md) | lazyc2 protocol client: AES-256-CFB envelope, /command/{id} GET poll and POST report. | 1 | 8 | 40.0% |
-| [`ww.manifest`](modules/ww.manifest.py.md) | Oracle manifest: build, validate, sign and verify with ssh-keygen (ed25519). | 0 | 8 | 55.6% |
+| [`ww.manifest`](modules/ww.manifest.py.md) | Oracle manifest: build, validate, sign and verify with ssh-keygen (ed25519). | 0 | 12 | 61.5% |
 | [`ww.report`](modules/ww.report.py.md) | Differential coverage matrix across the three execution profiles. | 0 | 3 | 25.0% |
-| [`ww.runner`](modules/ww.runner.py.md) | Scenario runner: tasking -> launcher -> collector -> signed oracle manifest. | 1 | 8 | 10.0% |
+| [`ww.runner`](modules/ww.runner.py.md) | Scenario runner: tasking -> launcher -> collector -> signed oracle manifest. | 1 | 9 | 18.2% |
 | [`ww.tasking`](modules/ww.tasking.py.md) | WWT1 tasking frame: LZSS (Okumura EI=11/EJ=4), AES-256-CFB, or both. | 0 | 4 | 20.0% |
-| [`ww.validate`](modules/ww.validate.py.md) | Rule pack validation: YARA, Sigma (subset), Suricata content, plus engine skips. | 2 | 12 | 6.7% |
+| [`ww.validate`](modules/ww.validate.py.md) | Rule pack validation: YARA, Sigma (subset), Suricata content, plus engine skips. | 2 | 14 | 11.8% |

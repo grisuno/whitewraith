@@ -1,10 +1,10 @@
 # ww: __init__
 
-*Community 2 | 7 files | cohesion 0.86*
+*Community 1 | 9 files | cohesion 0.89*
 
 ## Definition
 
-This community groups 7 file(s) rooted at `tests` with dominant language py (cohesion 0.86). Central symbols: `CollectorTests`, `Handler`, `LazyC2LinkTests`, `ManifestTests`, `MockLazyC2ServerTests`, `ReportTests`, `TaskingTests`, `_canary_ok`. Core file: `tests/bdd.py` (21 symbols). Documented purpose: Minimal stdlib BDD runner: Gherkin features + regex step registry.  No external framework: the repo is stdlib-first (see CLAUDE.md)..
+This community groups 9 file(s) rooted at `tests` with dominant language py (cohesion 0.89). Central symbols: `BenignSemanticsTests`, `CollectorTests`, `Handler`, `LazyC2LinkTests`, `ManifestTests`, `MockLazyC2ServerTests`, `ReportTests`, `RunnerYamlTests`. Core file: `tests/bdd.py` (21 symbols). Documented purpose: Minimal stdlib BDD runner: Gherkin features + regex step registry.  No external framework: the repo is stdlib-first (see CLAUDE.md)..
 
 ## Files
 
@@ -13,9 +13,11 @@ This community groups 7 file(s) rooted at `tests` with dominant language py (coh
 | `tests/bdd.py` | py | testing | 21 | yes |
 | `tests/test_collector.py` | py | testing | 4 | no |
 | `tests/test_lazyc2_link.py` | py | testing | 9 | no |
-| `tests/test_manifest.py` | py | testing | 5 | no |
+| `tests/test_manifest.py` | py | testing | 7 | no |
 | `tests/test_report.py` | py | testing | 3 | no |
-| `tests/test_tasking.py` | py | testing | 7 | no |
+| `tests/test_runner.py` | py | testing | 4 | no |
+| `tests/test_tasking.py` | py | testing | 10 | no |
+| `tests/test_validate.py` | py | testing | 6 | no |
 | `ww/__init__.py` | py | utility | 0 | yes |
 
 ## Key Symbols
@@ -48,19 +50,19 @@ This community groups 7 file(s) rooted at `tests` with dominant language py (coh
 - `LazyC2LinkTests` (class, `tests/test_lazyc2_link.py:13`) `class LazyC2LinkTests(TestCase)`
 - `test_envelope_roundtrip` (method, `tests/test_lazyc2_link.py:14`) `def test_envelope_roundtrip(self)`
 - `test_envelope_matches_lazyc2_wire_format` (method, `tests/test_lazyc2_link.py:20`) `def test_envelope_matches_lazyc2_wire_format(self)`
-- `test_key_loading` (method, `tests/test_lazyc2_link.py:31`) `def test_key_loading(self)`
-- `MockLazyC2ServerTests` (class, `tests/test_lazyc2_link.py:43`) `class MockLazyC2ServerTests(TestCase)`
+- `test_key_loading` (method, `tests/test_lazyc2_link.py:36`) `def test_key_loading(self)`
+- `MockLazyC2ServerTests` (class, `tests/test_lazyc2_link.py:48`) `class MockLazyC2ServerTests(TestCase)`
 
 ## Internal vs External Edges
 
-- Internal resolved imports (EXTRACTED): 6
+- Internal resolved imports (EXTRACTED): 8
 - Cross-boundary resolved imports (EXTRACTED): 1
 
 ## Connections
 
-- [EXTRACTED] depends_on community 3 <-> 2 (strength 0.9): Extracted import edge crosses communities: tests/spec_check.py imports ww/__init__.py.
-- [INFERRED] shares_context community 2 <-> 5 (strength 0.5): Inferred shared context (language py) with no import path between community 2 (ww: __init__) and community 5 (ww: hostctl).
-- [INFERRED] shares_context community 2 <-> 6 (strength 0.5): Inferred shared context (language py) with no import path between community 2 (ww: __init__) and community 6 (orphans).
+- [EXTRACTED] depends_on community 3 <-> 1 (strength 0.9): Extracted import edge crosses communities: tests/spec_check.py imports ww/__init__.py.
+- [INFERRED] shares_context community 1 <-> 5 (strength 0.5): Inferred shared context (language py) with no import path between community 1 (ww: __init__) and community 5 (ww: hostctl).
+- [INFERRED] shares_context community 1 <-> 6 (strength 0.5): Inferred shared context (language py) with no import path between community 1 (ww: __init__) and community 6 (orphans).
 
 ## Risks
 
@@ -71,10 +73,10 @@ This community groups 7 file(s) rooted at `tests` with dominant language py (coh
 
 ## Open Questions
 
-- Why do 5 file(s) lack file-level docs (e.g. `tests/test_collector.py`)? What purpose do they serve?
+- Why do 7 file(s) lack file-level docs (e.g. `tests/test_collector.py`)? What purpose do they serve?
 - Is the dangerous import `subprocess` in `tests/bdd.py` still required, or can it be isolated?
 - What would break if the most connected file in ww: __init__ changed?
-- Should ww: __init__ be split, given cohesion 0.86?
+- Should ww: __init__ be split, given cohesion 0.89?
 
 ## Sources
 
@@ -83,5 +85,7 @@ This community groups 7 file(s) rooted at `tests` with dominant language py (coh
 - `tests/test_lazyc2_link.py`
 - `tests/test_manifest.py`
 - `tests/test_report.py`
+- `tests/test_runner.py`
 - `tests/test_tasking.py`
+- `tests/test_validate.py`
 - `ww/__init__.py`

@@ -23,20 +23,28 @@ from typing import Any
 DEFAULT_KEY = Path.home() / "LazyOwn" / "sessions" / "key.aes"
 
 
+def _cfb():
+    try:
+        from cryptography.hazmat.decrepit.ciphers.modes import CFB
+    except ImportError:
+        from cryptography.hazmat.primitives.ciphers.modes import CFB
+    return CFB
+
+
 def encrypt(data: bytes, key: bytes) -> bytes:
     iv = os.urandom(16)
-    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms
 
-    encryptor = Cipher(algorithms.AES(key), modes.CFB(iv)).encryptor()
+    encryptor = Cipher(algorithms.AES(key), _cfb()(iv)).encryptor()
     return base64.b64encode(iv + encryptor.update(data) + encryptor.finalize())
 
 
 def decrypt(body: bytes, key: bytes) -> bytes:
     raw = base64.b64decode(body)
     iv, ct = raw[:16], raw[16:]
-    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms
 
-    decryptor = Cipher(algorithms.AES(key), modes.CFB(iv)).decryptor()
+    decryptor = Cipher(algorithms.AES(key), _cfb()(iv)).decryptor()
     return decryptor.update(ct) + decryptor.finalize()
 
 

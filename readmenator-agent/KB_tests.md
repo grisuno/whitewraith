@@ -58,7 +58,7 @@
   - `write_exe` (function, line 75) `def write_exe(path, text)`
   - `build_fixtures` (function, line 80) `def build_fixtures(work)`
   - `Harness` (class, line 117) `class Harness`
-  - `main` (function, line 278) `def main()`
+  - `main` (function, line 303) `def main()`
   - `__init__` (method, line 118) `def __init__(self)`
   - `cleanup` (method, line 123) `def cleanup(self)`
   - `run` (method, line 126) `def run(self, tag, profile, c_mode, source, cvm, fake_cvm, bof)`
@@ -72,7 +72,8 @@
   - `t7_bof_gate_phase` (method, line 233) `def t7_bof_gate_phase(self)`
   - `t8_bof_data_write` (method, line 246) `def t8_bof_data_write(self)`
   - `t9_canary_contract` (method, line 255) `def t9_canary_contract(self)`
-  - `report` (method, line 269) `def report(self)`
+  - `t10_sample_mode` (method, line 269) `def t10_sample_mode(self)`
+  - `report` (method, line 294) `def report(self)`
 
 ## tests/test_c_beacon.py
 - Layer: testing
@@ -89,11 +90,13 @@
 - Layer: testing
 - Language: py
 - Symbols:
-  - `CanaryTests` (class, line 11) `class CanaryTests(TestCase)`
-  - `test_contract_shape` (method, line 12) `def test_contract_shape(self)`
-  - `test_rejects_non_contract` (method, line 17) `def test_rejects_non_contract(self)`
-  - `test_extract` (method, line 21) `def test_extract(self)`
-  - `test_unique_nonce` (method, line 26) `def test_unique_nonce(self)`
+  - `CanaryTests` (class, line 12) `class CanaryTests(TestCase)`
+  - `test_contract_shape` (method, line 13) `def test_contract_shape(self)`
+  - `test_rejects_non_contract` (method, line 18) `def test_rejects_non_contract(self)`
+  - `test_extract` (method, line 22) `def test_extract(self)`
+  - `test_unique_nonce` (method, line 27) `def test_unique_nonce(self)`
+  - `test_extra_segment_rejected` (method, line 32) `def test_extra_segment_rejected(self)`
+  - `test_c_and_python_agree` (method, line 35) `def test_c_and_python_agree(self)`
 
 ## tests/test_collector.py
 - Layer: testing
@@ -118,14 +121,14 @@
 - Language: py
 - Symbols:
   - `LazyC2LinkTests` (class, line 13) `class LazyC2LinkTests(TestCase)`
-  - `MockLazyC2ServerTests` (class, line 43) `class MockLazyC2ServerTests(TestCase)`
+  - `MockLazyC2ServerTests` (class, line 48) `class MockLazyC2ServerTests(TestCase)`
   - `test_envelope_roundtrip` (method, line 14) `def test_envelope_roundtrip(self)`
   - `test_envelope_matches_lazyc2_wire_format` (method, line 20) `def test_envelope_matches_lazyc2_wire_format(self)`
-  - `test_key_loading` (method, line 31) `def test_key_loading(self)`
-  - `test_report_reaches_lazyc2_wire_protocol` (method, line 44) `def test_report_reaches_lazyc2_wire_protocol(self)`
-  - `Handler` (class, line 52) `class Handler(BaseHTTPRequestHandler)`
-  - `do_POST` (method, line 53) `def do_POST(self)`
-  - `log_message` (method, line 61) `def log_message(self)`
+  - `test_key_loading` (method, line 36) `def test_key_loading(self)`
+  - `test_report_reaches_lazyc2_wire_protocol` (method, line 49) `def test_report_reaches_lazyc2_wire_protocol(self)`
+  - `Handler` (class, line 57) `class Handler(BaseHTTPRequestHandler)`
+  - `do_POST` (method, line 58) `def do_POST(self)`
+  - `log_message` (method, line 66) `def log_message(self)`
 - Depends on: `ww/__init__.py`
 
 ## tests/test_manifest.py
@@ -136,7 +139,9 @@
   - `test_minimal_manifest_valid` (method, line 26) `def test_minimal_manifest_valid(self)`
   - `test_rejects_bad_profile` (method, line 29) `def test_rejects_bad_profile(self)`
   - `test_rejects_missing_fields` (method, line 33) `def test_rejects_missing_fields(self)`
-  - `test_sign_verify_when_available` (method, line 37) `def test_sign_verify_when_available(self)`
+  - `test_merkle_root_is_order_independent` (method, line 37) `def test_merkle_root_is_order_independent(self)`
+  - `test_pack_binding_detects_tamper` (method, line 42) `def test_pack_binding_detects_tamper(self)`
+  - `test_sign_verify_when_available` (method, line 59) `def test_sign_verify_when_available(self)`
 - Depends on: `ww/__init__.py`
 
 ## tests/test_native_beacon.py
@@ -176,6 +181,16 @@
   - `test_attack_layer_json` (method, line 43) `def test_attack_layer_json(self)`
   - `test_scenario_expected_detections_are_namespaced` (method, line 49) `def test_scenario_expected_detections_are_namespaced(self)`
 
+## tests/test_runner.py
+- Layer: testing
+- Language: py
+- Symbols:
+  - `RunnerYamlTests` (class, line 25) `class RunnerYamlTests(TestCase)`
+  - `test_fallback_parses_maps_sequences_and_block_scalars` (method, line 26) `def test_fallback_parses_maps_sequences_and_block_scalars(self)`
+  - `test_fallback_fails_loudly_on_garbage` (method, line 36) `def test_fallback_fails_loudly_on_garbage(self)`
+  - `test_fallback_agrees_with_loader_on_real_scenarios` (method, line 40) `def test_fallback_agrees_with_loader_on_real_scenarios(self)`
+- Depends on: `ww/__init__.py`
+
 ## tests/test_tasking.py
 - Layer: testing
 - Language: py
@@ -187,4 +202,19 @@
   - `test_bad_magic` (method, line 36) `def test_bad_magic(self)`
   - `test_truncated` (method, line 40) `def test_truncated(self)`
   - `test_c_interop_when_built` (method, line 45) `def test_c_interop_when_built(self)`
+  - `test_c_unpack_interop_when_built` (method, line 57) `def test_c_unpack_interop_when_built(self)`
+  - `test_c_rejects_orig_zero_with_payload` (method, line 77) `def test_c_rejects_orig_zero_with_payload(self)`
+  - `test_lying_orig_rejected` (method, line 90) `def test_lying_orig_rejected(self)`
+- Depends on: `ww/__init__.py`
+
+## tests/test_validate.py
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_yaml_available` (function, line 13) `def _yaml_available()`
+  - `BenignSemanticsTests` (class, line 21) `class BenignSemanticsTests(TestCase)`
+  - `test_sigma_fp_on_benign_profile_is_not_a_failure` (method, line 22) `def test_sigma_fp_on_benign_profile_is_not_a_failure(self)`
+  - `test_expectations_cross_check_warns_without_signal` (method, line 39) `def test_expectations_cross_check_warns_without_signal(self)`
+  - `test_expectations_cross_check_passes_when_supported` (method, line 57) `def test_expectations_cross_check_passes_when_supported(self)`
+  - `test_precision_reported_with_and_without_known_fp` (method, line 72) `def test_precision_reported_with_and_without_known_fp(self)`
 - Depends on: `ww/__init__.py`

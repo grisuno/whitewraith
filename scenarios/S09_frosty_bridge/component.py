@@ -32,10 +32,15 @@ def jline(**kw) -> bytes:
 
 
 def _recv(conn: socket.socket) -> dict:
-    data = conn.recv(65536)
-    if not data:
+    buf = bytearray()
+    while b"\n" not in buf:
+        chunk = conn.recv(65536)
+        if not chunk:
+            break
+        buf += chunk
+    if not buf:
         return {}
-    return json.loads(data.split(b"\n")[0])
+    return json.loads(bytes(buf).split(b"\n")[0])
 
 
 def main(role: str, name: str, guid: str) -> int:

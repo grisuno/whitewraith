@@ -1,32 +1,33 @@
 {
   "tool": "readmenator",
   "schema_version": 2,
-  "generated_at": "2026-12-13T07:03:55Z",
+  "generated_at": "2026-12-14T01:47:44Z",
   "project_root": ".",
   "project_name": "whitewraith",
-  "git_commit": "be421b06d9fdafe7608ccfaee0abb98a25759895",
+  "git_commit": "7e6da841832f8878b652a45d9b41889081a082fa",
   "git_branch": "main",
-  "source_fingerprint": "4d3fc44f7ac43081b4aa8a8201939f10ad4b39e59fbecd608776066e7608e7c5",
+  "source_fingerprint": "115b19019759edc2086bbcf8304f1e860171ece521a4001c27df8b621c3ce64f",
   "freshness_check": "readmenator . fresh  # exit 0 = docs match sources, exit 1 = run: readmenator . --rebuild",
-  "files": 57,
-  "symbols": 441,
-  "imports": 332,
-  "calls": 1710,
-  "inherits": 14,
-  "resolved_imports": 37,
+  "files": 61,
+  "symbols": 474,
+  "imports": 356,
+  "calls": 1998,
+  "inherits": 16,
+  "resolved_imports": 40,
   "security_findings": 0,
   "languages": {
+    "S": 1,
     "c": 16,
     "h": 8,
-    "py": 29,
+    "py": 32,
     "sh": 4
   },
   "subsystems": {
     "S09_frosty_bridge": 2,
-    "core": 19,
-    "misc": 6,
+    "core": 20,
+    "misc": 7,
     "root": 3,
-    "tests": 15,
+    "tests": 17,
     "tools": 2,
     "ww": 10
   },
@@ -52,28 +53,28 @@
   "documents": [
     {
       "path": "API.md",
-      "lines": 356,
-      "approx_tokens": 6974
+      "lines": 370,
+      "approx_tokens": 7344
     },
     {
       "path": "ARCHITECTURE.md",
-      "lines": 89,
-      "approx_tokens": 1393
+      "lines": 94,
+      "approx_tokens": 1533
     },
     {
       "path": "CONCEPTS.md",
       "lines": 120,
-      "approx_tokens": 2969
+      "approx_tokens": 3042
     },
     {
       "path": "GOTCHAS.md",
       "lines": 57,
-      "approx_tokens": 839
+      "approx_tokens": 838
     },
     {
       "path": "INDEX.md",
-      "lines": 61,
-      "approx_tokens": 1028
+      "lines": 65,
+      "approx_tokens": 1093
     },
     {
       "path": "KB_S09_frosty_bridge.md",
@@ -82,13 +83,13 @@
     },
     {
       "path": "KB_core.md",
-      "lines": 340,
-      "approx_tokens": 5315
+      "lines": 349,
+      "approx_tokens": 5407
     },
     {
       "path": "KB_misc.md",
-      "lines": 43,
-      "approx_tokens": 309
+      "lines": 48,
+      "approx_tokens": 346
     },
     {
       "path": "KB_root.md",
@@ -97,8 +98,8 @@
     },
     {
       "path": "KB_tests.md",
-      "lines": 190,
-      "approx_tokens": 2248
+      "lines": 220,
+      "approx_tokens": 2779
     },
     {
       "path": "KB_tools.md",
@@ -107,13 +108,13 @@
     },
     {
       "path": "KB_ww.md",
-      "lines": 168,
-      "approx_tokens": 2142
+      "lines": 179,
+      "approx_tokens": 2360
     },
     {
       "path": "MEMORY.md",
-      "lines": 96,
-      "approx_tokens": 1469
+      "lines": 98,
+      "approx_tokens": 1491
     },
     {
       "path": "SECURITY.md",
@@ -122,8 +123,8 @@
     },
     {
       "path": "SYMBOLS.md",
-      "lines": 445,
-      "approx_tokens": 10582
+      "lines": 478,
+      "approx_tokens": 11500
     },
     {
       "path": "recipes/add-function.md",

@@ -6,26 +6,27 @@
 - Symbols:
   - `c2_entry` (struct, line 45)
   - `ww_settings` (struct, line 49)
-  - `outbuf` (struct, line 235)
+  - `outbuf` (struct, line 241)
   - `on_signal` (function, line 77) `static void on_signal(int sig)`
   - `now_ms` (function, line 83) `static unsigned long long now_ms(void)`
   - `sleep_jitter` (function, line 90) `static void sleep_jitter(void)`
   - `xor_apply` (function, line 103) `static void xor_apply(uint8_t *buf, size_t len)`
   - `c2_poll` (function, line 110) `static int c2_poll(char **cmd_out)`
   - `local_ips` (function, line 150) `static char *local_ips(void)`
-  - `c2_report` (function, line 172) `static int c2_report(const char *command, const char *output, const char *status)`
-  - `out_printf` (function, line 241) `static void out_printf(struct outbuf *o, const char *fmt, ...)`
-  - `compile_source` (function, line 260) `static int compile_source(const uint8_t *src, size_t len, uint8_t **cvm_out, size_t *cvm_len)`
-  - `op_execute` (function, line 275) `static int op_execute(const uint8_t *src, size_t len, struct outbuf *o)`
-  - `op_load` (function, line 303) `static int op_load(const char *slot, const uint8_t *src, size_t len, struct outbuf *o)`
-  - `op_bof` (function, line 324) `static int op_bof(const uint8_t *data, size_t len, struct outbuf *o)`
-  - `op_elf` (function, line 367) `static int op_elf(const uint8_t *data, size_t len, struct outbuf *o)`
-  - `setting_get` (function, line 400) `static const char *setting_get(const char *key)`
-  - `setting_set` (function, line 408) `static void setting_set(const char *key, const char *value)`
-  - `c2_add` (function, line 422) `static int c2_add(const char *url)`
-  - `dispatch` (function, line 431) `static int dispatch(const char *cmd, struct outbuf *o)`
-  - `usage` (function, line 613) `static void usage(const char *argv0)`
-  - `main` (function, line 622) `int main(int argc, char **argv)`
+  - `c2_report` (function, line 178) `static int c2_report(const char *command, const char *output, const char *status)`
+  - `out_printf` (function, line 247) `static void out_printf(struct outbuf *o, const char *fmt, ...)`
+  - `compile_source` (function, line 266) `static int compile_source(const uint8_t *src, size_t len, uint8_t **cvm_out, size_t *cvm_len)`
+  - `op_execute` (function, line 281) `static int op_execute(const uint8_t *src, size_t len, struct outbuf *o)`
+  - `op_load` (function, line 309) `static int op_load(const char *slot, const uint8_t *src, size_t len, struct outbuf *o)`
+  - `capture_output` (function, line 330) `static void capture_output(FILE *cap, struct outbuf *o)`
+  - `op_bof` (function, line 344) `static int op_bof(const uint8_t *data, size_t len, struct outbuf *o)`
+  - `op_elf` (function, line 396) `static int op_elf(const uint8_t *data, size_t len, struct outbuf *o)`
+  - `setting_get` (function, line 438) `static const char *setting_get(const char *key)`
+  - `setting_set` (function, line 446) `static void setting_set(const char *key, const char *value)`
+  - `c2_add` (function, line 460) `static int c2_add(const char *url)`
+  - `dispatch` (function, line 469) `static int dispatch(const char *cmd, struct outbuf *o)`
+  - `usage` (function, line 651) `static void usage(const char *argv0)`
+  - `main` (function, line 660) `int main(int argc, char **argv)`
   - `_GNU_SOURCE` (macro, line 12) `#define _GNU_SOURCE`
   - `WW_MAX_C2` (macro, line 41) `#define WW_MAX_C2`
   - `WW_MAX_SETTINGS` (macro, line 42) `#define WW_MAX_SETTINGS`
@@ -36,21 +37,21 @@
 - Layer: utility
 - Language: c
 - Symbols:
-  - `hexval` (function, line 18) `static int hexval(int c)`
-  - `ww_hex_decode` (function, line 29) `uint8_t *ww_hex_decode(const char *hex, size_t *out_len)`
-  - `ww_b64_encode` (function, line 50) `char *ww_b64_encode(const uint8_t *in, size_t len)`
-  - `ww_b64_decode` (function, line 66) `uint8_t *ww_b64_decode(const char *in, size_t *out_len)`
-  - `ww_xor_apply` (function, line 92) `void ww_xor_apply(uint8_t *buf, size_t len, const uint8_t *key, size_t keylen)`
-  - `ww_key_load` (function, line 100) `int ww_key_load(const char *path, uint8_t key[32])`
-  - `ww_envelope_encrypt` (function, line 143) `char *ww_envelope_encrypt(const uint8_t key[32], const uint8_t *plain, size_t len)`
-  - `ww_envelope_decrypt` (function, line 168) `uint8_t *ww_envelope_decrypt(const uint8_t key[32], const char *b64, size_t *out_len)`
-  - `ww_hmac_sha256_hex` (function, line 187) `int ww_hmac_sha256_hex(const char *key, const uint8_t *data, size_t len, char *out,
+  - `hexval` (function, line 17) `static int hexval(int c)`
+  - `ww_hex_decode` (function, line 28) `uint8_t *ww_hex_decode(const char *hex, size_t *out_len)`
+  - `ww_b64_encode` (function, line 49) `char *ww_b64_encode(const uint8_t *in, size_t len)`
+  - `ww_b64_decode` (function, line 65) `uint8_t *ww_b64_decode(const char *in, size_t *out_len)`
+  - `ww_xor_apply` (function, line 91) `void ww_xor_apply(uint8_t *buf, size_t len, const uint8_t *key, size_t keylen)`
+  - `ww_key_load` (function, line 99) `int ww_key_load(const char *path, uint8_t key[32])`
+  - `ww_envelope_encrypt` (function, line 142) `char *ww_envelope_encrypt(const uint8_t key[32], const uint8_t *plain, size_t len)`
+  - `ww_envelope_decrypt` (function, line 167) `uint8_t *ww_envelope_decrypt(const uint8_t key[32], const char *b64, size_t *out_len)`
+  - `ww_hmac_sha256_hex` (function, line 186) `int ww_hmac_sha256_hex(const char *key, const uint8_t *data, size_t len, char *out,
              ...`
-  - `json_string` (function, line 201) `static int json_string(const char *json, const char *key, char *out, size_t outlen)`
-  - `aes_gcm_decrypt` (function, line 229) `static int aes_gcm_decrypt(const uint8_t key[32], const uint8_t *data, size_t len,
+  - `json_string` (function, line 202) `static int json_string(const char *json, const char *key, char *out, size_t outlen)`
+  - `aes_gcm_decrypt` (function, line 230) `static int aes_gcm_decrypt(const uint8_t key[32], const uint8_t *data, size_t len,
               ...`
-  - `ww_rat_key_resolve` (function, line 265) `int ww_rat_key_resolve(const char *spec, const char *aes_key_file, char *out, size_t outlen)`
-  - `ww_json_escape` (function, line 318) `void ww_json_escape(const char *in, char *out, size_t outlen)`
+  - `ww_rat_key_resolve` (function, line 266) `int ww_rat_key_resolve(const char *spec, const char *aes_key_file, char *out, size_t outlen)`
+  - `ww_json_escape` (function, line 320) `void ww_json_escape(const char *in, char *out, size_t outlen)`
   - `_GNU_SOURCE` (macro, line 2) `#define _GNU_SOURCE`
 - Depends on: `core/ww_crypto.h`, `core/ww_io.h`
 
@@ -78,9 +79,9 @@
   - `hexval` (function, line 18) `static int hexval(int c)`
   - `hex_decode` (function, line 29) `static uint8_t *hex_decode(const char *hex, size_t *out_len)`
   - `cmd_load` (function, line 50) `static void cmd_load(char *args)`
-  - `cmd_call` (function, line 81) `static void cmd_call(char *args)`
-  - `cmd_jit` (function, line 103) `static void cmd_jit(char *args)`
-  - `main` (function, line 120) `int main(void)`
+  - `cmd_call` (function, line 85) `static void cmd_call(char *args)`
+  - `cmd_jit` (function, line 107) `static void cmd_jit(char *args)`
+  - `main` (function, line 124) `int main(void)`
   - `_GNU_SOURCE` (macro, line 2) `#define _GNU_SOURCE`
 - Depends on: `core/ww_slot.h`
 
@@ -90,10 +91,10 @@
 - Symbols:
   - `url` (struct, line 18)
   - `parse_url` (function, line 25) `static int parse_url(const char *u, struct url *out)`
-  - `tcp_connect` (function, line 60) `static int tcp_connect(const char *host, const char *port)`
-  - `io_write` (function, line 82) `static int io_write(SSL *ssl, int fd, const uint8_t *buf, size_t len)`
-  - `io_read` (function, line 96) `static ssize_t io_read(SSL *ssl, int fd, uint8_t *buf, size_t len)`
-  - `ww_http_request` (function, line 103) `int ww_http_request(const char *url_str, const char *method, const uint8_t *body,
+  - `tcp_connect` (function, line 76) `static int tcp_connect(const char *host, const char *port)`
+  - `io_write` (function, line 98) `static int io_write(SSL *ssl, int fd, const uint8_t *buf, size_t len)`
+  - `io_read` (function, line 112) `static ssize_t io_read(SSL *ssl, int fd, uint8_t *buf, size_t len)`
+  - `ww_http_request` (function, line 119) `int ww_http_request(const char *url_str, const char *method, const uint8_t *body,
                ...`
   - `_GNU_SOURCE` (macro, line 2) `#define _GNU_SOURCE`
 - Depends on: `core/ww_crypto.h`, `core/ww_http.h`
@@ -129,49 +130,57 @@
   - `WW_IO_H` (macro, line 2) `#define WW_IO_H`
 - Imported by: `core/ww_beacon.c`, `core/ww_crypto.c`, `core/ww_io.c`, `core/ww_pipeline.c`
 
+## core/ww_jump.S
+- Layer: utility
+- Language: S
+- Symbols:
+  - `ww_elf_jump` (function, line 4)
+
 ## core/ww_launch.c
 - Doc: ww_execveat: if defined(__GLIBC__) && (__GLIBC__ < 2 || (__GLIBC__ == 2 && __GLIBC_MINOR__ < 34))
 - Layer: utility
 - Language: c
 - Symbols:
   - `opts` (struct, line 48)
-  - `seen` (struct, line 343)
+  - `seen` (struct, line 352)
   - `ww_execveat` (function, line 39) `static int ww_execveat(int dirfd, const char *path, char *const argv[], char *const envp[],
      ...`
-  - `now_ns` (function, line 71) `static uint64_t now_ns(void)`
-  - `ev` (function, line 78) `static void ev(const char *fmt, ...)`
-  - `jesc` (function, line 92) `static const char *jesc(const char *s)`
-  - `die` (function, line 139) `static void die(const char *msg)`
-  - `memfd_new` (function, line 145) `static int memfd_new(const char *name)`
-  - `write_all` (function, line 153) `static void write_all(int fd, const void *buf, size_t len)`
-  - `read_fd_all` (function, line 168) `static uint8_t *read_fd_all(int fd, size_t *out_len)`
-  - `read_file` (function, line 201) `static uint8_t *read_file(const char *path, size_t *out_len)`
-  - `load_key` (function, line 212) `static int load_key(const char *path, uint8_t key[32])`
-  - `canary_contract_ok` (function, line 256) `static int canary_contract_ok(const char *t)`
-  - `find_canary` (function, line 274) `static void find_canary(const uint8_t *src, size_t len)`
-  - `wait_child` (function, line 302) `static int wait_child(pid_t pid, int *status)`
-  - `run_tool` (function, line 313) `static int run_tool(char *const argv[], int stdout_fd, const char *stage)`
-  - `backed_kind` (function, line 334) `static const char *backed_kind(const char *path)`
-  - `seen_region` (function, line 351) `static int seen_region(struct seen *s, int *n, uintptr_t addr, const char *perms,
+  - `now_ns` (function, line 75) `static uint64_t now_ns(void)`
+  - `ev` (function, line 82) `static void ev(const char *fmt, ...)`
+  - `jesc` (function, line 96) `static const char *jesc(const char *s)`
+  - `die` (function, line 143) `static void die(const char *msg)`
+  - `memfd_new` (function, line 149) `static int memfd_new(const char *name)`
+  - `write_all` (function, line 157) `static void write_all(int fd, const void *buf, size_t len)`
+  - `read_fd_all` (function, line 172) `static uint8_t *read_fd_all(int fd, size_t *out_len)`
+  - `read_file` (function, line 205) `static uint8_t *read_file(const char *path, size_t *out_len)`
+  - `load_key` (function, line 216) `static int load_key(const char *path, uint8_t key[32])`
+  - `canary_seg` (function, line 260) `static int canary_seg(const char **p)`
+  - `canary_contract_ok` (function, line 268) `static int canary_contract_ok(const char *t)`
+  - `find_canary` (function, line 283) `static void find_canary(const uint8_t *src, size_t len)`
+  - `wait_child` (function, line 311) `static int wait_child(pid_t pid, int *status)`
+  - `run_tool` (function, line 322) `static int run_tool(char *const argv[], int stdout_fd, const char *stage)`
+  - `backed_kind` (function, line 343) `static const char *backed_kind(const char *path)`
+  - `seen_region` (function, line 360) `static int seen_region(struct seen *s, int *n, uintptr_t addr, const char *perms,
                ...`
-  - `seen_magic` (function, line 369) `static int seen_magic(struct seen *s, int *n, uintptr_t addr, int kind)`
-  - `scan_should` (function, line 383) `static int scan_should(struct seen *s, int *n, uintptr_t addr, int *done, size_t budget)`
-  - `scan_mark_done` (function, line 406) `static void scan_mark_done(struct seen *s, int n, uintptr_t addr)`
-  - `memmem_find` (function, line 415) `static long memmem_find(const uint8_t *hay, size_t hlen, const uint8_t *needle, size_t nlen)`
-  - `dump_mem` (function, line 426) `static void dump_mem(const char *tag, pid_t pid, uintptr_t addr, const uint8_t *buf, size_t len,
+  - `seen_magic` (function, line 378) `static int seen_magic(struct seen *s, int *n, uintptr_t addr, int kind)`
+  - `scan_should` (function, line 392) `static int scan_should(struct seen *s, int *n, uintptr_t addr, int *done, size_t budget)`
+  - `scan_mark_done` (function, line 415) `static void scan_mark_done(struct seen *s, int n, uintptr_t addr)`
+  - `memmem_find` (function, line 424) `static long memmem_find(const uint8_t *hay, size_t hlen, const uint8_t *needle, size_t nlen)`
+  - `dump_mem` (function, line 435) `static void dump_mem(const char *tag, pid_t pid, uintptr_t addr, const uint8_t *buf, size_t len,
 ...`
-  - `scan_region` (function, line 448) `static void scan_region(int memfd, pid_t pid, uintptr_t start, size_t len, const char *perms,
+  - `scan_region` (function, line 457) `static void scan_region(int memfd, pid_t pid, uintptr_t start, size_t len, const char *perms,
    ...`
-  - `proc_alive` (function, line 510) `static int proc_alive(pid_t pid)`
-  - `sample_child` (function, line 531) `static int sample_child(pid_t pid, int expect_exec)`
-  - `wipe_canary` (function, line 622) `static void wipe_canary(void)`
-  - `run_bof` (function, line 630) `static int run_bof(const struct opts *o)`
-  - `spawn_profile` (function, line 707) `static int spawn_profile(const struct opts *o, int cvm_fd, int elf_fd, pid_t *pid_out)`
-  - `run_profile` (function, line 763) `static int run_profile(const struct opts *o, int cvm_fd, int elf_fd)`
-  - `dump_artifact` (function, line 808) `static void dump_artifact(const char *dir, const char *name, int fd)`
-  - `env_or` (function, line 831) `static const char *env_or(const char *v, const char *name)`
-  - `usage` (function, line 838) `static void usage(const char *argv0)`
-  - `main` (function, line 849) `int main(int argc, char **argv)`
+  - `proc_alive` (function, line 519) `static int proc_alive(pid_t pid)`
+  - `sample_child` (function, line 540) `static int sample_child(pid_t pid, int expect_exec)`
+  - `wipe_canary` (function, line 632) `static void wipe_canary(void)`
+  - `run_bof` (function, line 640) `static int run_bof(const struct opts *o)`
+  - `spawn_profile` (function, line 717) `static int spawn_profile(const struct opts *o, int cvm_fd, int elf_fd, pid_t *pid_out)`
+  - `run_sample` (function, line 773) `static int run_sample(const struct opts *o)`
+  - `run_profile` (function, line 803) `static int run_profile(const struct opts *o, int cvm_fd, int elf_fd)`
+  - `dump_artifact` (function, line 848) `static void dump_artifact(const char *dir, const char *name, int fd)`
+  - `env_or` (function, line 871) `static const char *env_or(const char *v, const char *name)`
+  - `usage` (function, line 878) `static void usage(const char *argv0)`
+  - `main` (function, line 891) `int main(int argc, char **argv)`
   - `_GNU_SOURCE` (macro, line 2) `#define _GNU_SOURCE`
   - `MAX_SEEN` (macro, line 27) `#define MAX_SEEN`
   - `SAMPLE_SLEEP_US` (macro, line 28) `#define SAMPLE_SLEEP_US`
@@ -190,24 +199,24 @@
 - Layer: utility
 - Language: c
 - Symbols:
-  - `ww_bof_sym` (struct, line 90)
+  - `ww_bof_sym` (struct, line 95)
   - `ww_now_ns` (function, line 20) `static unsigned long ww_now_ns(void)`
-  - `read_fd_all` (function, line 27) `static uint8_t *read_fd_all(int fd, size_t *out_len)`
-  - `ww_print` (function, line 61) `static void ww_print(const char *s, int len)`
-  - `ww_read` (function, line 75) `static int ww_read(char *buf, int len)`
-  - `ww_exit` (function, line 80) `static void ww_exit(int code)`
-  - `ww_now_ns_export` (function, line 85) `static unsigned long ww_now_ns_export(void)`
-  - `ww_bof_sym_lookup` (function, line 103) `static uintptr_t ww_bof_sym_lookup(const char *name)`
-  - `ww_bof_release` (function, line 111) `void ww_bof_release(struct ww_bof_ctx *ctx)`
-  - `ww_bof_load` (function, line 123) `int ww_bof_load(uint8_t *img, size_t len, struct ww_bof_ctx *ctx)`
-  - `ww_bof_load_file` (function, line 324) `int ww_bof_load_file(const char *path, struct ww_bof_ctx *ctx)`
-  - `ww_bof_invoke` (function, line 340) `int ww_bof_invoke(struct ww_bof_ctx *ctx, int argc, char **argv)`
-  - `ww_elf_set_error` (function, line 349) `static void ww_elf_set_error(const char *why)`
-  - `ww_elf_last_error` (function, line 354) `const char *ww_elf_last_error(void)`
-  - `ww_elf_load` (function, line 361) `int ww_elf_load(int fd, uintptr_t *entry_out, uintptr_t *sp_out)`
-  - `ww_elf_jump` (function, line 514) `void ww_elf_jump(uintptr_t entry, uintptr_t sp)`
+  - `range_ok` (function, line 27) `static int range_ok(size_t off, size_t size, size_t len)`
+  - `read_fd_all` (function, line 32) `static uint8_t *read_fd_all(int fd, size_t *out_len)`
+  - `ww_print` (function, line 66) `static void ww_print(const char *s, int len)`
+  - `ww_read` (function, line 80) `static int ww_read(char *buf, int len)`
+  - `ww_exit` (function, line 85) `static void ww_exit(int code)`
+  - `ww_now_ns_export` (function, line 90) `static unsigned long ww_now_ns_export(void)`
+  - `ww_bof_sym_lookup` (function, line 108) `static uintptr_t ww_bof_sym_lookup(const char *name)`
+  - `ww_bof_release` (function, line 116) `void ww_bof_release(struct ww_bof_ctx *ctx)`
+  - `ww_bof_load` (function, line 128) `int ww_bof_load(uint8_t *img, size_t len, struct ww_bof_ctx *ctx)`
+  - `ww_bof_load_file` (function, line 354) `int ww_bof_load_file(const char *path, struct ww_bof_ctx *ctx)`
+  - `ww_bof_invoke` (function, line 370) `int ww_bof_invoke(struct ww_bof_ctx *ctx, int argc, char **argv)`
+  - `ww_elf_set_error` (function, line 379) `static void ww_elf_set_error(const char *why)`
+  - `ww_elf_last_error` (function, line 384) `const char *ww_elf_last_error(void)`
+  - `ww_elf_load` (function, line 391) `int ww_elf_load(int fd, uintptr_t *entry_out, uintptr_t *sp_out)`
   - `_GNU_SOURCE` (macro, line 2) `#define _GNU_SOURCE`
-  - `ELF_FAIL` (macro, line 359) `#define ELF_FAIL(why)`
+  - `ELF_FAIL` (macro, line 389) `#define ELF_FAIL(why)`
 - Depends on: `core/ww_loader.h`
 
 ## core/ww_loader.h
@@ -321,8 +330,8 @@
 - Symbols:
   - `rd32` (function, line 10) `static uint32_t rd32(const uint8_t *p)`
   - `wr32` (function, line 15) `static void wr32(uint8_t *p, uint32_t v)`
-  - `ww_tasking_unpack` (function, line 23) `size_t ww_tasking_unpack(const uint8_t *frame, size_t flen, const uint8_t *key,
-                 ...`
+  - `ww_tasking_unpack` (function, line 23) `ssize_t ww_tasking_unpack(const uint8_t *frame, size_t flen, const uint8_t *key,
+                ...`
   - `ww_tasking_pack` (function, line 80) `size_t ww_tasking_pack(uint8_t mode, const uint8_t *in, size_t inlen, const uint8_t *key,
        ...`
 - Depends on: `core/ww_lzss.h`, `core/ww_tasking.h`
@@ -331,10 +340,10 @@
 - Layer: utility
 - Language: h
 - Symbols:
-  - `ww_tasking_unpack` (function, line 17) `size_t ww_tasking_unpack(const uint8_t *frame, size_t flen, const uint8_t *key, uint8_t *out, size_t outcap);`
-  - `ww_tasking_pack` (function, line 19) `size_t ww_tasking_pack(uint8_t mode, const uint8_t *in, size_t inlen, const uint8_t *key, uint8_t *out, size_t outcap);`
+  - `ww_tasking_unpack` (function, line 18) `ssize_t ww_tasking_unpack(const uint8_t *frame, size_t flen, const uint8_t *key, uint8_t *out, size_t outcap);`
+  - `ww_tasking_pack` (function, line 20) `size_t ww_tasking_pack(uint8_t mode, const uint8_t *in, size_t inlen, const uint8_t *key, uint8_t *out, size_t outcap);`
   - `WW_TASKING_H` (macro, line 2) `#define WW_TASKING_H`
-  - `WW_TASKING_MAGIC` (macro, line 7) `#define WW_TASKING_MAGIC`
-  - `WW_TASKING_HDR` (macro, line 8) `#define WW_TASKING_HDR`
-  - `WW_TASKING_VERSION` (macro, line 9) `#define WW_TASKING_VERSION`
+  - `WW_TASKING_MAGIC` (macro, line 8) `#define WW_TASKING_MAGIC`
+  - `WW_TASKING_HDR` (macro, line 9) `#define WW_TASKING_HDR`
+  - `WW_TASKING_VERSION` (macro, line 10) `#define WW_TASKING_VERSION`
 - Imported by: `core/ww_launch.c`, `core/ww_tasking.c`
